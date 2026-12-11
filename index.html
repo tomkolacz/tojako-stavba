@@ -4,6 +4,7 @@
 <link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://images.pexels.com">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#17120e">
 <title>Inspirace s cenou – TOJAKO stavba</title>
 <meta name="claude:search" content="Velká inspirační galerie interiérů a domů přes celou šířku stránky, podobná Unsplash, Pinterestu nebo Airbnb: koupelny, kuchyně, obýváky, ložnice, domy a dřevostavby jako galerie více fotek ze stejného interiéru. U každé je paleta barev vytažená z fotek, popis stylu, ukázková cena a velká tlačítka Chci to taky. Obsahuje trendy 2026, průvodce styly s články, výpočet vzdálenosti podle PSČ v Plzeňském kraji a poptávkový formulář s výběrem srdíčkem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -364,11 +365,12 @@ dialog,dialog *{overscroll-behavior:contain}
 #qaN{display:inline-block;background:#fff3e8;color:var(--or);font-weight:900;border-radius:99px;padding:6px 14px;margin:6px 0}
 .fbar{transition:transform .25s}.fbar.hid{transform:translateY(-140%);pointer-events:none}
 #car figure{position:relative}.pcr{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;opacity:.8;text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:2}.pcr a{color:#fff;text-decoration:underline}.fcr{bottom:auto;top:56px;left:14px}
+.logo{display:flex;align-items:center;gap:10px}.logo .lt{color:inherit}.logo .lt>span{color:var(--or)}.lm{width:40px;height:40px;flex:none;display:block}.ftop{display:flex;align-items:center;gap:8px}.ftop .lm{width:30px;height:30px}.top nav a,.top .btn,.top .fav{white-space:nowrap}.top nav a{padding:9px 9px}@media(max-width:1380px){.top .w{gap:12px}.logo .loc{display:none}}@media(max-width:1230px){.top nav{display:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
-<a class="logo" href="#">TOJAKO <span>stavba</span><small class="loc">stavby a rekonstrukce na klíč · Plzeňský kraj</small></a>
+<a class="logo" href="#" aria-label="TOJAKO stavba"><svg class="lm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#17120e"/><circle cx="32" cy="39" r="17" fill="#ffd9b8"/><path d="M12 35a20 20 0 0 1 40 0z" fill="#f25c19"/><rect x="9" y="32" width="46" height="5.5" rx="2.75" fill="#c94a0c"/><rect x="29.5" y="13" width="5" height="15" rx="2.5" fill="#ffb27a"/><circle cx="26" cy="44" r="2.5" fill="#17120e"/><circle cx="38" cy="44" r="2.5" fill="#17120e"/><path d="M26 50q6 5 12 0" stroke="#17120e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span class="lt">TOJAKO <span>stavba</span><small class="loc">stavby a rekonstrukce na klíč · Plzeňský kraj</small></span></a>
 <nav aria-label="Sekce"><a href="#galerie">Inspirace</a><a href="#styly">Průvodce styly</a><a href="#poradna">Poradna</a><a href="#kde">Kde stavíme</a><a href="#onas">Kdo jsme</a><a href="#poptavka">Poptávka</a></nav>
 <a class="tel" href="tel:+420774152624">774 152 624</a>
 <button class="fav" id="favBtn" type="button">♥ <span class="fl">Nástěnky</span> <b id="favN">0</b></button>
@@ -451,7 +453,7 @@ dialog,dialog *{overscroll-behavior:contain}
 </div></dialog>
 <dialog id="art" aria-label="Článek o stylu"><button class="x" id="ax" type="button" aria-label="Zavřít">×</button><div class="ar" id="arBody"></div></dialog>
 <button class="btn fab" type="button" data-feed>▶ Scrollovat</button>
-<dialog id="feed" aria-label="Scrollování inspirací"><span class="ftop">TOJAKO <span style="color:var(--or)">stavba</span></span><button class="x" id="fx" type="button" aria-label="Zavřít">×</button><div id="fhint" hidden>Scrollujte nahoru ↑<br>2× ťukněte = líbí se mi</div><div id="fl2"></div></dialog>
+<dialog id="feed" aria-label="Scrollování inspirací"><span class="ftop"><svg class="lm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#17120e"/><circle cx="32" cy="39" r="17" fill="#ffd9b8"/><path d="M12 35a20 20 0 0 1 40 0z" fill="#f25c19"/><rect x="9" y="32" width="46" height="5.5" rx="2.75" fill="#c94a0c"/><rect x="29.5" y="13" width="5" height="15" rx="2.5" fill="#ffb27a"/><circle cx="26" cy="44" r="2.5" fill="#17120e"/><circle cx="38" cy="44" r="2.5" fill="#17120e"/><path d="M26 50q6 5 12 0" stroke="#17120e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>TOJAKO <span style="color:var(--or)">stavba</span></span><button class="x" id="fx" type="button" aria-label="Zavřít">×</button><div id="fhint" hidden>Scrollujte nahoru ↑<br>2× ťukněte = líbí se mi</div><div id="fl2"></div></dialog>
 <dialog id="askD" aria-label="Poptávka"><button class="x" id="akx" type="button" aria-label="Zavřít">×</button><div class="akb">
 <form id="akForm" novalidate><span class="kick" id="akKick">Zdarma a nezávazně</span><h2 id="akH">Co chcete postavit nebo předělat?</h2><div id="akIns"></div>
 <div class="akw" id="akWhat"><button type="button" data-w="koupelna">Koupelna</button><button type="button" data-w="kuchyne">Kuchyně</button><button type="button" data-w="byt">Celý byt</button><button type="button" data-w="dum">Dům</button><button type="button" data-w="podkrovi">Podkroví</button><button type="button" data-w="jine">Něco jiného</button></div>
