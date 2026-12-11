@@ -373,6 +373,7 @@ dialog,dialog *{overscroll-behavior:contain}
 .wecan{background:#fff3e8;border-left:5px solid var(--or);border-radius:12px;padding:14px 16px;margin:14px 0;color:#3a2a1e;font-size:15px;line-height:1.45}.wecan b{color:var(--or);font-size:17px}
 .cta-card.how ol{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:10px}.cta-card.how li{display:flex;gap:10px;align-items:center;font-weight:700}.cta-card.how li b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--or);display:grid;place-items:center;font:900 15px Archivo}
 .sl{overflow:clip}.ftop{display:flex;align-items:center;gap:8px}.ftop .lm{width:30px;height:30px}.top nav a,.top .btn,.top .fav{white-space:nowrap}.top nav a{padding:9px 9px}@media(max-width:1380px){.top .w{gap:12px}.logo .loc{display:none}}@media(max-width:1230px){.top nav{display:none}}
+#heroImg:not([src]){visibility:hidden} @media(max-width:700px){.hero{min-height:0!important}.hero .w{padding-top:18px!important;padding-bottom:18px!important}.hero p{display:none}.hloc{font-size:13px!important;padding:6px 12px!important;margin-bottom:10px!important}.hero h1{font-size:38px;margin:0 0 12px}.hbtns [data-quiz]{display:none}}
 </style>
 </head>
 <body>
@@ -386,8 +387,8 @@ dialog,dialog *{overscroll-behavior:contain}
 </div></header>
 
 <section class="hero" style="padding:0"><img id="heroImg" alt=""><div class="w">
-<span class="hloc">📍 Stavby a rekonstrukce na klíč · Plzeň a celý Plzeňský kraj</span><h1>Najděte svůj styl. <em>Postavíme vám ho.</em></h1>
-<p>Inspirační galerie pro Plzeňský kraj. Koupelny, kuchyně, obýváky, podkroví i celé domy, u každého paleta barev, styl a cena u nás v kraji.</p><div class="hbtns"><button class="hpill" type="button" data-feed>▶ Projíždět inspirace jako na TikToku</button><button class="hpill lt" type="button" data-quiz>Nevíte, co chcete? Kvíz ›</button></div>
+<span class="hloc">📍 Stavby a rekonstrukce na klíč · Plzeň a celý Plzeňský kraj</span><h1>Najděte, co se vám líbí. <em>Postavíme vám to.</em></h1>
+<p>Inspirační galerie pro Plzeňský kraj. Koupelny, kuchyně, obýváky, podkroví i celé domy, u každé inspirace paleta barev, styl a cena pro Plzeňský kraj.</p><div class="hbtns"><button class="hpill" type="button" data-feed>▶ Projíždět inspirace jako na TikToku</button><button class="hpill lt" type="button" data-quiz>Nevíte, co chcete? Kvíz ›</button></div>
 <form class="hq2" id="hsQform" role="search"><input id="hsQ" type="search" placeholder="Napište, co hledáte… např. světlá koupelna se dřevem do 300 tisíc" aria-label="Co hledáte"><button class="btn" id="hsQgo" type="submit">Hledat</button></form><div class="sugs"><button type="button" data-sug>Bílá koupelna s dřevem</button><button type="button" data-sug>Skandinávská kuchyně</button><button type="button" data-sug>Moderní dům do 6 milionů</button><button type="button" data-sug>Tmavá ložnice</button><button type="button" data-sug>Podkroví ze dřeva</button></div><form class="search" id="hsearch" hidden>
 <label>  <span>Co plánujete</span><select id="hsR"><option value="">Cokoli</option></select></label>
 <label><span>Styl</span><select id="hsS"><option value="">Jakýkoli</option></select></label>
@@ -424,7 +425,7 @@ dialog,dialog *{overscroll-behavior:contain}
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden>Tahle kombinace nic nenašla. <button class="reset" type="button" id="reset2">Zrušit filtry</button></div>
 <div class="more"><button class="btn" id="more" type="button">Načíst další</button></div>
-<p class="small" style="padding-bottom:30px">Ceny jsou ukázkové a orientační (Plzeňský kraj 2026, práce i materiál s DPH, bez nábytku a spotřebičů, u domů bez pozemku a přípojek). Přesnou cenu dostanete po prohlídce. Fotky jsou inspirace z Unsplash a Pexels, ne naše realizace.</p>
+<p class="small" style="padding-bottom:30px">Ceny jsou ukázkové a orientační (Plzeňský kraj 2026, práce i materiál s DPH, u domů bez pozemku a přípojek; co přesně je v ceně, uvidíte v rozpočtu u každé fotky). Přesnou cenu dostanete po prohlídce. Fotky jsou inspirace z Unsplash a Pexels, ne naše realizace.</p>
 </main>
 
 <section id="styly" class="sand"><div class="w">
@@ -476,4 +477,4 @@ dialog,dialog *{overscroll-behavior:contain}
 <button class="btn big" type="submit" id="akGo">Chci rozpočet</button><span class="small" id="akSub">Zavoláme do 48 hodin. Jen Plzeňský kraj. Nebo rovnou volejte 774 152 624.</span></div></div></form>
 <div id="akDone" class="akok" hidden><div class="big">✓</div><h2>Skoro hotovo</h2><div id="akEst2" class="akest"></div><p>Zpráva je připravená. Odešlete ji do WhatsAppu a do 48 hodin se ozveme.</p><div class="row" style="justify-content:center"><a class="btn big wa" id="akWa" href="#" target="_blank" rel="noopener">Odeslat přes WhatsApp</a><a class="ghost" href="tel:+420774152624">Zavolat</a></div><p class="small" id="akNote"></p></div>
 </div></dialog><dialog id="brd" aria-label="Nástěnky"><button class="x" id="bx" type="button" aria-label="Zavřít">×</button><div class="ar" id="brdBody"></div></dialog>
-<dialog id="qz" aria-label="Kvíz: najděte svůj styl"><button class="x" id="qx" type="button" aria-label="Zavřít">×</button><div class="qzb" id="qzBody"></div></dialog><a class="callfab" href="tel:+420774152624" aria-label="Zavolat 774 152 624"><svg class="phi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a><script>fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{window.__D=d;const s=document.createElement('script');s.src='app.js?v='+(d.v||1)+'j';document.body.appendChild(s)})</script></body></html>
+<dialog id="qz" aria-label="Kvíz: najděte svůj styl"><button class="x" id="qx" type="button" aria-label="Zavřít">×</button><div class="qzb" id="qzBody"></div></dialog><a class="callfab" href="tel:+420774152624" aria-label="Zavolat 774 152 624"><svg class="phi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a><script>fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{window.__D=d;const s=document.createElement('script');s.src='app.js?v='+(d.v||1)+'k';document.body.appendChild(s)})</script></body></html>
