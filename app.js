@@ -491,6 +491,14 @@ document.addEventListener('click',e=>{const t=e.target;
 const cr=id=>{const p=P[id];return `Foto: <a href="${p.src=='p'?'https://www.pexels.com/photo/'+p.s+'/':'https://unsplash.com/@'+p.u+'?utm_source=tojako_stavba&utm_medium=referral'}" target="_blank" rel="noopener">${esc(p.n)}</a> / <a href="${p.src=='p'?'https://www.pexels.com':'https://unsplash.com/?utm_source=tojako_stavba&utm_medium=referral'}" target="_blank" rel="noopener">${p.src=='p'?'Pexels':'Unsplash'}</a>`};
 {const _oc=openD;openD=function(i){_oc(i);const g=G[i];if(!g)return;[...$('car').children].forEach((f,k)=>{if(!f.querySelector('.pcr'))f.insertAdjacentHTML('beforeend',`<span class="pcr">${cr(g.ids[k]||g.cover)}</span>`)})}}
 new MutationObserver(()=>document.querySelectorAll('#fl2 .sl:not([data-cr])').forEach(s=>{s.dataset.cr=1;const g=G[+s.dataset.g];if(g)s.insertAdjacentHTML('beforeend',`<span class="pcr fcr">${cr(g.cover)}</span>`)})).observe(document.body,{childList:true,subtree:true});
+// desktop: mouse wheel / touchpad / keys move one slide (TikTok style)
+(()=>{const f=$('fl2');let last=0,acc=0,fired=false,firedAt=0;
+const step=d=>{const h=f.clientHeight,i=Math.max(0,Math.round(f.scrollTop/h)+d);f.scrollTo({top:i*h,behavior:'smooth'})};
+f.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();const n=Date.now();
+ if(n-last>220){fired=false;acc=0}last=n;if(fired&&n-firedAt>900){fired=false;acc=0}
+ if(fired)return;acc+=e.deltaMode?e.deltaY*40:e.deltaY;if(Math.abs(acc)>=30){step(acc>0?1:-1);fired=true;firedAt=n;acc=0}},{passive:false});
+feed.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const k=e.key;
+ if(k=='ArrowDown'||k=='PageDown'||k==' '){e.preventDefault();step(1)}else if(k=='ArrowUp'||k=='PageUp'){e.preventDefault();step(-1)}})})();
 window.__t={openD:i=>openD(i),G};
 
 }
