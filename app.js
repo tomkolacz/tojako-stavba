@@ -1,5 +1,63 @@
 {
 const {P,G}=window.__D;
+// Fotky ze stejné série (stejný fotograf, stejný typ místnosti, podobné barvy) = jedna galerie s jednou cenou; duplicitní snímky pryč
+{const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),pc=g=>(g.pal||[]).slice(0,3).map(x=>hx(x[1]));
+ const f=(X,Y)=>X.reduce((s,x)=>s+Math.min(...Y.map(y=>Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]))),0)/X.length,dist=(a,b)=>{const A=pc(a),B=pc(b);return A.length&&B.length?(f(A,B)+f(B,A))/2:999};
+ const by={};G.forEach(g=>{const p=P[g.ids[0]]||{},u=p.u||'';if(!u||/^pexels$/i.test(u))return;const k=u+'|'+(/dum|drevo/.test(g.r)?'dum':g.r);(by[k]=by[k]||[]).push(g)});
+ const drop=new Set();
+ Object.entries(by).forEach(([k,L])=>{const house=k.endsWith('|dum'),cl=[];L.forEach(g=>{const c=cl.find(c=>c.length<8&&(house||c.some(x=>dist(g,x)<25)));c?c.push(g):cl.push([g])});
+  cl.filter(c=>c.length>1).forEach(c=>{const b=c[0],seen=[b];c.slice(1).forEach(g=>{drop.add(g);g.ids.forEach(id=>{if(b.ids.includes(id)||seen.some(s=>dist(s,g)<4&&s.ids.length==1&&g.ids.length==1))return;b.ids.push(id)});seen.push(g)});b.ids=b.ids.slice(0,10)})});
+ for(let i=G.length-1;i>=0;i--)if(drop.has(G[i]))G.splice(i,1);G.forEach((g,i)=>g.g=i)}
+
+// Rozpočet po položkách: cena každé inspirace = součet reálných položek (materiál + práce, Plzeňský kraj 2026), podle standardu, který je na fotce vidět
+const DA={koupelna:6,kuchyne:12,obyvak:28,loznice:16,jidelna:18,detsky:14,ostatni:10,podkrovi:40,dum:130,drevostavba:120};
+const SM={lux:1.6,min:1.25,mod:1.2,klas:1.2,ind:1.12,prir:1.08,skan:1.05,rust:1.0};
+const MM={mramor:1.15,kamen:1.12,beton:1.06,sklo:1.08,drevo:1.04,kov:1.04,lak:1.05};
+const hs=g=>{let h=0;for(const c of String(g.ids&&g.ids[0]||g.g))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const TIER=g=>{const v=.94+(hs(g)%13)/100;return (SM[g.s]||1.1)*(MM[g.m]||1)*v};
+const TL=t=>t<1.12?'střední standard':t<1.35?'vyšší standard':'nadstandard';
+const r5=(x,s)=>Math.round(x/s)*s;
+function BUD(g){const A=g.a||DA[g.r]||20,t=TIER(g),m=g.m,I=[],add=(n,q,u,p,grp,note)=>I.push({n,q,u,p:Math.round(p*t),grp:grp||'s',note,sum:Math.round(q*p*t)}),
+ fl={drevo:['Dřevěná podlaha (dub)',2900],kamen:['Velkoformátová dlažba',3300],mramor:['Velkoformátová dlažba v dekoru kamene',3400],beton:['Stěrka / mikrocement',3600]}[m]||['Vinylová nebo laminátová podlaha',1500];
+ const bump=(x,y)=>x;
+ switch(g.r){
+ case 'koupelna':{const W=Math.round(A*3.4);
+  add('Vybourání obkladů, sanity, odvoz suti',1,'kpl',28000);add('Rozvody vody a odpadů',1,'kpl',38000);add('Elektroinstalace, ventilátor',1,'kpl',22000);
+  add('Hydroizolace podlahy a sprchy',A+4,'m²',950);add('Obklady a dlažby (materiál + pokládka)',W+A,'m²',m=='mramor'||m=='kamen'?3600:2700);
+  add('Sanita: závěsné WC, umyvadlo, sprcha nebo vana',1,'kpl',62000,'v');add('Baterie (podomítková sprcha, umyvadlo)',1,'kpl',24000,'v');
+  add('Sprchová zástěna na míru',1,'ks',26000,'v');add('Koupelnový nábytek a zrcadlo',1,'kpl',34000,'v');add('Topný žebřík a osvětlení',1,'kpl',19000,'v');
+  add('Dveře se zárubní',1,'ks',14000);break}
+ case 'kuchyne':{const bm=Math.max(3,Math.round(A*.38*10)/10);
+  add('Demontáž staré linky, úprava stěn',1,'kpl',18000);add('Přívody vody, odpadu a elektro pro spotřebiče',1,'kpl',36000);
+  add('Kuchyňská linka na míru',bm,'bm',m=='lak'?26000:22000,'v');add(m=='kamen'||m=='mramor'?'Kamenná pracovní deska':'Pracovní deska (kompakt / dýha)',bm,'bm',m=='kamen'||m=='mramor'?16000:7000,'v');
+  add('Spotřebiče (trouba, deska, digestoř, myčka, lednice)',1,'kpl',115000,'v');add('Zástěna za linkou',Math.round(bm*.6*10)/10,'m²',4200);
+  add(fl[0],A,'m²',fl[1]);add('Osvětlení linky a stropu',1,'kpl',22000,'v');add('Malby a štuky',A*2.6,'m²',220);break}
+ case 'podkrovi':
+  add('Zateplení střechy minerální vatou 300 mm',A*1.3,'m²',1150);add('Sádrokartonové podkroví a příčky',A*1.9,'m²',1050);
+  add('Střešní okna',Math.max(2,Math.round(A/14)),'ks',36000);add('Elektroinstalace a osvětlení',A,'m²',1500);add('Rozvody topení a otopná tělesa',1,'kpl',65000);
+  add(fl[0],A,'m²',fl[1]);add('Schodiště',1,'ks',95000);add('Malby',A*2.4,'m²',220);add('Vestavěné skříně do šikmin',1,'kpl',70000,'v');add('Dveře se zárubněmi',2,'ks',14000);break;
+ case 'dum': case 'drevostavba':{const dv=g.r=='drevostavba';
+  add('Projekt a stavební povolení (TOJAKO ateliér)',1,'kpl',260000);add('Základová deska a zemní práce',A*.75,'m²',5200);
+  add(dv?'Dřevostavba: obvodové stěny, příčky, strop (montáž)':'Hrubá stavba: zdivo, věnce, strop',A,'m²',dv?13500:14500);add('Střecha vč. klempířských prvků',A*.85,'m²',4800);
+  add(g.m=='sklo'?'Okna a vstupní dveře (velkoformátová)':'Okna a vstupní dveře (trojsklo)',A*.22,'m²',m=='sklo'?17000:12000);
+  add('Fasáda a zateplení',A*1.25,'m²',2400);add('Elektro, voda, odpady',A,'m²',3800);add('Tepelné čerpadlo a podlahové topení',1,'kpl',420000);add('Rekuperace',1,'kpl',190000);
+  add('Omítky a sádrokartony',A*2.6,'m²',480);add('Podlahy a obklady',A,'m²',2600);add('Koupelny a WC (sanita)',2,'ks',95000,'v');add('Interiérové dveře',Math.round(A/18),'ks',13000);add('Kuchyňská linka se spotřebiči',1,'kpl',260000,'v');break}
+ default:{const big=g.r=='obyvak'||g.r=='jidelna';
+  add('Příprava: vyklizení, demontáž, ochrana',1,'kpl',big?18000:12000);add('Elektroinstalace, zásuvky, osvětlení ve stropě',A,'m²',1350);
+  add('Štuky, opravy omítek, malby',A*2.7,'m²',260);add(fl[0],A,'m²',fl[1]);add('Lišty a přechody',Math.round(Math.sqrt(A)*4),'bm',350);
+  if(m=='kamen'||m=='mramor'||m=='beton'||m=='drevo'||m=='obklad')add({kamen:'Dekorativní kamenná stěna',mramor:'Obklad stěny v dekoru mramoru',beton:'Betonová stěrka na stěnu',drevo:'Dřevěné lamely na stěnu',obklad:'Obkladová stěna'}[m],Math.round(A*.35),'m²',m=='drevo'?3800:5200);
+  if(g.r=='obyvak'&&(g.s=='lux'||g.s=='min'||g.s=='mod'))add('Sádrokartonový podhled s nepřímým LED osvětlením',Math.round(A*.5),'m²',2300);
+  add('Interiérové dveře se zárubní',1,'ks',14000);
+  if(g.r=='obyvak'){add('Vestavěný nábytek: TV stěna a úložné prostory',1,'kpl',95000,'v');add('Sedačka',1,'ks',65000,'v');add('Konferenční stolek, koberec, svítidla',1,'kpl',45000,'v')}
+  else if(g.r=='loznice'){add('Vestavěná skříň na míru',2.4,'bm',24000,'v');add('Postel s matracemi',1,'ks',42000,'v');add('Noční stolky a svítidla',1,'kpl',18000,'v')}
+  else if(g.r=='jidelna'){add('Jídelní stůl a židle',1,'kpl',65000,'v');add('Závěsná svítidla',1,'kpl',16000,'v');add('Příborník / vestavba',1,'kpl',45000,'v')}
+  else if(g.r=='detsky'){add('Nábytek na míru: skříň, psací stůl, postel',1,'kpl',85000,'v')}
+  else {add('Vestavěné skříně a botník na míru',1,'kpl',75000,'v')}}}
+ I.push({n:'Doprava, přesun hmot, úklid',q:1,u:'kpl',p:0,grp:'s',sum:Math.round(I.reduce((a,x)=>a+x.sum,0)*.035)});
+ const tot=I.reduce((a,x)=>a+x.sum,0);return {I,tot,t,A,lab:Math.round(I.filter(x=>x.grp=='s').reduce((a,x)=>a+x.sum,0)*.45+I.filter(x=>x.grp=='v').reduce((a,x)=>a+x.sum,0)*.12)}}
+const NIC={koupelna:'stavební úpravy příček, výměna stoupaček v domě',kuchyne:'bourání příček, nové okno',obyvak:'výměna oken, statické úpravy, krb',loznice:'výměna oken, klimatizace',jidelna:'výměna oken',detsky:'výměna oken',ostatni:'výměna vchodových dveří',podkrovi:'výměna krytiny a krovu, statika',dum:'pozemek, přípojky, oplocení, zahrada, nábytek',drevostavba:'pozemek, přípojky, oplocení, zahrada, nábytek'};
+G.forEach(g=>{const b=BUD(g),s=b.tot>2e6?50000:b.tot>3e5?5000:1000;g.p=r5(b.tot,s);if(!g.a&&g.r!='kuchyne')g.a=b.A;g.l=Math.min(.6,Math.max(.25,b.lab/b.tot))});
+
 const R={koupelna:['Koupelny','koupelna','f','koupelny'],kuchyne:['Kuchyně','kuchyně','f','kuchyne'],obyvak:['Obýváky','obývák','m','obyvaky'],loznice:['Ložnice','ložnice','f','loznice'],dum:['Domy','dům','m','domy'],drevostavba:['Dřevostavby','dřevostavba','f','drevostavby'],jidelna:['Jídelny','jídelna','f','jidelny'],detsky:['Dětské pokoje','dětský pokoj','m','detske-pokoje'],podkrovi:['Podkroví','podkroví','n','podkrovi'],ostatni:['Předsíně a pracovny','předsíň a pracovna','f','predsine']};
 const S={mod:{n:'Moderní',f:'Moderní',m:'Moderní',slug:'moderni',lead:'Čisté linie, velké formáty a skoro žádné dekorace. Moderní interiér stojí na přesném provedení detailů.',look:['Rovné plochy bez lišt a říms, bezúchytková dvířka','Velkoformátový obklad a dlažba s minimem spár','Nepřímé LED osvětlení ve stropě a nikách','Kontrast světlého základu a černých detailů'],cols:['#f3f1ec','#c8c8c5','#8e8e8b','#3e3e3e','#b18b5f'],mats:['Velkoformátová keramika 60×120 cm','Lakované MDF nebo dýha','Černý kov na rámech a bateriích','Kompaktní nebo kamenná pracovní deska'],care:['Velký formát potřebuje rovný podklad. Na starých zdech v paneláku se vyplatí stěny nejdřív vyrovnat.','Skryté zárubně a bezrámové dveře se musí osadit před omítkami, dodatečně to nejde.','Bez úchytek je potřeba počítat s mechanismy tip-on nebo s lištou, jinak se plochy ohmatávají.'],who:'Pro ty, kdo chtějí klid, málo věcí na očích a snadný úklid.'},
 skan:{n:'Skandinávský',f:'Skandinávská',m:'Skandinávský',slug:'skandinavsky',lead:'Světlo, světlé dřevo a útulné textilie. Severský styl je praktický, vlídný a dobře stárne.',look:['Bílé nebo krémové stěny a hodně denního světla','Světlá dubová podlaha a dřevěný nábytek','Vlna, len a pletené doplňky','Rostliny a jednoduchá svítidla'],cols:['#f3f1ec','#e9dfcc','#b18b5f','#9bab90','#3e3e3e'],mats:['Dubová podlaha nebo kvalitní vinyl v dekoru dubu','Bílé lakované nebo dýhované plochy','Metro obklad a matná keramika','Přírodní textilie'],care:['Světlá podlaha ukáže každou nerovnost, pod vinyl je nutná stěrka.','Bílá není jedna barva: s architektem vyberte teplý odstín, studená bílá působí v našem světle šedě.','Dřevo v koupelně jen olejované nebo lakované do vlhka.'],who:'Pro rodiny a všechny, kdo chtějí světlý a útulný domov.'},
@@ -131,7 +189,7 @@ function openD(id){if(!G[id])return;cur=G[id];const g=cur;ci=0;
  <div class="wecan"><b>Tohle vám postavíme.</b> Jsme stavební firma z Plzně. Stavby a rekonstrukce na klíč v celém Plzeňském kraji: bourání, zednické práce, obklady a dlažby, elektro, voda, topení i zateplení. Vlastní parta a ověření řemeslníci. Cenu pošleme do 48 hodin zdarma.</div>
  <div class="split"><span style="width:${g.l*100}%"></span><span style="width:${100-g.l*100}%"></span></div><div class="splitl"><span>Práce ${kc(lab)}</span><span>Materiál ${kc(g.p-lab)}</span></div>
  <div class="kpis">${g.a?`<div>${g.a} m²<small>plocha</small></div><div>${nf.format(Math.round(g.p/g.a/100)*100)}<small>Kč za m²</small></div>`:`<div>na míru<small>linka</small></div><div>${esc(M[g.m])}<small>hlavní materiál</small></div>`}<div>${g.w} týd.<small>doba realizace</small></div></div>
- <div class="acts"><button class="btn big" type="button" id="want">Chci to taky – postavte mi to</button><button class="ghost" type="button" id="dfav">${fav.includes(g.g)?'♥ Líbí se mi':'♡ Líbí se mi'}</button></div><div class="acts2"><button class="ghost" type="button" id="dpin">📌 Na nástěnku</button><button class="ghost" type="button" id="dshare">↗ Poslat</button></div><div id="pinbox" hidden></div><div id="sharebox" hidden></div>
+ <div class="acts"><button class="btn big" type="button" id="want">Chci to taky – postavte mi to</button><button class="ghost" type="button" id="dfav">${fav.includes(g.g)?'♥ Líbí se mi':'♡ Líbí se mi'}</button></div><div class="acts2"><button class="ghost" type="button" id="dpin">📌 Na nástěnku</button><button class="ghost" type="button" id="dshare">↗ Sdílet / kopírovat odkaz</button></div><div id="pinbox" hidden></div><div id="sharebox" hidden></div>
  <div class="tip"><strong>Rada od architekta:</strong> ${esc(tip)}</div>
  <h3 style="margin:8px 0">Co je v ceně</h3><ul class="inc">${INC[g.r].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  ${same.length?`<h3 style="margin:22px 0 4px">Další místnosti ze stejného domu</h3>${mini(same)}`:''}
@@ -245,7 +303,7 @@ function feedPick(n){const src=list.length>5?list:rec;if(src.filter(g=>!fseen.ha
  const out=pool.map(g=>[w(g),g]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);out.forEach(g=>fseen.add(g.g));return out}
 const slide=g=>`<section class="sl" data-g="${g.g}"><img class="bg" src="${u(g.cover)}" alt="" loading="lazy"><img class="fg" src="${u(g.cover)}" alt="${esc(title(g))}" loading="lazy">
  <div class="ov"><span class="fbadge">Postavíme vám to · Plzeňský kraj</span><span class="tag">${esc(S[g.s].n)} · ${esc(R[g.r][0])}${g.n>1?' · '+fotek(g.n):''}</span><h3>${esc(cap(title(g)))}</h3><div class="fp">${kc(g.p)}<small>orientačně v Plzeňském kraji</small></div><div class="dots">${g.pal.slice(0,5).map(([n,h])=>`<i style="background:${h}" title="${esc(n)}"></i>`).join('')}</div><button class="btn big" type="button" data-want="${g.g}">Chci to taky – postavte mi to</button><span class="fsub">Cena do 48 h zdarma · nebo volejte <a href="tel:+420774152624">774 152 624</a></span></div>
- <div class="rail"><button type="button" data-like="${g.g}" aria-pressed="${fav.includes(g.g)}" aria-label="Líbí se mi"><b>♥</b><span>Líbí</span></button><button type="button" data-pin="${g.g}" aria-label="Na nástěnku"><b>📌</b><span>Uložit</span></button><button type="button" data-shr="${g.g}" aria-label="Poslat"><b>↗</b><span>Poslat</span></button><button type="button" data-det="${g.g}" aria-label="Detail"><b>ⓘ</b><span>Detail</span></button></div><div class="burst">♥</div></section>`;
+ <div class="rail"><button type="button" data-like="${g.g}" aria-pressed="${fav.includes(g.g)}" aria-label="Líbí se mi"><b>♥</b><span>Líbí</span></button><button type="button" data-pin="${g.g}" aria-label="Na nástěnku"><b>📌</b><span>Uložit</span></button><button type="button" data-shr="${g.g}" aria-label="Poslat"><b>↗</b><span>Sdílet</span></button><button type="button" data-det="${g.g}" aria-label="Detail"><b>ⓘ</b><span>Detail</span></button></div><div class="burst">♥</div></section>`;
 function feedMore(){const a=feedPick(8);if(!a.length)return;$('fl2').insertAdjacentHTML('beforeend',a.map(slide).join(''));const last=$('fl2').lastElementChild;fio.observe(last)}
 const fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fio.unobserve(e.target);feedMore()}}),{root:null,rootMargin:'200% 0px'});
 function openFeed(){fseen=new Set();$('fl2').innerHTML='';feedMore();if(!feed.open)feed.showModal();$('fl2').scrollTop=0;$('fhint').hidden=false;setTimeout(()=>$('fhint').hidden=true,2600)}
@@ -303,7 +361,7 @@ Typ: ${AW[askW||'jine'][0]}, ${E?E.area+' m²'+(E.given?'':' (odhad, nezadáno)'
 Orientační rozpočet: ${E?kc(E.lo)+' až '+kc(E.hi)+' ('+nf.format(E.ppm)+' Kč/m²)':'–'}
 Plzeňský kraj: ${inKraj(zip)} · Fotky: ${askFiles.length} · Kontakt: ${tel.length>=9?'telefon':''}${tel.length>=9&&mail?' + ':''}${mail?'e-mail':''}${ai?'\nAI posouzení: '+ai:''}`;
  $('akEst2').innerHTML=E?`<b>Orientačně ${kc(E.lo)} až ${kc(E.hi)}</b><span>Přesný rozpočet po položkách pošleme do 48 hodin.</span>`:'';
- if(askFiles.length&&navigator.canShare&&navigator.canShare({files:askFiles})){try{await navigator.share({files:askFiles,text});return done()}catch(x){}}
+ $('akGo').disabled=true;$('akGo').textContent='Odesílám…';const sent=await sendMail(text,{name:$('akName').value.trim(),mail,tel});$('akGo').disabled=false;$('akGo').textContent=AW[askW||'jine'][2];const dh=document.querySelector('#akDone h2'),dp=document.querySelector('#akDone p');if(sent){dh.textContent='Poptávka odeslána ✓';dp.textContent='Přišla nám e-mailem i s fotkami. Ozveme se do 48 hodin. Chcete to rychleji? Napište nám i přes WhatsApp, nebo zavolejte.'}else{dh.textContent='Skoro hotovo';dp.textContent='Zprávu odešlete přes WhatsApp a do 48 hodin se ozveme.'}
  $('akWa').href='https://wa.me/420774152624?text='+encodeURIComponent(text);$('akNote').textContent=askFiles.length?'Fotky pak přiložte ve WhatsAppu.':'';done();
  function done(){$('akForm').hidden=true;$('akDone').hidden=false}};
 $('akx').onclick=()=>ask.close();
@@ -492,14 +550,128 @@ document.addEventListener('click',e=>{const t=e.target;
 const cr=id=>{const p=P[id];return `Foto: <a href="${p.src=='p'?'https://www.pexels.com/photo/'+p.s+'/':'https://unsplash.com/@'+p.u+'?utm_source=tojako_stavba&utm_medium=referral'}" target="_blank" rel="noopener">${esc(p.n)}</a> / <a href="${p.src=='p'?'https://www.pexels.com':'https://unsplash.com/?utm_source=tojako_stavba&utm_medium=referral'}" target="_blank" rel="noopener">${p.src=='p'?'Pexels':'Unsplash'}</a>`};
 {const _oc=openD;openD=function(i){_oc(i);const g=G[i];if(!g)return;[...$('car').children].forEach((f,k)=>{if(!f.querySelector('.pcr'))f.insertAdjacentHTML('beforeend',`<span class="pcr">${cr(g.ids[k]||g.cover)}</span>`)})}}
 new MutationObserver(()=>document.querySelectorAll('#fl2 .sl:not([data-cr])').forEach(s=>{s.dataset.cr=1;const g=G[+s.dataset.g];if(g)s.insertAdjacentHTML('beforeend',`<span class="pcr fcr">${cr(g.cover)}</span>`)})).observe(document.body,{childList:true,subtree:true});
-// desktop: mouse wheel / touchpad / keys move one slide (TikTok style)
-(()=>{const f=$('fl2');let last=0,acc=0,fired=false,firedAt=0;
-const step=d=>{const h=f.clientHeight,i=Math.max(0,Math.round(f.scrollTop/h)+d);f.scrollTo({top:i*h,behavior:'smooth'})};
-f.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();const n=Date.now();
- if(n-last>220){fired=false;acc=0}last=n;if(fired&&n-firedAt>900){fired=false;acc=0}
- if(fired)return;acc+=e.deltaMode?e.deltaY*40:e.deltaY;if(Math.abs(acc)>=30){step(acc>0?1:-1);fired=true;firedAt=n;acc=0}},{passive:false});
-feed.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const k=e.key;
- if(k=='ArrowDown'||k=='PageDown'||k==' '){e.preventDefault();step(1)}else if(k=='ArrowUp'||k=='PageUp'){e.preventDefault();step(-1)}})})();
 window.__t={openD:i=>openD(i),G};
+
+// Viditelný odkaz na inspiraci v detailu + adresa v liště prohlížeče
+{const st=document.createElement('style');st.textContent=`.lnkrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#f4efe8;border-radius:16px;padding:10px 12px;margin:0 0 16px}.lnkrow span{font-weight:800;font-size:14px;flex:1 1 100%}.lnkrow input{flex:1 1 200px;min-width:0;border:2px solid #e2d9cd;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:#1d1a17;background:#fff}.lnkrow .btn{min-height:44px;padding:0 16px;font-size:15px}`;document.head.appendChild(st);
+const _o6=openD;openD=function(i){_o6(i);const g=G[i];const d=$('dBd');if(!g||!d||d.querySelector('.lnkrow'))return;
+ const url=baseUrl()+'#i-'+(g.g+1);const html=`<div class="lnkrow"><span>🔗 Odkaz na tuto inspiraci</span><input readonly value="${esc(url)}" aria-label="Odkaz"><button class="btn" type="button">Kopírovat odkaz</button></div>`;
+ const pv=d.querySelector('.pvb');if(pv)pv.insertAdjacentHTML('afterend',html);else{const a=d.querySelector('.acts2');a?a.insertAdjacentHTML('afterend',html):d.insertAdjacentHTML('afterbegin',html)}
+ const lr=d.querySelector('.lnkrow'),li=lr.querySelector('input'),lb=lr.querySelector('button');li.onclick=()=>li.select();
+ lb.onclick=async()=>{try{await navigator.clipboard.writeText(url)}catch(e){li.select();document.execCommand&&document.execCommand('copy')}lb.textContent='✓ Zkopírováno';setTimeout(()=>lb.textContent='Kopírovat odkaz',2200)};
+ try{history.replaceState(history.state,'',url)}catch(e){}};
+const dl=$('dlg');dl&&dl.addEventListener('close',()=>{if(/^#i-/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}});}
+
+// Poptávka: logické pořadí kroků 1 situace → 2 o projektu → 3 fotky → 4 kontakt; posuvník uvnitř okna
+{const st=document.createElement('style');st.textContent=`
+#askD[open]{overflow:hidden;display:flex;flex-direction:column}#askD .akb{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 40px);scrollbar-width:thin;scrollbar-color:#d9cfc3 transparent;scrollbar-gutter:stable;flex:1}
+@media(max-width:700px){#askD .akb{max-height:100dvh}}
+.akst{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;margin:8px 0 -4px}.akst i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--or);color:#fff;font-size:13px}.akst small{font-weight:600;opacity:.6}
+#akPlot .akw button{flex:1 1 150px}.aknote{background:#f4efe8;border-radius:14px;padding:10px 14px;font-size:14px;margin:8px 0 0}`;document.head.appendChild(st);
+const akb=document.querySelector('#askD .akb'),x=$('akx'),rest=$('akRest'),f=rest&&rest.querySelector('.akf');
+if(akb&&x)akb.prepend(x);
+if(rest&&f){const H=(n,t,s)=>{const d=document.createElement('div');d.className='akst';d.innerHTML=`<i>${n}</i>${t}${s?` <small>${s}</small>`:''}`;return d};
+ const plot=$('akPlot'),ph=rest.querySelector('.akph'),th=$('akThumbs'),desc=$('akDesc'),r2=f.querySelectorAll('.r2'),mail=$('akMail');
+ const hSit=H(1,'Jaká je vaše situace?'),hPr=H('','O projektu','stačí odhad'),hPh=H('','Fotky','nepovinné'),hK=H('','Kam se vám ozveme?');
+ const note=document.createElement('div');note.className='aknote';note.hidden=true;
+ plot.querySelector('.small').remove();
+ f.prepend(hSit,plot,note,hPr,$('akLink'),desc,r2[0],hPh,ph,th,hK,r2[1],mail);
+ const B=plot.querySelectorAll('button');B[0].textContent='Mám pozemek';B[1].textContent='Pozemek teprve hledám';B[2].textContent='Mám starý dům na přestavbu';
+ const num=()=>{let n=1;[hSit,hPr,hPh,hK].forEach(h=>{if(h.hidden||(h==hSit&&plot.hidden))h.hidden=h==hSit&&plot.hidden;if(!h.hidden)h.querySelector('i').textContent=n++})};
+ const PH={ano:['Máte projekt, náčrt nebo fotku pozemku? Přidejte je','Pošlete i číslo parcely nebo obec, prověříme, co se na pozemku dá postavit.'],hledam:['Máte vyhlédnutý pozemek? Přidejte fotku nebo inzerát','Pomůžeme s výběrem: řekneme, jestli se na pozemku dá stavět a kolik budou stát přípojky.'],dum:['Vyfoťte dům, jak je teď','Starý dům posoudíme na místě: co zachovat, co zbourat, a jestli se víc vyplatí přestavba, nebo novostavba.']};
+ const ps=setW;setW=function(w){ps(w);const d=w=='dum';hSit.hidden=!d;plot.hidden=!d;note.hidden=true;hPh.hidden=d&&!askPlot;ph.hidden=d&&!askPlot;
+  $('akM2').placeholder=d?'Velikost domu m² (stačí odhad)':'Plocha m² (stačí odhad)';
+  desc.placeholder=d?'Jaký dům chcete? Třeba: přízemní, 4+kk, garáž (nepovinné)':w=='byt'?'Co chcete předělat? Třeba: jádro, kuchyň, podlahy (nepovinné)':'Krátce popište, co chcete (nepovinné)';num()};
+ B.forEach(b=>b.addEventListener('click',()=>{const p=PH[b.dataset.p];askPlot=b.textContent;if(!askFiles.length)$('akPhL').textContent=p[0];note.textContent=p[1];note.hidden=false;hPh.hidden=false;ph.hidden=false;num()}));}}
+
+// Hledání: viditelný text, samopsací nápověda, upozornění při prázdném/nesmyslném dotazu
+{const st=document.createElement('style');st.textContent=`.hq2{position:relative}.hq2 input{color:#1d1a17!important;caret-color:var(--or)}.hq2 input::placeholder{color:#8a8076;opacity:1}
+.qtip{position:absolute;left:12px;top:calc(100% + 10px);z-index:5;background:#1d1a17;color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:700;max-width:min(520px,90vw);box-shadow:0 10px 30px rgba(0,0,0,.3)}.qtip:before{content:"";position:absolute;left:24px;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#1d1a17}
+.hq2.shk{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.sugs.pulse button{animation:pls 1s 2}@keyframes pls{50%{background:var(--or);color:#fff;border-color:var(--or)}}`;document.head.appendChild(st);
+const inp=$('hsQ'),fm=$('hsQform');if(inp&&fm){
+ const EX=['světlá koupelna se dřevem do 300 tisíc','dům pro 4 osoby do 6 milionů','dřevostavba se sedlovou střechou','tmavá kuchyň s ostrůvkem','rekonstrukce paneláku 3+1','skandinávský obývák v bílé','podkroví s trámy pro děti','koupelna v betonu a černé'];
+ let ei=0,ci=0,del=false,tm;const base='Napište, co hledáte… např. ';
+ const tick=()=>{if(inp.value){tm=setTimeout(tick,800);return}const w=EX[ei];if(!del){ci++;if(ci>w.length){del=true;tm=setTimeout(tick,1800);inp.placeholder=base+w;return}}else{ci-=2;if(ci<=0){ci=0;del=false;ei=(ei+1)%EX.length}}inp.placeholder=base+w.slice(0,ci)+(del?'':'▍');tm=setTimeout(tick,del?25:55)};tick();
+ let tip;const say=(h,ms=6000)=>{tip&&tip.remove();tip=document.createElement('div');tip.className='qtip';tip.innerHTML=h;fm.appendChild(tip);fm.classList.remove('shk');void fm.offsetWidth;fm.classList.add('shk');const sg=document.querySelector('.sugs');if(sg){sg.classList.remove('pulse');void sg.offsetWidth;sg.classList.add('pulse')}clearTimeout(say.t);say.t=setTimeout(()=>tip&&tip.remove(),ms)};
+ inp.addEventListener('input',()=>tip&&tip.remove());
+ fm.addEventListener('submit',()=>{const q=inp.value.trim();if(!q){say('Napište, co byste chtěli: třeba <b>„'+EX[ei]+'“</b>. Nebo klikněte na některý návrh pod polem.');return}
+  const f=parseQ(q);if(!f.r&&!f.s.length&&!f.c.length&&!f.m.length&&!f.max&&!aiQ)setTimeout(()=>{say('Tomuhle jsme nerozuměli. Zkuste napsat <b>místnost</b> (koupelna, dům…), <b>barvu</b>, <b>materiál</b> nebo <b>cenu</b>. Ukazujeme zatím všechno.',8000);$('aiSay').hidden=true},50);
+  else document.getElementById('galerie').scrollIntoView({behavior:'smooth'})});}}
+
+// Mobil: kompaktní úvod s pásem fotek hned nahoře, plovoucí tlačítka se nepřekrývají
+{const st=document.createElement('style');st.textContent=`.hstrip{display:none}
+@media(max-width:700px){.hero{min-height:0!important}.hero .w{padding-top:18px!important;padding-bottom:18px!important}.hero p{display:none}.hloc{font-size:13px!important;padding:6px 12px!important;margin-bottom:10px!important}.hero h1{font-size:38px;margin:0 0 12px}
+.hstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 14px;padding:0 16px 4px;scrollbar-width:none}.hstrip::-webkit-scrollbar{display:none}
+.hstrip button{flex:none;width:150px;height:200px;border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;scroll-snap-align:start;background:#333;color:#fff;text-align:left;font:inherit}.hstrip img{width:100%;height:100%;object-fit:cover;display:block}.hstrip span{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:12px;font-weight:800;line-height:1.25}.hstrip span b{display:block;color:#ff9a66;font-size:14px}
+.hbtns [data-quiz],.hbtns button+button,.hbtns a+a{display:none}
+.fab{left:12px!important;transform:none!important;bottom:14px!important;font-size:15px!important;min-height:46px!important;padding:0 16px!important}
+#tj{bottom:80px!important}.tjb{bottom:62px!important;right:0!important;width:200px!important}
+body.inhero .fab,body.inhero .tjb{display:none!important}main,footer{padding-bottom:70px}}`;document.head.appendChild(st);
+const h1=document.querySelector('.hero h1');if(h1){const pick=[...G].filter(g=>g.p&&g.pal).sort((a,b)=>((a.g*7919)%97)-((b.g*7919)%97)).slice(0,14);
+ h1.insertAdjacentHTML('afterend',`<div class="hstrip">${pick.map(g=>`<button type="button" data-hs="${g.g}"><img src="${u(g.cover)}" alt="" loading="lazy"><span><b>${kc(g.p)}</b>${esc(cap(title(g)))}</span></button>`).join('')}</div>`);
+ document.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>openD(+b.dataset.hs))}
+const he=document.querySelector('.hero');if(he)new IntersectionObserver(es=>document.body.classList.toggle('inhero',es[0].isIntersecting),{threshold:.25}).observe(he);}
+
+// Mobil: detail jde posouvat prstem (vnořené prvky už nespolknou posun), dole stále tlačítko „Chci to postavit“ a telefon
+{const st=document.createElement('style');st.textContent=`dialog *{overscroll-behavior:auto!important}#fl2,.tjm,#askD .akb,#dlg{overscroll-behavior:contain!important}.car{overscroll-behavior-x:contain!important}
+@media(max-width:900px){#dlg .md{overflow:visible!important}#dlg .car img{max-height:46vh}#dlg .car figure{padding:10px}
+.dbar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(29,26,23,.96);backdrop-filter:blur(8px)}.dbar .btn{flex:1;min-height:52px;font-size:17px}.dbar a{flex:none;width:52px;height:52px;border-radius:14px;background:#25a244;display:grid;place-items:center}.dbar a svg{width:24px;height:24px}}
+@media(min-width:901px){.dbar{display:none}}`;document.head.appendChild(st);
+const dl=$('dlg');if(dl){dl.insertAdjacentHTML('beforeend',`<div class="dbar"><button class="btn" type="button" id="dbarGo">Chci to postavit</button><a href="tel:+420774152624" aria-label="Zavolat 774 152 624"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a></div>`);$('dbarGo').onclick=()=>{const w=$('want');w&&w.click()}}}
+
+// Jasný produkt hned pod úvodem + lepivý pruh „stavíme v Plzeňském kraji, máme volnou kapacitu“
+{const st=document.createElement('style');st.textContent=`.top .firmbar{position:relative}.firmbar .fbgo{display:inline-block;background:#fff;color:var(--or);border-radius:99px;padding:2px 12px;margin-left:8px;text-decoration:none;font-weight:900;border:0;font:inherit;font-weight:900;cursor:pointer}
+.prod{background:#1d1a17;color:#fff;padding:34px 0 30px}.prod h2{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:0 0 6px}.prod h2 em{font-style:normal;color:var(--or)}.prod .sub{opacity:.8;margin:0 0 20px;font-size:17px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.pt{background:#2a2622;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.pt img{width:100%;height:150px;object-fit:cover;display:block}.pt div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.pt b{font-size:20px}.pt span{font-size:14px;opacity:.75}.pt .od{color:#ff9a66;font-weight:900;font-size:17px;opacity:1}.pt .btn{margin-top:auto;min-height:46px;font-size:16px}.pt .lnk{color:#fff;opacity:.8;font-size:14px;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;text-align:left}
+.pwhy{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-weight:700;font-size:15px}.pwhy span:before{content:"✓ ";color:var(--or);font-weight:900}
+@media(max-width:700px){.top .firmbar{white-space:nowrap;font-size:12px;padding:6px 8px}.firmbar .fbgo{padding:1px 10px;margin-left:6px}}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr}.pt img{height:110px}.pt b{font-size:17px}.pt div{padding:12px}}`;document.head.appendChild(st);
+const fb=document.querySelector('.firmbar'),top=document.querySelector('header.top');if(fb&&top){top.prepend(fb);fb.innerHTML='🏗 Stavby a rekonstrukce<span class="fbx"> na klíč</span> · Plzeňský kraj<span class="fbx"> · máme volnou kapacitu</span><button class="fbgo" type="button" data-ask-open>Chci nabídku</button>'}
+const p25=r=>{const a=G.filter(g=>r.includes(g.r)&&g.p).map(g=>g.p).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length*.15)]:0};
+const cov=r=>{const g=G.find(g=>g.r==r&&g.n>1)||G.find(g=>g.r==r);return g?u(g.cover):''};
+const T=[['koupelna','Koupelna na klíč','Bourání, rozvody, obklady, sanita. Za 2 až 4 týdny.',['koupelna'],'koupelna'],['byt','Rekonstrukce bytu','Panelák i cihla. Jádro, kuchyň, podlahy, elektro.',['obyvak','loznice','kuchyne'],'obyvak'],['kuchyne','Kuchyně a interiér','Kuchyň, podlahy, příčky, osvětlení.',['kuchyne'],'kuchyne'],['dum','Dům a dřevostavba','Novostavba na klíč nebo přestavba starého domu.',['dum','drevostavba'],'dum']];
+const he=document.querySelector('.hero');if(he){he.insertAdjacentHTML('afterend',`<section class="prod" id="nabizime"><div class="w"><h2>Co pro vás <em>postavíme</em></h2><p class="sub">Jsme stavební firma z Líní u Plzně. Stavíme a rekonstruujeme v Plzni a celém Plzeňském kraji. Inspirace níže jsou ukázky stylů, které pro vás umíme postavit.</p><div class="pgrid">${T.map(([w,n,d,rs,cr])=>`<div class="pt"><img src="${cov(cr)}" alt="" loading="lazy"><div><b>${n}</b><span>${d}</span>${p25(rs)?`<span class="od">orientačně od ${kc(p25(rs))}</span>`:''}<button class="btn" type="button" data-pw="${w}">Chci nabídku</button><button class="lnk" type="button" data-pr="${rs[0]}">Prohlédnout inspirace</button></div></div>`).join('')}</div><div class="pwhy"><span>Vlastní parta: bourání, obklady, dlažby, zateplení</span><span>Rozpočet po položkách</span><span>Jedna firma od bourání po úklid</span><span>Máme volnou kapacitu</span></div></div></section>`);
+ document.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{openAsk();setW(b.dataset.pw)});
+ document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{applyF({r:b.dataset.pr,s:[],c:[],m:[],max:0});$('galerie').scrollIntoView({behavior:'smooth'})})}}
+
+// Rozklikávací rozpočet v detailu
+{const st=document.createElement('style');st.textContent=`.bud{border:2px solid #e8dfd3;border-radius:18px;margin:14px 0;background:#fff;color:#1d1a17}.bud summary{cursor:pointer;padding:14px 16px;font-weight:900;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}.bud summary::-webkit-details-marker{display:none}.bud summary:after{content:"Rozbalit ▾";font-size:13px;color:var(--or);white-space:nowrap}.bud[open] summary:after{content:"Sbalit ▴"}
+.bud summary small{display:block;font-weight:600;font-size:13px;color:#7a7067}.bud table{width:100%;border-collapse:collapse;font-size:14px}.bud td{padding:7px 16px;border-top:1px solid #f0e9e0;vertical-align:top}.bud td:last-child{text-align:right;white-space:nowrap;font-weight:800}.bud td small{display:block;color:#8a8076;font-size:12px}.bud tr.gh td{background:#f7f2ec;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.bud tr.tt td{font-size:17px;font-weight:900;border-top:2px solid #1d1a17}.bopt{padding:10px 16px;border-top:1px solid #f0e9e0;display:flex;flex-direction:column;gap:6px;font-size:14px}.bopt span{font-size:12px;color:#8a8076}.bopt label{display:flex;gap:8px;align-items:center;cursor:pointer}.bopt em{margin-left:auto;font-style:normal;font-weight:800;color:#6b625a;white-space:nowrap}.bud .bn{padding:10px 16px 14px;font-size:13px;color:#6b625a;line-height:1.45}.bud .bn b{color:#1d1a17}`;document.head.appendChild(st);
+const _o7=openD;openD=function(i){_o7(i);const g=G[i];const d=$('dBd');if(!g||!d||d.querySelector('.bud'))return;const b=BUD(g),nf2=new Intl.NumberFormat('cs-CZ');
+ const row=x=>`<tr><td>${esc(x.n)}<small>${x.p?`${nf2.format(Math.round(x.q*10)/10)} ${x.u} × ${nf2.format(r5(x.p,10))} Kč`:'3,5 % ze stavebních prací'}</small></td><td>${nf2.format(r5(x.sum,100))} Kč</td></tr>`;
+ const A=b.A,t=b.t,OP={obyvak:[['Výměna oken / prosklená stěna',A*.35*16000],['Krb s kamenným obkladem',240000],['Klimatizace',65000]],loznice:[['Výměna oken',2*32000],['Klimatizace',55000]],jidelna:[['Výměna oken',2*32000]],detsky:[['Výměna okna',32000]],ostatni:[['Vchodové dveře',65000]],koupelna:[['Podlahové topení',26000],['Výměna okna',28000],['Výměna stoupaček v domě',45000]],kuchyne:[['Kuchyňský ostrůvek',95000],['Výměna okna',32000],['Vestavná vinotéka',38000]],podkrovi:[['Nová střešní krytina',A*1.3*1900],['Koupelna v podkroví',380000]],dum:[['Přípojky vody, kanalizace a elektro',380000],['Oplocení, vjezd, zpevněné plochy',480000],['Nábytek a vybavení',650000],['Fotovoltaika',290000]],drevostavba:[['Přípojky vody, kanalizace a elektro',380000],['Oplocení, vjezd, zpevněné plochy',420000],['Nábytek a vybavení',600000],['Fotovoltaika',290000]]},O=(OP[g.r]||[]).map(([n,v])=>[n,r5(v*t,1000)]);
+ const S1=b.I.filter(x=>x.grp=='s'),V=b.I.filter(x=>x.grp=='v'),sum=a=>a.reduce((s,x)=>s+x.sum,0);
+ const html=`<details class="bud"><summary><span>Z čeho je cena ${kc(g.p)}? Rozpočet po položkách<small>${TL(b.t)} · ${g.r=='kuchyne'&&!g.a?'linka na míru':nf2.format(b.A)+' m²'} · materiál i práce</small></span></summary><table>
+ <tr class="gh"><td>Stavební práce a materiál</td><td>${kc(r5(sum(S1),1000))}</td></tr>${S1.map(row).join('')}
+ ${V.length?`<tr class="gh"><td>Vybavení a nábytek</td><td>${kc(r5(sum(V),1000))}</td></tr>${V.map(row).join('')}`:''}
+ <tr class="tt"><td>Celkem orientačně</td><td class="btot">${kc(g.p)}</td></tr></table>
+ ${O.length?`<div class="bopt"><b>Na fotce může být, v ceně není</b> <span>zaškrtněte a přičte se</span>${O.map(([n,v],k)=>`<label><input type="checkbox" data-bo="${v}"> ${esc(n)} <em>+${kc(v)}</em></label>`).join('')}</div>`:''}
+ <div class="bn">Ceny jsou orientační pro Plzeňský kraj, s materiálem, prací a DPH. Standard odhadujeme podle fotky. Přesný rozpočet po položkách spočítáme pro váš byt nebo dům zdarma.</div></details>`;
+ const anc0=0;
+ const anc=d.querySelector('.splitl')||d.querySelector('.price');anc?anc.insertAdjacentHTML('afterend',html):d.insertAdjacentHTML('beforeend',html);const bx=d.querySelector('.bud');bx.querySelectorAll('[data-bo]').forEach(c=>c.onchange=()=>{const add=[...bx.querySelectorAll('[data-bo]:checked')].reduce((a,x)=>a+ +x.dataset.bo,0);bx.querySelector('.btot').textContent=kc(g.p+add)})}}
+
+// Scrollování inspirací: rychlý přechod (0,22 s), kolečko, šipky na klávesnici i velké šipky na klik
+{const st=document.createElement('style');st.textContent=`.fnav{position:absolute;right:max(16px,calc(50vw - 380px));top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:12px}.fnav button{width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1d1a17;font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}.fnav button:hover{background:var(--or);color:#fff}@media(max-width:900px),(hover:none){.fnav{display:none}}`;document.head.appendChild(st);
+const f=$('fl2');let anim=false,last=0,acc=0,fired=false,firedAt=0;
+const go=d=>{if(anim)return;const h=f.clientHeight,from=f.scrollTop,i=Math.max(0,Math.round(from/h)+d),to=Math.min(i*h,f.scrollHeight-h);if(to===from)return;anim=true;f.style.scrollSnapType='none';const t0=performance.now(),D=220;
+ const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);f.scrollTop=from+(to-from)*e;if(k<1)requestAnimationFrame(tick);else{f.style.scrollSnapType='';anim=false}};requestAnimationFrame(tick);const hn=$('fhint');if(hn)hn.hidden=true};
+f.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();e.stopImmediatePropagation();const n=Date.now();
+ if(n-last>200){fired=false;acc=0}last=n;if(fired&&n-firedAt>600){fired=false;acc=0}if(fired)return;acc+=e.deltaMode?e.deltaY*40:e.deltaY;if(Math.abs(acc)>=25){go(acc>0?1:-1);fired=true;firedAt=n;acc=0}},{passive:false,capture:true});
+feed.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const k=e.key;if(k=='ArrowDown'||k=='PageDown'||k==' '){e.preventDefault();e.stopImmediatePropagation();go(1)}else if(k=='ArrowUp'||k=='PageUp'){e.preventDefault();e.stopImmediatePropagation();go(-1)}},true);
+feed.insertAdjacentHTML('beforeend','<div class="fnav"><button type="button" data-fn="-1" aria-label="Předchozí inspirace">↑</button><button type="button" data-fn="1" aria-label="Další inspirace">↓</button></div>');
+feed.querySelectorAll('[data-fn]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.fn)});}
+// Ve scrollování: klik na fotku = detail (dvojklik dál = líbí se), Tojík a telefon schované, nápověda jen poprvé
+{const st=document.createElement('style');st.textContent=`html:has(#feed[open]) #tj,html:has(#feed[open]) .callfab,html:has(#feed[open]) .fab{display:none!important}#fhint{font-size:14px!important;padding:10px 16px!important;top:auto!important;bottom:22%!important}`;document.head.appendChild(st);
+let tm=null,lt=0;$('fl2').addEventListener('pointerup',e=>{if(e.pointerType=='mouse'&&e.button)return;if(e.target.closest('button,a,.ov,.fnav'))return;const s=e.target.closest('.sl');if(!s)return;const n=Date.now();if(n-lt<320){clearTimeout(tm);lt=0;return}lt=n;clearTimeout(tm);tm=setTimeout(()=>{const d=s.querySelector('[data-det]');d&&d.click()},330)});
+const hn=$('fhint');if(hn){try{if(localStorage.getItem('fhint'))new MutationObserver(()=>{if(!hn.hidden)hn.hidden=true}).observe(hn,{attributes:true});localStorage.setItem('fhint','1')}catch(e){}}}
+
+// Poptávka chodí e-mailem (FormSubmit, bez serveru); WhatsApp zůstává jako rychlejší možnost
+const MAILTO='info@tojako.cz';
+async function sendMail(text,o){try{const fd=new FormData();fd.append('_subject','Poptávka z webu: '+(AW[askW||'jine']||['stavba'])[0]+(o.name?' – '+o.name:''));fd.append('_template','box');fd.append('_captcha','false');
+ if(o.mail)fd.append('_replyto',o.mail);fd.append('Jméno',o.name||'–');fd.append('Telefon',o.tel||'–');fd.append('E-mail',o.mail||'–');fd.append('Poptávka',text);fd.append('Stránka',location.href);
+ (askFiles||[]).slice(0,5).forEach((f,i)=>fd.append('attachment'+(i?i:''),f,f.name));
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);const r=await fetch('https://formsubmit.co/ajax/'+MAILTO,{method:'POST',body:fd,headers:{Accept:'application/json'},signal:ctl.signal});clearTimeout(t);
+ const j=await r.json().catch(()=>({}));return r.ok&&j.success!=='false'&&j.success!==false}catch(e){return false}}
+
 
 }
