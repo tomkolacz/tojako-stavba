@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://images.pexels.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspirace s cenou – TOJAKO stavba</title>
+<meta name="claude:search" content="Velká inspirační galerie interiérů a domů přes celou šířku stránky, podobná Unsplash, Pinterestu nebo Airbnb: koupelny, kuchyně, obýváky, ložnice, domy a dřevostavby jako galerie více fotek ze stejného interiéru. U každé je paleta barev vytažená z fotek, popis stylu, ukázková cena a velká tlačítka Chci to taky. Obsahuje trendy 2026, průvodce styly s články, výpočet vzdálenosti podle PSČ v Plzeňském kraji a poptávkový formulář s výběrem srdíčkem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14110e);--ink:light-dark(#1b1714,#f3ede6);--mut:light-dark(#6d6359,#b2a79b);--line:light-dark(#ebe4db,#352e27);--card:light-dark(#fff,#1e1915);--sand:light-dark(#f6f1ea,#1b1713);--dark:#17120e;--or:#f25c19;--ord:#c9450b;--ors:light-dark(#fff0e6,#3a2415)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:130px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.03;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(40px,6.6vw,92px);font-weight:900}
+h2{font-size:clamp(30px,4.2vw,56px);font-weight:900}
+h3{font-size:22px;font-weight:800}
+a{color:inherit}img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:2000px;margin:0 auto;padding:0 clamp(16px,2.4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:800 18px Inter,sans-serif;background:var(--or);color:#fff;border:0;border-radius:14px;padding:14px 24px;min-height:54px;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 var(--ord),0 12px 26px rgba(242,92,25,.3);transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ord)}
+.btn.big{font-size:21px;padding:18px 30px;min-height:64px;border-radius:16px}
+.btn.wa{background:#1f9d55;box-shadow:0 5px 0 #157a40}
+.ghost{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:17px;border:2px solid currentColor;border-radius:14px;padding:12px 20px;min-height:54px;background:none;cursor:pointer;text-decoration:none}
+.small{font-size:13px;color:var(--mut)}
+.kick{font-weight:800;color:var(--or);font-size:15px;margin-bottom:8px;display:block}
+section{padding:clamp(48px,6vw,90px) 0}
+.sand{background:var(--sand)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h p{margin:10px 0 0;font-size:19px;color:var(--mut);max-width:40em}
+/* top */
+.top{position:sticky;top:0;z-index:40;background:var(--dark);color:#fff}
+.top .w{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{font:900 22px Archivo,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}.logo span{color:var(--or)}
+.top nav{display:flex;gap:2px}.top nav a{text-decoration:none;font-weight:700;font-size:15px;padding:9px 12px;border-radius:10px;opacity:.85}.top nav a:hover{background:rgba(255,255,255,.1);opacity:1}
+.top .tel{font-weight:800;text-decoration:none;white-space:nowrap}
+.top .btn{min-height:44px;padding:9px 18px;font-size:16px;box-shadow:0 3px 0 var(--ord)}
+.fav{white-space:nowrap;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px}
+.fav b{background:var(--or);border-radius:99px;padding:0 8px;font-size:14px}
+@media(max-width:1100px){.top nav{display:none}}
+@media(max-width:600px){.top .tel,.top .btn,.fl{display:none}}
+/* hero */
+.hero{position:relative;color:#fff;min-height:min(86vh,860px);display:flex;align-items:flex-end;background:#2a2119}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,6,.15),rgba(15,10,6,.35) 45%,rgba(15,10,6,.88));z-index:1}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:44px;padding-top:120px}
+.hero h1{max-width:12em}.hero h1 em{font-style:normal;color:#ff9a66}
+.hero p{font-size:clamp(18px,1.6vw,22px);max-width:36em;margin:18px 0 26px;opacity:.95}
+.search{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;background:#fff;color:#1b1714;border-radius:22px;padding:8px;max-width:980px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.search label{display:block;padding:8px 14px;border-radius:16px;cursor:pointer}
+.search label:hover{background:#f4efe8}
+.search span{display:block;font-size:13px;font-weight:800}
+.search select,.search input{border:0;background:none;font-size:16px;width:100%;padding:2px 0;color:#1b1714;min-height:28px}
+.search input:focus,.search select:focus{outline:none}
+.search .btn{border-radius:16px;min-height:62px}
+.hcred{position:absolute;right:12px;bottom:8px;z-index:2;font-size:10px;opacity:.45}
+.hcred a{color:#fff}
+.hstats{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.hstats div{font:900 30px/1 Archivo}.hstats small{display:block;font:600 14px Inter;opacity:.8;margin-top:4px}
+@media(max-width:800px){.search{grid-template-columns:1fr 1fr}.search .btn{grid-column:1/-1}}
+/* categories */
+.cats{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:22px 0 6px}
+.cat{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font-weight:800;font-size:15px;padding:4px 6px 8px;border-bottom:3px solid transparent;min-width:110px}
+.cat img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+.cat[aria-pressed=true]{border-bottom-color:var(--ink)}.cat[aria-pressed=true] img{border-color:var(--or)}
+.cat i{font-style:normal;font-weight:600;color:var(--mut);font-size:13px}
+/* trends */
+.trends{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.trend{position:relative;border-radius:22px;overflow:hidden;min-height:460px;color:#fff;cursor:pointer;border:0;padding:0;text-align:left;background:#2a2119}
+.trend img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.trend:hover img{transform:scale(1.04)}
+.trend::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85))}
+.trend div{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1}
+.trend b{display:block;font:900 32px/1 Archivo;color:#ff9a66}
+.trend h3{font-size:26px;margin:6px 0 8px}
+.trend p{margin:0 0 12px;opacity:.92}
+.sws{display:flex;gap:0;border-radius:10px;overflow:hidden;height:26px;max-width:220px}
+.sws span{flex:1}
+@media(max-width:1100px){.trends{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.trends{grid-template-columns:1fr}.trend{min-height:380px}}
+.palg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pal{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;padding:0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.pal img{width:100%;height:100%;object-fit:cover;min-height:200px}
+.pal div{padding:18px;display:flex;flex-direction:column;gap:6px}
+.pal ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pal li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.pal li i{width:26px;height:26px;border-radius:8px;flex:none;border:1px solid rgba(0,0,0,.12)}
+.pal li small{color:var(--mut);font-weight:500;margin-left:auto;font-family:ui-monospace,monospace}
+@media(max-width:1100px){.palg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.palg{grid-template-columns:1fr}}
+/* filters */
+.fbar{position:sticky;top:64px;z-index:30;background:var(--bg);border-bottom:2px solid var(--line)}
+.fbar .w{display:flex;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 0}
+.chip{flex:none;font-weight:800;font-size:15px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.55;font-weight:700;margin-left:4px}
+.ctl{display:flex;gap:8px;align-items:center;flex:none}
+.dd{position:relative}
+.dd>button{font-weight:800;font-size:15px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.dd>button.on{border-color:var(--or);background:var(--ors)}
+.pop{position:absolute;top:calc(100% + 8px);right:0;z-index:5;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);width:300px;display:flex;flex-wrap:wrap;gap:8px}
+.pop .chip{font-size:14px;padding:7px 12px;min-height:40px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;border:1px solid rgba(0,0,0,.2)}
+.reset{background:none;border:0;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px;color:var(--mut)}
+@media(max-width:1800px){.chips{flex-basis:100%}}
+.stats{display:flex;gap:34px;flex-wrap:wrap;align-items:end;padding:26px 0 20px}
+.stats .big{font:900 clamp(40px,4.6vw,60px)/1 Archivo}
+.stats small{display:block;font:600 13px Inter;color:var(--mut);margin-top:4px}
+.stats .n{font:900 26px/1.1 Archivo}
+.hist{display:flex;align-items:flex-end;gap:3px;height:46px;flex:1 1 260px;max-width:520px}
+.hist span{flex:1;background:var(--or);border-radius:3px 3px 0 0;min-height:3px;opacity:.85}
+/* grid */
+.grid{columns:3 380px;column-gap:24px}
+.card{break-inside:avoid;margin:0 0 30px;display:block;cursor:pointer}
+.card .im{position:relative;border-radius:16px;overflow:hidden;background:var(--sand)}
+.card img{width:100%;height:auto;transition:transform .35s}
+.card:hover img{transform:scale(1.025)}
+.card .cnt{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:#1b1714;font-weight:800;font-size:13px;border-radius:9px;padding:4px 10px}
+.card .ht{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1b1714;font-size:22px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.card .ht[aria-pressed=true]{background:var(--or);color:#fff}
+.card .go{position:absolute;right:12px;bottom:12px;background:var(--or);color:#fff;font-weight:800;border-radius:12px;padding:10px 16px;opacity:0;transform:translateY(6px);transition:.15s}
+.card:hover .go,.card:focus-within .go{opacity:1;transform:none}
+.card .tx{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 0;align-items:flex-start}
+.card h3{font-size:19px;font-weight:800;line-height:1.2}
+.card .meta{font-size:14px;color:var(--mut);margin-top:3px}
+.card .pr{font:900 20px/1.1 Archivo;white-space:nowrap;text-align:right}
+.card .pr small{display:block;font:600 12px Inter;color:var(--mut)}
+.dots{display:flex;gap:4px;margin-top:8px}.dots i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.cta-card{break-inside:avoid;margin:0 0 30px;border-radius:18px;padding:30px 26px;background:var(--or);color:#fff}
+.cta-card.dk{background:var(--dark)}
+.cta-card h3{font-size:34px;font-weight:900;margin-bottom:10px}
+.cta-card p{margin:0 0 18px;font-size:18px;opacity:.95}
+.cta-card .btn{background:#fff;color:#1b1714;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.cta-card.dk .btn{background:var(--or);color:#fff;box-shadow:0 5px 0 var(--ord)}
+.empty{padding:60px 0;text-align:center;font-size:20px}
+.more{display:flex;justify-content:center;padding:10px 0 20px}
+@media(max-width:560px){.grid{columns:1}}
+/* styles */
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stc{border:0;padding:0;background:none;text-align:left;cursor:pointer}
+.stc .im{border-radius:18px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.stc img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.stc:hover img{transform:scale(1.04)}
+.stc h3{margin:12px 0 4px;font-size:24px}.stc p{margin:0;color:var(--mut);font-size:15px}
+.stc .sws{position:absolute;left:12px;bottom:12px;height:22px;width:140px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+@media(max-width:1100px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* where */
+.where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.psc{display:flex;gap:10px;margin:20px 0 14px;flex-wrap:wrap}
+.psc input{flex:1 1 200px;font-size:22px;font-weight:800;padding:12px 16px;border:2px solid var(--line);border-radius:14px;min-height:62px;background:var(--card);letter-spacing:.06em}
+.wres{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:8px}
+.wres .km{font:900 48px/1 Archivo}
+.wres .ok{color:#178a46;font-weight:800}
+.map{width:100%;height:auto;background:var(--sand);border-radius:22px}
+.map text{font:700 12px Inter;fill:var(--ink)}
+.map .base{fill:var(--or)}
+.map circle{fill:var(--mut)}
+.map .you{fill:#1f9d55}
+@media(max-width:900px){.where{grid-template-columns:1fr}}
+/* dialogs */
+dialog{border:0;padding:0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(12,8,5,.8)}
+#dlg{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0}
+.md{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);height:100%}
+.md .ph{background:#0f0c09;display:flex;flex-direction:column;min-height:0}
+.car{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.car figure{flex:none;width:100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:16px}
+.car img{max-width:100%;max-height:calc(100dvh - 150px);object-fit:contain;border-radius:8px}
+.car figcaption{font-size:12px;color:#b9afa4;margin-top:8px}
+.car figcaption a{color:#e8e0d6}
+.thumbs{display:flex;gap:8px;padding:10px 16px 14px;overflow-x:auto}
+.thumbs button{flex:none;width:76px;height:56px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;opacity:.6;background:none}
+.thumbs button.on{border-color:var(--or);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.md .bd{padding:28px 30px 40px;overflow:auto}
+.x{position:fixed;right:16px;top:14px;z-index:5;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:#1b1714;font-size:28px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.nav{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1b1714;font-size:26px;cursor:pointer;transform:translateY(-50%);z-index:2}
+.phw{position:relative;flex:1;display:flex;min-height:0}
+.nav.l{left:14px}.nav.r{right:14px}
+.md h2{font-size:clamp(30px,2.8vw,42px);margin:2px 0 12px}
+.lnk{background:none;border:0;padding:0;color:var(--or);font-weight:800;cursor:pointer;text-decoration:underline;font-size:inherit}
+.dpal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 6px}
+.dpal div{border-radius:12px;height:70px;border:1px solid rgba(0,0,0,.1)}
+.dpall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:12px;font-weight:700}
+.dpall small{display:block;color:var(--mut);font-family:ui-monospace,monospace;font-weight:500}
+.desc{font-size:17px;margin:18px 0}
+.price{font:900 clamp(40px,4vw,54px)/1 Archivo;margin-top:22px}
+.price small{display:block;font:600 14px Inter;color:var(--mut);margin-top:6px}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.split span:first-child{background:var(--or)}.split span:last-child{background:var(--ink);opacity:.85}
+.splitl{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kpis div{background:var(--sand);border-radius:14px;padding:12px;font:900 22px/1.1 Archivo}
+.kpis small{display:block;font:600 13px Inter;color:var(--mut);margin-top:2px}
+.inc{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:6px}
+.inc li{padding-left:28px;position:relative}
+.inc li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--ors);color:var(--or);font-weight:900;font-size:13px;display:grid;place-items:center}
+.tip{background:var(--ors);border-radius:14px;padding:14px 16px;margin:18px 0;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts .btn{flex:1 1 220px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.minis button{border:0;padding:0;background:none;cursor:pointer;text-align:left;font-size:13px;font-weight:700}
+.minis img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:4px}
+@media(max-width:900px){.md{grid-template-columns:1fr;overflow:auto;height:auto;min-height:100%}.md .bd{overflow:visible}.car img{max-height:60vh}}
+/* article */
+#art{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0}
+.ar{overflow:auto;height:100%}
+.arh{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:#2a2119}
+.arh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arh::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.8));z-index:1}
+.arh .w{position:relative;z-index:2;padding-bottom:40px;width:100%}
+.arh p{font-size:21px;max-width:38em;opacity:.95}
+.arb{max-width:1100px;margin:0 auto;padding:40px clamp(16px,3vw,40px) 80px}
+.arb h3{font-size:28px;margin:34px 0 12px}
+.arb p,.arb li{font-size:18px}
+.arcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.ppx{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ppx div{border-radius:14px;overflow:hidden;border:2px solid var(--line)}.ppx i{display:block;height:80px}.ppx span{display:block;padding:8px 10px;font-weight:800;font-size:14px}
+.cost{display:grid;gap:10px}
+.cost div{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:700}
+.cost i{display:block;height:14px;background:var(--or);border-radius:99px}
+@media(max-width:700px){.arcols{grid-template-columns:1fr}.cost div{grid-template-columns:7em minmax(0,1fr) auto}}
+/* form */
+.ask{background:var(--dark);color:#fff}
+.ask .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:start;max-width:1400px}
+.ask h2 em{font-style:normal;color:var(--or)}
+.ask p{font-size:19px;opacity:.9}
+.steps{display:grid;gap:14px;margin-top:26px}
+.steps div{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.steps b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--or);display:grid;place-items:center;font:900 19px Archivo}
+form.f{background:#fff;color:#1b1714;border-radius:22px;padding:26px;display:grid;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+form.f label{font-weight:800;font-size:15px;display:block;margin-bottom:5px}
+form.f input,form.f textarea{width:100%;font-size:16px;padding:12px 14px;border:2px solid #e4dbd0;border-radius:12px;min-height:50px;background:#fff;color:#1b1714}
+form.f textarea{min-height:90px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.picked{display:flex;gap:6px;flex-wrap:wrap}
+.picked img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.res{background:#f6f0e8;border-radius:14px;padding:16px;display:grid;gap:10px}
+.res .row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.ask .w{grid-template-columns:1fr}}
+footer{background:#0f0c09;color:#cfc6bc;padding:36px 0;font-size:14px}
+footer a{color:#fff}
+@media(max-width:700px){.fbar .w{gap:8px;padding-top:10px;padding-bottom:10px}.ctl{flex-basis:100%;overflow-x:auto;scrollbar-width:none}.dd{flex:none}.pop{position:fixed;left:12px;right:12px;top:180px;width:auto}.stats{gap:16px}.stats .n{font-size:20px}.hist{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.acts{margin-bottom:10px}.acts2{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}.acts2 .ghost{flex:1;min-height:46px}
+#pinbox,#sharebox,[data-shb],#qsh{background:#f6f1ea;border-radius:16px;padding:16px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#pinbox[hidden],#sharebox[hidden],[data-shb][hidden]{display:none}
+#pinbox b,#sharebox b,[data-shb] b,#qsh b{width:100%}
+.nb{display:flex;gap:8px;width:100%}.nb input{flex:1;min-height:46px;border:2px solid #e2d9cd;border-radius:12px;padding:0 12px;font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+details.src{margin-top:22px;font-size:12px;color:#9a8f84}details.src summary{cursor:pointer;width:max-content}details.src a{color:#9a8f84}
+.near{grid-column:1/-1;column-span:all;break-inside:avoid;background:#1d1a17;color:#fff;border-radius:22px;padding:22px 26px;margin:10px 0 22px;display:flex;flex-direction:column;gap:4px}.near b{font-size:24px}.near span{opacity:.75}
+.bc{display:grid;grid-template-columns:260px 1fr;gap:26px;padding:26px 0;border-top:1px solid #eee3d6}
+.coll{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:18px;overflow:hidden;aspect-ratio:1;background:#eee3d6}.coll img,.coll span{width:100%;height:100%;object-fit:cover;display:block;background:#efe7dc}
+.bcx h3{font-size:28px;margin:0 0 4px}
+.qzb{padding:34px clamp(18px,4vw,56px) 40px;max-width:1300px;margin:0 auto}
+#qz{width:min(1300px,96vw);max-height:94vh;border:0;border-radius:28px;padding:0}
+.qh h2{font-size:clamp(30px,4vw,56px);margin:6px 0 12px;line-height:1}
+.qbar{height:8px;background:#eee3d6;border-radius:9px;overflow:hidden;margin-bottom:20px}.qbar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.qp{display:grid;grid-template-columns:1fr 1fr;gap:16px}.qp button{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:#eee}.qp img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.qp button:hover img{transform:scale(1.04)}
+.qp span{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:99px;padding:10px 20px;font-weight:900;font-size:18px}
+.qr div{display:grid;grid-template-columns:200px 1fr 60px;gap:12px;align-items:center;margin:8px 0}.qr i{height:14px;background:var(--or);border-radius:9px;display:block}
+.hq{color:#fff!important;font-weight:800;text-decoration:underline}
+#brd{width:min(1200px,96vw);max-height:94vh;border:0;border-radius:28px;padding:0}
+@media(max-width:700px){.bc{grid-template-columns:1fr}.qp{grid-template-columns:1fr}.qp button{aspect-ratio:16/10}.qr div{grid-template-columns:120px 1fr 50px}}
+
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}.hpill{border:0;border-radius:99px;min-height:48px;padding:0 22px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;background:rgba(255,255,255,.95);color:#1d1a17}.hpill.lt{background:rgba(0,0,0,.35);color:#fff;border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+#feed{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000}
+#fl2{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.sl{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.sl .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(30px) brightness(.5)}
+.sl .fg{position:relative;max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:800px){.sl .fg{width:100%;height:100%;object-fit:cover}}
+.sl .ov{position:absolute;left:0;right:0;bottom:0;padding:80px 90px 28px 22px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
+.sl .ov h3{font-size:clamp(24px,4vw,40px);line-height:1.05;margin:6px 0}
+.sl .tag{font-size:14px;opacity:.85;font-weight:700}
+.fp{font-size:30px;font-weight:900}.fp small{display:block;font-size:12px;font-weight:600;opacity:.7}
+.sl .dots{margin:8px 0 14px}.sl .ov .btn{width:min(420px,100%)}
+.rail{position:absolute;right:12px;bottom:150px;display:flex;flex-direction:column;gap:16px}
+.rail button{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-weight:800;font-size:12px;text-shadow:0 1px 4px #000}
+.rail b{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);display:grid;place-items:center;font-size:26px}
+.rail [aria-pressed=true] b{background:var(--or)}
+.burst{position:absolute;left:50%;top:45%;font-size:140px;color:#fff;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;text-shadow:0 4px 30px rgba(255,80,40,.8)}
+.burst.boom{animation:bu .8s ease}@keyframes bu{30%{transform:translate(-50%,-50%) scale(1.1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+#fx{position:fixed;top:14px;right:14px;z-index:5}
+.ftop{position:fixed;top:16px;left:18px;z-index:5;color:#fff;font-weight:900;font-size:18px;text-shadow:0 1px 6px #000}
+#fhint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;background:rgba(0,0,0,.7);color:#fff;border-radius:20px;padding:18px 24px;font-weight:800;text-align:center;pointer-events:none}
+.fab{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:18px;padding:0 26px}
+#askD{width:min(760px,100vw);max-height:100dvh;border:0;border-radius:30px;padding:0;background:#fff}
+@media(max-width:700px){#askD{width:100vw;height:100dvh;border-radius:0;margin:0;max-width:none}}
+.akb{padding:34px clamp(20px,4vw,48px) 36px}
+.akb h2{font-size:clamp(34px,6vw,58px);line-height:.95;margin:0 0 10px}.akb h2 em{color:var(--or);font-style:normal}
+.aki{display:flex;gap:14px;align-items:center;background:#f6f1ea;border-radius:18px;padding:12px;margin:14px 0}.aki>img{width:84px;height:84px;border-radius:12px;object-fit:cover}.aki b{display:block;font-size:18px}.aki .picked img{width:44px;height:44px}
+.akw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.akw button{border:2px solid #e2d9cd;background:#fff;border-radius:99px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}.akw button[aria-pressed=true]{background:var(--ink,#1d1a17);color:#fff;border-color:transparent}
+.akph{display:flex;align-items:center;justify-content:center;gap:10px;border:3px dashed #e2b79a;border-radius:20px;min-height:96px;font-weight:900;font-size:20px;color:var(--or);cursor:pointer;background:#fff8f3;margin-bottom:8px}
+.akph input{position:absolute;opacity:0;width:1px;height:1px}
+#akThumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}#akThumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.akf{display:grid;gap:12px}.akf input,.akf textarea{width:100%;min-height:54px;border:2px solid #e2d9cd;border-radius:14px;padding:0 16px;font:inherit;font-size:17px}.akf textarea{min-height:90px;padding:12px 16px}
+.akf .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.akf .btn{min-height:64px;font-size:22px}
+.akok{text-align:center;padding:30px 0}.akok .big{font-size:70px}
+.onas{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}.onas h2{font-size:clamp(34px,4.5vw,64px);line-height:1;margin:8px 0 16px}.onas p{font-size:19px}
+.refs{display:grid;gap:14px}.refs div{background:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.06)}.refs b{font-size:22px}.refs span{color:var(--mut)}
+#akWhat button{font-size:18px;min-height:56px}
+@media(max-width:800px){.onas{grid-template-columns:1fr;gap:24px}}
+
+.akest{background:#fff3e8;border-radius:16px;padding:14px 16px;display:grid;gap:4px}.akest b{font-size:22px;color:var(--or)}.akest span{font-size:14px;color:var(--mut)}#akDone .akest{margin:10px auto 14px;max-width:460px}
+.qaw{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:start}
+.qaw h2{font-size:clamp(34px,4.5vw,64px);line-height:1;margin:8px 0 14px}
+#qaS{width:100%;min-height:58px;border:2px solid #e2d9cd;border-radius:16px;padding:0 18px;font:inherit;font-size:18px;margin:8px 0 12px}
+#qaCats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+details.qa{border-bottom:1px solid #eee3d6;padding:4px 0}details.qa summary{cursor:pointer;font-weight:800;font-size:19px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}details.qa summary::after{content:'+';color:var(--or);font-size:26px;line-height:1}details.qa[open] summary::after{content:'–'}
+details.qa p{font-size:17px;margin:0 0 8px;max-width:720px}
+.aibox{background:#1d1a17;color:#fff;border-radius:26px;padding:26px;margin-top:22px}.aibox h3{font-size:26px;margin:0 0 6px}.aibox p{opacity:.8;margin:0 0 14px}
+.aibox textarea{width:100%;min-height:96px;border:0;border-radius:16px;padding:14px 16px;font:inherit;font-size:17px}
+.aibox .row{margin:10px 0 0}.aibox label.ghost{color:#fff;border-color:rgba(255,255,255,.4);cursor:pointer;display:inline-flex;align-items:center}.aibox label input{position:absolute;opacity:0;width:1px;height:1px}
+#aiA{white-space:pre-wrap;background:rgba(255,255,255,.08);border-radius:16px;padding:16px;margin-top:14px;font-size:17px;line-height:1.5}
+@media(max-width:900px){.qaw{grid-template-columns:1fr;gap:20px}}
+
+.x{width:auto!important;height:46px!important;border-radius:99px!important;padding:0 18px 0 14px!important;font-size:17px!important;font-weight:800;display:flex;align-items:center;gap:6px;font-family:inherit}
+.x::after{content:"Zavřít";font-size:16px}
+#askD .x,#qz .x,#brd .x{position:sticky!important;top:12px;float:right;margin:12px 12px -58px 0;right:auto}
+html:has(dialog[open]),html.lock,html.lock body{overflow:hidden!important}
+dialog,dialog *{overscroll-behavior:contain}
+.trd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.trd b{flex-basis:100%;font-size:15px}.trd span{background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:99px;padding:6px 14px;font-size:15px}
+.hq2{display:flex;gap:8px;background:#fff;border-radius:20px;padding:8px;max-width:980px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.hq2 input{flex:1;border:0;font:inherit;font-size:20px;padding:0 16px;min-height:60px;border-radius:14px;outline:0;min-width:0}
+.hq2 .btn{min-height:60px;font-size:20px;padding:0 30px}
+.sugs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}.sugs button{border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.3);color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)}
+#aiSay{background:#fff3e8;border-radius:16px;padding:14px 18px;margin:0 0 14px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 14px}.tags button{border:0;background:#f1ebe3;border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;font-size:14px;color:var(--or);cursor:pointer}.tags button:hover{background:var(--or);color:#fff}
+.dpall .tagc{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.dpall .tagc:hover{color:var(--or)}
+.relqa{margin:18px 0}.relqa h3{margin:0 0 6px}.relqa details{border-bottom:1px solid #eee;padding:10px 0}.relqa summary{font-weight:800;cursor:pointer}.relqa p{margin:8px 0 0;color:var(--mut)}
+.dcall{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#1d1a17;color:#fff;border-radius:20px;padding:16px 18px;margin:16px 0}.dcall>div{flex:1 1 220px}.dcall b{display:block;font-size:19px}.dcall span{font-size:14px;opacity:.75}.dcall .ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.callfab{position:fixed;right:16px;bottom:18px;z-index:41;width:60px;height:60px;border-radius:50%;background:#25a244;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-decoration:none}
+@media(max-width:700px){.hq2 input{font-size:17px}.hq2 .btn{padding:0 16px;font-size:17px}}
+#tj{position:fixed;right:16px;bottom:90px;z-index:60}
+.tjf{width:68px;height:68px;border-radius:50%;border:3px solid #fff;background:#fff3e8;padding:4px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:tjw 4s ease-in-out infinite}.tjf svg{width:100%;height:100%}
+@keyframes tjw{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-12deg)}96%{transform:rotate(10deg)}}
+.tjb{position:absolute;right:78px;bottom:10px;width:260px;background:#fff;color:#1d1a17;border-radius:18px 18px 4px 18px;padding:12px 30px 12px 14px;font-size:15px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer}
+.tjbx{position:absolute;right:6px;top:4px;border:0;background:none;font-size:18px;cursor:pointer;color:#999}
+.tjp{position:fixed;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - 32px));background:#fff;color:#1d1a17;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden}
+.tjp[hidden]{display:none}
+.tjp header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1d1a17;color:#fff}.tjp header svg{width:44px;height:44px}.tjp header div{flex:1}.tjp header b{display:block;font-size:18px}.tjp header span{font-size:13px;opacity:.7}
+.tjx{border:0;background:#fff;color:#1d1a17;border-radius:99px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}
+.tjm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}.tjm div{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4;white-space:pre-wrap}.tjm .tj{background:#f4efe8;align-self:flex-start;border-bottom-left-radius:4px}.tjm .me{background:var(--or);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.tjs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}.tjs button{border:1.5px solid #e2d9cd;background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.tjp form{display:flex;gap:6px;padding:8px 14px}.tjp input{flex:1;border:2px solid #e2d9cd;border-radius:14px;padding:0 14px;min-height:48px;font:inherit;font-size:16px;min-width:0}.tjp form .btn{min-height:48px;padding:0 18px}
+.tjc{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 14px;font-weight:800}.tjc a{color:#1a8a3a;text-decoration:none}
+@media(max-width:700px){.tjp{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}#tj{right:12px;bottom:86px}.tjf{width:58px;height:58px}.tjb{width:210px;right:66px}}
+.logo .loc{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.7;color:#fff;margin-top:-2px}.hloc{display:inline-block;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:8px 16px;font-weight:800;font-size:15px;margin-bottom:14px}
+.shr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.shr a,.shr button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:16px;padding:12px 4px;font:inherit;font-weight:800;font-size:13px;text-decoration:none;color:#fff;cursor:pointer}.shr svg{width:30px;height:30px}.s-wa{background:#25d366}.s-fb{background:#1877f2}.s-ml{background:#6b625a}.s-ln{background:#1d1a17}
+.phi{width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:6px;color:#fff}.tjc .phi{color:#1a8a3a}.callfab .phi{width:30px;height:30px;margin:0}
+.dcall .btn{background:#25a244;color:#fff;font-size:20px;box-shadow:none}
+#qaCats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:14px 0}
+.qcat{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid #e2d9cd;background:#fff;border-radius:16px;padding:12px 14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-align:left}.qcat i{font-style:normal;background:var(--or);color:#fff;border-radius:99px;padding:2px 9px;font-size:13px}.qcat[aria-pressed=true]{background:#1d1a17;color:#fff;border-color:transparent}
+.qmore{width:100%;margin-top:12px;min-height:52px}
+#qaN{display:inline-block;background:#fff3e8;color:var(--or);font-weight:900;border-radius:99px;padding:6px 14px;margin:6px 0}
+.fbar{transition:transform .25s}.fbar.hid{transform:translateY(-140%);pointer-events:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+<a class="logo" href="#">TOJAKO <span>stavba</span><small class="loc">stavby a rekonstrukce na klíč · Plzeňský kraj</small></a>
+<nav aria-label="Sekce"><a href="#galerie">Inspirace</a><a href="#styly">Průvodce styly</a><a href="#poradna">Poradna</a><a href="#kde">Kde stavíme</a><a href="#onas">Kdo jsme</a><a href="#poptavka">Poptávka</a></nav>
+<a class="tel" href="tel:+420774152624">774 152 624</a>
+<button class="fav" id="favBtn" type="button">♥ <span class="fl">Nástěnky</span> <b id="favN">0</b></button>
+<a class="btn" href="#poptavka">Chci rozpočet</a>
+</div></header>
+
+<section class="hero" style="padding:0"><img id="heroImg" alt=""><div class="w">
+<span class="hloc">📍 Stavby a rekonstrukce na klíč · Plzeň a celý Plzeňský kraj</span><h1>Najděte svůj styl. <em>Postavíme vám ho.</em></h1>
+<p>Inspirační galerie pro Plzeňský kraj. Koupelny, kuchyně, obýváky, podkroví i celé domy, u každého paleta barev, styl a cena u nás v kraji.</p><div class="hbtns"><button class="hpill" type="button" data-feed>▶ Projíždět inspirace jako na TikToku</button><button class="hpill lt" type="button" data-quiz>Nevíte, co chcete? Kvíz ›</button></div>
+<form class="hq2" id="hsQform" role="search"><input id="hsQ" type="search" placeholder="Napište, co hledáte… např. světlá koupelna se dřevem do 300 tisíc" aria-label="Co hledáte"><button class="btn" id="hsQgo" type="submit">Hledat</button></form><div class="sugs"><button type="button" data-sug>Bílá koupelna s dřevem</button><button type="button" data-sug>Skandinávská kuchyně</button><button type="button" data-sug>Moderní dům do 6 milionů</button><button type="button" data-sug>Tmavá ložnice</button><button type="button" data-sug>Podkroví ze dřeva</button></div><form class="search" id="hsearch" hidden>
+<label>  <span>Co plánujete</span><select id="hsR"><option value="">Cokoli</option></select></label>
+<label><span>Styl</span><select id="hsS"><option value="">Jakýkoli</option></select></label>
+<label><span>Vaše PSČ</span><input id="hsP" inputmode="numeric" maxlength="6" placeholder="např. 326 00"></label>
+<button class="btn" type="submit">Hledat</button>
+</form>
+<div class="hstats" id="hstats"></div>
+</div><div class="hcred" id="heroCr"></div></section>
+
+<div class="w"><div class="cats" id="cats" role="group" aria-label="Místnost"></div></div>
+
+<section id="trendy" class="sand"><div class="w">
+<div class="sec-h"><div><span class="kick">Trendy 2026</span><h2>Co se teď staví a maluje</h2><p>Shrnutí letošních trendů od designérů a výrobců. Klikněte a uvidíte interiéry z galerie, které do trendu sedí.</p></div></div>
+<div class="trends" id="trends"></div>
+<p class="small" style="margin-top:14px">Zdroje: <a href="https://www.1stdibs.com/blogs/the-study/interior-design-trends-2026" target="_blank" rel="noopener">1stDibs</a>, <a href="https://home.by.me/en/decor-magazine/decor-ideas/interior-design-trends/interior-design-trends-warm-personal-style" target="_blank" rel="noopener">HomeByMe</a>, <a href="https://www.fapceramiche.com/en/news-events/news/2026-interior-design-trends-colours-styles-and-new-interiors-according-pinterest-predicts/" target="_blank" rel="noopener">FAP ceramiche / Pinterest Predicts</a>, <a href="https://www.bontempi.it/en/?p=160633" target="_blank" rel="noopener">Bontempi</a>.</p>
+<div class="sec-h" style="margin-top:60px"><div><span class="kick">Palety z galerie</span><h2>Barvy, které spolu fungují</h2><p>Barvy vytažené přímo z fotek. Vezměte si je do vzorníku, nebo nám pošlete, kterou chcete.</p></div></div>
+<div class="palg" id="palg"></div>
+</div></section>
+
+<div class="w"><div id="aiSay" hidden></div></div><div class="fbar" id="galerie"><div class="w">
+<div class="chips" id="roomChips" role="group" aria-label="Místnost"></div>
+<div class="ctl">
+<div class="dd"><button type="button" id="b-s" aria-expanded="false">Styl ▾</button><div class="pop" id="p-s" hidden></div></div>
+<div class="dd"><button type="button" id="b-c" aria-expanded="false">Barva ▾</button><div class="pop" id="p-c" hidden></div></div>
+<div class="dd"><button type="button" id="b-m" aria-expanded="false">Materiál ▾</button><div class="pop" id="p-m" hidden></div></div>
+<div class="dd"><button type="button" id="b-p" aria-expanded="false">Cena ▾</button><div class="pop" id="p-p" hidden></div></div>
+<div class="dd"><button type="button" id="b-o" aria-expanded="false">Řadit ▾</button><div class="pop" id="p-o" hidden></div></div>
+<button class="reset" id="reset" type="button" hidden>Zrušit filtry</button>
+</div>
+</div></div>
+
+<main class="w">
+<div class="stats" id="stats"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>Tahle kombinace nic nenašla. <button class="reset" type="button" id="reset2">Zrušit filtry</button></div>
+<div class="more"><button class="btn" id="more" type="button">Načíst další</button></div>
+<p class="small" style="padding-bottom:30px">Ceny jsou ukázkové a orientační (Plzeňský kraj 2026, práce i materiál s DPH, bez nábytku a spotřebičů, u domů bez pozemku a přípojek). Přesnou cenu dostanete po prohlídce. Fotky jsou inspirace z Unsplash a Pexels, ne naše realizace.</p>
+</main>
+
+<section id="styly" class="sand"><div class="w">
+<div class="sec-h"><div><span class="kick">Průvodce styly</span><h2>Jaký styl je ten váš?</h2><p>Krátké články od architekta: jak styl poznat, jaké barvy a materiály k němu patří, na co si dát pozor při rekonstrukci a kolik stojí.</p></div></div>
+<div class="styles" id="styles"></div>
+</div></section>
+
+<section id="poradna"><div class="w qaw"><div><span class="kick">Poradna</span><h2>Ptejte se na cokoli</h2><p style="font-size:19px;color:var(--mut)">Odpovědi architekta a party na nejčastější otázky o rekonstrukcích a stavbě v Plzeňském kraji.</p>
+<div class="aibox" id="ai" hidden><h3>AI poradce TOJAKO</h3><p>Napište otázku nebo přiložte fotku bytu. Odpoví hned, podle našich zkušeností a cen.</p><form id="aiF"><textarea id="aiQ" placeholder="Např. Kolik by stála koupelna 5 m² v paneláku na Slovanech?" aria-label="Vaše otázka"></textarea><div class="row"><button class="btn" id="aiGo" type="submit">Zeptat se</button><label class="ghost" id="aiPhW" hidden><input type="file" id="aiPh" accept="image/*" multiple><span id="aiPhL">📷 Přidat fotku</span></label></div></form><div id="aiA" hidden aria-live="polite"></div><div class="row" id="aiCta" hidden><button class="btn" type="button" data-ask-open>Chci přesný rozpočet</button></div></div></div>
+<div><input id="qaS" type="search" placeholder="Hledat v poradně, např. hydroizolace" aria-label="Hledat v poradně"><div id="qaCats"></div><span class="small" id="qaN"></span><div id="qaList"></div></div></div></section>
+<section id="kde"><div class="w where">
+<div>
+<span class="kick">Kde stavíme</span>
+<h2>Jak daleko to máme k vám?</h2>
+<p style="font-size:19px;color:var(--mut)">Zadejte PSČ. Spočítáme orientační vzdálenost od naší základny v Líních u Plzně a řekneme, jestli jste v naší oblasti.</p>
+<div class="psc"><input id="psc" inputmode="numeric" maxlength="6" placeholder="PSČ, např. 339 01" aria-label="PSČ"><button class="btn" id="pscGo" type="button">Spočítat</button></div>
+<div class="wres" id="wres"><span class="small">Pokrýváme celý Plzeňský kraj: Plzeň, Rokycany, Klatovy, Domažlice, Tachov, Stříbro, Přeštice, Nepomuk a okolí.</span></div>
+</div>
+<svg class="map" id="map" viewBox="0 0 640 600" role="img" aria-label="Mapa měst Plzeňského kraje"></svg>
+</div></section>
+
+<section class="ask" id="poptavka"><div class="w" style="display:block;text-align:center"><h2 style="margin:0 auto 14px;max-width:900px">Líbí se vám něco? <em>Řekněte si o rozpočet.</em></h2><p style="margin:0 auto 26px;max-width:640px">Jeden krok, telefon a pár fotek. Zbytek doladíme po telefonu.</p><button class="btn big" type="button" data-ask-open style="min-width:min(420px,100%)">Chci rozpočet</button></div></section>
+<section id="onas" class="sand"><div class="w onas"><div><span class="kick">Kdo jsme</span><h2>Architekt a parta pod jednou střechou</h2><p>TOJAKO stavba vychází z architektonického ateliéru TOJAKO z Líní u Plzně. Navrhneme a postavíme, a protože pracujeme jen v Plzeňském kraji, jsme na stavbě často.</p><p class="trd"><b>Vlastní parta</b><span>Bourací práce</span><span>Obklady a dlažby</span><span>Zateplení</span><span>Zednické práce</span></p><p class="trd"><b>Řemeslníci, se kterými dlouhodobě spolupracujeme</b><span>Zedníci</span><span>Svářeči</span><span>Elektrikáři</span><span>Instalatéři a topenáři</span></p><p class="small" style="color:var(--mut)">Vše koordinujeme my, vy řešíte jen jednoho člověka.</p></div><div class="refs"><div><b>Architekt v týmu</b><span>Návrh, výběr materiálů a dohled na stavbě</span></div><div><b>Jeden kontakt</b><span>Od prvního telefonu po úklid</span></div><div><b>Rozpočet po položkách</b><span>Změny vždy odsouhlasíme předem</span></div></div></section>
+<div hidden><div id="picked"></div><span id="pickedT"></span><form id="form"></form><input id="fz"><input id="fm"><input id="fl"><input id="fn"><input id="fp"><div id="res"></div><a id="wa"></a><button id="copy" type="button"></button><span id="copyT"></span></div>
+
+<footer><div class="w">
+<p><strong>TOJAKO stavba</strong> · rekonstrukce a stavby v Plzni a Plzeňském kraji · <a href="tel:+420774152624">774 152 624</a></p>
+<p>Fotografie: <a href="https://unsplash.com/?utm_source=tojako&utm_medium=referral">Unsplash</a> a <a href="https://www.pexels.com/">Pexels</a> podle jejich licencí. Autor a odkaz jsou v detailu pod ⓘ. Ceny jsou ukázkové odhady, nejde o nabídku. Palety barev jsou spočítané z fotek a odstíny na monitoru se mohou lišit od skutečných barev.</p>
+</div></footer>
+
+<dialog id="dlg" aria-label="Detail interiéru"><button class="x" id="x" type="button" aria-label="Zavřít">×</button><div class="md">
+<div class="ph"><div class="phw"><button class="nav l" id="prev" type="button" aria-label="Předchozí fotka">‹</button><div class="car" id="car"></div><button class="nav r" id="next" type="button" aria-label="Další fotka">›</button></div><div class="thumbs" id="thumbs"></div></div>
+<div class="bd" id="dBd"></div>
+</div></dialog>
+<dialog id="art" aria-label="Článek o stylu"><button class="x" id="ax" type="button" aria-label="Zavřít">×</button><div class="ar" id="arBody"></div></dialog>
+<button class="btn fab" type="button" data-feed>▶ Scrollovat</button>
+<dialog id="feed" aria-label="Scrollování inspirací"><span class="ftop">TOJAKO <span style="color:var(--or)">stavba</span></span><button class="x" id="fx" type="button" aria-label="Zavřít">×</button><div id="fhint" hidden>Scrollujte nahoru ↑<br>2× ťukněte = líbí se mi</div><div id="fl2"></div></dialog>
+<dialog id="askD" aria-label="Poptávka"><button class="x" id="akx" type="button" aria-label="Zavřít">×</button><div class="akb">
+<form id="akForm" novalidate><span class="kick" id="akKick">Zdarma a nezávazně</span><h2 id="akH">Co chcete postavit nebo předělat?</h2><div id="akIns"></div>
+<div class="akw" id="akWhat"><button type="button" data-w="koupelna">Koupelna</button><button type="button" data-w="kuchyne">Kuchyně</button><button type="button" data-w="byt">Celý byt</button><button type="button" data-w="dum">Dům</button><button type="button" data-w="podkrovi">Podkroví</button><button type="button" data-w="jine">Něco jiného</button></div>
+<div id="akRest" hidden>
+<label class="akph"><input type="file" id="akPh" accept="image/*" multiple>📷 <span id="akPhL">Přidat fotky</span></label><div id="akThumbs"></div>
+<div class="akf"><div id="akPlot" hidden><span class="small" style="font-weight:800">Máte pozemek?</span><div class="akw" style="margin:6px 0 0"><button type="button" data-p="ano">Ano</button><button type="button" data-p="hledam">Hledám</button><button type="button" data-p="dum">Mám starý dům</button></div></div>
+<input id="akLink" type="url" inputmode="url" placeholder="Odkaz na inzerát bytu (nepovinné)" aria-label="Odkaz na inzerát" hidden><textarea id="akDesc" placeholder="Krátce popište, co chcete (nepovinné)" aria-label="Popis"></textarea>
+<div class="r2"><input id="akM2" inputmode="decimal" placeholder="Plocha m² (stačí odhad)" aria-label="Plocha v m²"><input id="akZip" inputmode="numeric" maxlength="6" placeholder="PSČ" aria-label="PSČ"></div>
+<div class="r2"><input id="akName" autocomplete="name" placeholder="Jméno" aria-label="Jméno"><input id="akTel" type="tel" autocomplete="tel" placeholder="Telefon" aria-label="Telefon"></div>
+<input id="akMail" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail">
+<div id="akEst" class="akest" hidden></div><span class="small" id="akErr" hidden style="color:#c0392b;font-weight:800">Napište prosím telefon nebo e-mail, ať se vám můžeme ozvat.</span>
+<button class="btn big" type="submit" id="akGo">Chci rozpočet</button><span class="small" id="akSub">Zavoláme do 48 hodin. Jen Plzeňský kraj. Nebo rovnou volejte 774 152 624.</span></div></div></form>
+<div id="akDone" class="akok" hidden><div class="big">✓</div><h2>Skoro hotovo</h2><div id="akEst2" class="akest"></div><p>Zpráva je připravená. Odešlete ji do WhatsAppu a do 48 hodin se ozveme.</p><div class="row" style="justify-content:center"><a class="btn big wa" id="akWa" href="#" target="_blank" rel="noopener">Odeslat přes WhatsApp</a><a class="ghost" href="tel:+420774152624">Zavolat</a></div><p class="small" id="akNote"></p></div>
+</div></dialog><dialog id="brd" aria-label="Nástěnky"><button class="x" id="bx" type="button" aria-label="Zavřít">×</button><div class="ar" id="brdBody"></div></dialog>
+<dialog id="qz" aria-label="Kvíz: najděte svůj styl"><button class="x" id="qx" type="button" aria-label="Zavřít">×</button><div class="qzb" id="qzBody"></div></dialog><a class="callfab" href="tel:+420774152624" aria-label="Zavolat 774 152 624"><svg class="phi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a><script>fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{window.__D=d;const s=document.createElement('script');s.src='app.js?v='+(d.v||1);document.body.appendChild(s)})</script></body></html>
