@@ -585,6 +585,28 @@ const cr=id=>{const p=P[id];return `Foto: <a href="${p.src=='p'?'https://www.pex
 new MutationObserver(()=>document.querySelectorAll('#fl2 .sl:not([data-cr])').forEach(s=>{s.dataset.cr=1;const g=G[+s.dataset.g];if(g)s.insertAdjacentHTML('beforeend',`<span class="pcr fcr">${cr(g.cover)}</span>`)})).observe(document.body,{childList:true,subtree:true});
 window.__t={openD:i=>openD(i),G};
 
+// „Tohle vám postavíme“ – každá inspirace jasně říká, že ji stavební firma postaví v Plzeňském kraji
+{const st=document.createElement('style');st.textContent=`
+.card .im{position:relative}.card .band{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;pointer-events:none}
+.card .band b{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}.card .band b small{display:block;font-weight:700;letter-spacing:0;text-transform:none;font-size:12px;opacity:.85}
+.card .go{position:static!important;opacity:1!important;transform:none!important;flex:none;padding:8px 12px!important;font-size:14px;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.sl .ov .pv{display:inline-block;background:var(--or);color:#fff;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:6px 10px;margin-bottom:8px}
+.sl .ov .pv2{font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1.05;margin:0 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.sl .ov .nz{display:block;font-size:13px;opacity:.85;margin-top:8px}
+.pvb{background:#1d1a17;color:#fff;border-radius:20px;padding:16px 18px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.pvb>div:first-child{flex:1 1 260px}.pvb b{display:block;font-size:21px;line-height:1.15}.pvb b em{font-style:normal;color:var(--or)}
+.pvb .pvm{color:var(--or);font-weight:800;white-space:nowrap}@media(max-width:1380px){.logo .loc{display:none}}header nav a{white-space:nowrap}
+.pvb .pvs{display:block;font-size:14px;opacity:.75;margin-top:6px}.pvb ol{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;opacity:.9}.pvb ol li:before{content:attr(data-n);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--or);color:#fff;font-weight:900;font-size:12px;margin-right:6px}
+
+.firmbar{background:var(--or);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:7px 12px;letter-spacing:.02em}.firmbar a{color:#fff}
+@media(max-width:700px){.firmbar{font-size:12.5px}.fbx{display:none}.card .band b small{display:none}}`;document.head.appendChild(st);
+const fb=document.createElement('div');fb.className='firmbar';fb.innerHTML='Stavební firma pro Plzeňský kraj<span class="fbx"> · co se vám tady líbí, to vám postavíme</span> · <a href="tel:+420774152624">774 152 624</a>';document.body.prepend(fb);
+const hl=document.querySelector('.hloc');if(hl)hl.textContent='📍 Stavební firma · stavby a rekonstrukce na klíč · Plzeň a celý Plzeňský kraj';
+const HK={koupelna:['Takovou koupelnu vám <em>postavíme</em>.','Takovou koupelnu vám <em>zrekonstruujeme</em>.'],kuchyne:['Takovou kuchyň vám <em>postavíme</em>.'],dum:['Takový dům vám <em>postavíme</em>.','Takový dům vám <em>postavíme na klíč</em>.'],drevostavba:['Takovou dřevostavbu vám <em>postavíme</em>.'],podkrovi:['Takové podkroví vám <em>vestavíme</em>.']};const hook=g=>{const a=HK[g.r]||['Tohle vám <em>postavíme</em> nebo <em>zrekonstruujeme</em>.'];return a[g.g%a.length]};
+const _o5=openD;openD=function(i){_o5(i);const g=G[i];const d=$('dBd');if(!g||!d||d.querySelector('.pvb'))return;
+d.insertAdjacentHTML('afterbegin',`<div class="pvb"><div><b>${hook(g)}</b><span class="pvs">Nejde o naši realizaci, je to inspirace. Ale přesně tohle umíme postavit i u vás v Plzeňském kraji. <a class="pvm" href="#kde" onclick="this.closest('dialog').close()">📍 Kde stavíme</a></span><ol><li data-n="1">Pošlete nám tuhle inspiraci</li><li data-n="2">Spočítáme rozpočet po položkách</li><li data-n="3">Naše parta to postaví na klíč</li></ol></div><button class="btn big" type="button" data-pvb>${cta(g)}</button></div>`);
+d.querySelector('[data-pvb]').onclick=()=>{const w=$('want');w&&w.click()};};}
+
 // Viditelný odkaz na inspiraci v detailu + adresa v liště prohlížeče
 {const st=document.createElement('style');st.textContent=`.lnkrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#f4efe8;border-radius:16px;padding:10px 12px;margin:0 0 16px}.lnkrow span{font-weight:800;font-size:14px;flex:1 1 100%}.lnkrow input{flex:1 1 200px;min-width:0;border:2px solid #e2d9cd;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:#1d1a17;background:#fff}.lnkrow .btn{min-height:44px;padding:0 16px;font-size:15px}`;document.head.appendChild(st);
 const _o6=openD;openD=function(i){_o6(i);const g=G[i];const d=$('dBd');if(!g||!d||d.querySelector('.lnkrow'))return;
