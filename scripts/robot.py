@@ -26,8 +26,15 @@ Q=[('koupelna','scandinavian bathroom'),('koupelna','modern bathroom apartment')
 ('obyvak','scandinavian living room'),('obyvak','apartment living room'),('obyvak','japandi interior'),('obyvak','minimalist living room'),
 ('loznice','scandinavian bedroom'),('loznice','minimalist bedroom'),('loznice','attic bedroom'),('jidelna','dining room interior'),
 ('detsky','kids room'),('podkrovi','attic interior'),('ostatni','hallway interior'),('ostatni','home office'),
-('dum','modern family house exterior'),('dum','gable house'),('drevostavba','timber house'),('drevostavba','wooden house')]
-BAD=re.compile(r'\b(man|woman|person|people|girl|boy|dog|cat|hotel|restaurant|cafe|store|shop|church|toy|drawing|illustration|render|3d|palm|beach|pool|villa|skyscraper|new york)\b',re.I)
+('dum','modern family house exterior'),('dum','gable house'),('drevostavba','timber house'),('drevostavba','wooden house'),
+('dum','european family house'),('dum','modern bungalow'),('dum','white house black roof'),('dum','brick house modern'),('dum','house with garden terrace'),('dum','scandinavian house exterior'),('dum','single family home facade'),
+('drevostavba','timber frame house'),('drevostavba','wooden facade house'),('drevostavba','scandinavian wooden house'),('drevostavba','larch cladding house'),('drevostavba','modern cabin house'),
+('podkrovi','attic room'),('podkrovi','loft bedroom skylight'),('podkrovi','attic living room'),('podkrovi','roof window interior'),('podkrovi','attic office'),
+('detsky','children bedroom'),('detsky','nursery interior'),('detsky','kids bedroom scandinavian'),('detsky','teen bedroom'),
+('jidelna','dining table interior'),('jidelna','scandinavian dining room'),('jidelna','dining area kitchen'),
+('ostatni','entryway interior'),('ostatni','staircase interior'),('ostatni','walk-in closet'),('ostatni','laundry room')]
+MIN_PER_ROOM=100
+BAD=re.compile(r'\b(man|woman|person|people|girl|boy|dog|cat|hotel|restaurant|cafe|store|shop|church|toy|drawing|illustration|render|3d|palm|beach|pool|villa|mansion|skyscraper|new york|texas|california|florida)\b',re.I)
 SQ=[('scandinav','skan'),('nordic','skan'),('japandi','prir'),('minimal','min'),('industrial','ind'),('loft','ind'),('rustic','rust'),('cabin','rust'),('wood','prir'),('luxur','lux'),('marble','lux'),('classic','klas'),('vintage','klas')]
 KW=[('marble','mramor'),('stone','kamen'),('concrete','beton'),('brick','cihla'),('tile','obklad'),('wood','drevo'),('glass','sklo')]
 DEFM={'koupelna':'obklad','kuchyne':'lak','obyvak':'malba','loznice':'malba','jidelna':'drevo','detsky':'malba','podkrovi':'drevo','ostatni':'malba','dum':'omitka','drevostavba':'drevo'}
@@ -49,8 +56,12 @@ if dead:
     for k in dead:P.pop(k,None)
 # 2) new photos: a few queries per night, next result page each time
 st=D.setdefault('robot',{'page':{}});added=0;budget=int(os.environ.get('ROBOT_QUERIES','12'))
-for room,q in random.sample(Q,min(budget,len(Q))):
-    pg=st['page'].get(q,1)+1;st['page'][q]=pg
+import collections
+cnt=collections.Counter(g['r'] for g in G);weak=[x for x in Q if cnt[x[0]]<MIN_PER_ROOM];rest=[x for x in Q if cnt[x[0]]>=MIN_PER_ROOM]
+random.shuffle(weak);random.shuffle(rest);weak.sort(key=lambda x:cnt[x[0]])
+print('weak rooms',{r:cnt[r] for r in sorted({x[0] for x in weak})})
+for room,q in (weak+rest)[:budget]:
+    pg=st['page'].get(q,0)+1;st['page'][q]=pg
     try:d=json.load(get('https://api.unsplash.com/search/photos?'+urllib.parse.urlencode(dict(query=q,per_page=30,page=pg,content_filter='high'))))
     except Exception as e:print('api',e);break
     for x in d['results']:
