@@ -655,6 +655,7 @@ const inp=$('hsQ'),fm=$('hsQform');if(inp&&fm){
  fm.addEventListener('submit',()=>{const q=inp.value.trim();if(!q){say('Napište, co byste chtěli: třeba <b>„'+EX[ei]+'“</b>. Nebo klikněte na některý návrh pod polem.');return}
   const f=parseQ(q);if(!f.r&&!f.s.length&&!f.c.length&&!f.m.length&&!f.max&&!aiQ)setTimeout(()=>{say('Tomuhle jsme nerozuměli. Zkuste napsat <b>místnost</b> (koupelna, dům…), <b>barvu</b>, <b>materiál</b> nebo <b>cenu</b>. Ukazujeme zatím všechno.',8000);$('aiSay').hidden=true},50);
   else document.getElementById('galerie').scrollIntoView({behavior:'smooth'})});}}
+{const st=document.createElement('style');st.textContent='.hq2{position:relative;z-index:30}.qtip{z-index:40!important}';document.head.appendChild(st)}
 
 // Mobil: kompaktní úvod s pásem fotek hned nahoře, plovoucí tlačítka se nepřekrývají
 {const st=document.createElement('style');st.textContent=`.hstrip{display:none}
@@ -728,7 +729,7 @@ const hn=$('fhint');if(hn){try{if(localStorage.getItem('fhint'))new MutationObse
 const MAILTO='info@tojako.cz';
 async function sendMail(text,o){try{const fd=new FormData();fd.append('_subject','Poptávka z webu ('+(askMode||'podle inspirace')+'): '+(AW[askW||'jine']||['stavba'])[0]+(o.name?' – '+o.name:''));fd.append('_template','box');fd.append('_captcha','false');
  if(o.mail)fd.append('_replyto',o.mail);fd.append('Typ poptávky',askMode||'podle inspirace');fd.append('Jméno',o.name||'–');fd.append('Telefon',o.tel||'–');fd.append('E-mail',o.mail||'–');fd.append('Poptávka',text);fd.append('Stránka',location.href);
- (askFiles||[]).slice(0,5).forEach((f,i)=>fd.append('attachment'+(i?i:''),f,f.name));
+ (askFiles||[]).slice(0,10).forEach((f,i)=>fd.append('attachment'+(i?i:''),f,f.name));
  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),15000);const r=await fetch('https://formsubmit.co/ajax/'+MAILTO,{method:'POST',body:fd,headers:{Accept:'application/json'},signal:ctl.signal});clearTimeout(t);
  const j=await r.json().catch(()=>({}));return r.ok&&j.success!=='false'&&j.success!==false}catch(e){return false}}
 
@@ -782,6 +783,19 @@ const d=document.getElementById('askD');if(d){
   const f=document.createElement('div');f.className='lkfly';f.style.left=(r.left+r.width/2-17)+'px';f.style.top=(r.top+r.height/2-17)+'px';(b.closest('dialog')||document.body).appendChild(f);
   requestAnimationFrame(()=>{f.style.transform=`translate(${t.left+t.width/2-r.left-r.width/2}px,${t.top+t.height/2-r.top-r.height/2}px) scale(.5)`;f.style.opacity='.2'});
   setTimeout(()=>{f.remove();const n=document.getElementById('favN');if(n){n.classList.remove('lkbump');void n.offsetWidth;n.classList.add('lkbump')}},720);toast()},30)},true)}
+
+// Přílohy: fotky i PDF, fotky se před odesláním zmenší (rychlé odeslání i z mobilu), jasně napsané limity
+{const MAXN=10,MAXPDF=5*1024*1024,MAXTOT=9.5*1024*1024;
+ const ph=document.getElementById('akPh');if(ph){ph.setAttribute('accept','image/*,.heic,.heif,application/pdf,.pdf');
+  const lbl=document.getElementById('akPhL');const info=document.createElement('small');info.className='akfinfo';info.textContent='Fotky (JPG, PNG, HEIC) nebo PDF s projektem · až 10 souborů · PDF do 5 MB, fotky zmenšíme sami';(ph.closest('label')||ph.parentElement).insertAdjacentElement('afterend',info);
+  const st=document.createElement('style');st.textContent='.akfinfo{display:block;font-size:12px;color:#8a8076;margin:6px 2px 0}.akfwarn{color:#c0392b;font-weight:700}#akThumbs .pdf{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:10px;background:#f7f2ec;font-weight:900;color:#c0392b;font-size:13px}';document.head.appendChild(st);
+  const shrink=f=>new Promise(res=>{if(!/^image\//.test(f.type)||/heic|heif/i.test(f.type)||f.size<350*1024)return res(f);const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{URL.revokeObjectURL(url);res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.82)};im.onerror=()=>res(f);im.src=url});
+  ph.onchange=async()=>{let fs=[...ph.files],warn=[];if(fs.length>MAXN){warn.push(`poslali jste ${fs.length} souborů, bereme prvních ${MAXN}`);fs=fs.slice(0,MAXN)}
+   fs=fs.filter(f=>{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){if(f.size>MAXPDF){warn.push(`${f.name} má víc než 5 MB`);return false}return true}if(/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name))return true;warn.push(`${f.name} není fotka ani PDF`);return false});
+   lbl&&(lbl.textContent='Připravuji soubory…');const out=await Promise.all(fs.map(shrink));let tot=0;askFiles=out.filter(f=>{tot+=f.size;if(tot>MAXTOT){warn.push(`${f.name} se už nevejde (dohromady max. 10 MB)`);return false}return true});
+   document.getElementById('akThumbs').innerHTML=askFiles.map(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?`<span class="pdf" title="${esc(f.name)}">PDF</span>`:`<img src="${URL.createObjectURL(f)}" alt="">`).join('');
+   const n=askFiles.length;if(lbl)lbl.textContent=n?`${n} ${n==1?'soubor':n<5?'soubory':'souborů'} připraveno`:'Přidat fotky nebo PDF';
+   info.className='akfinfo'+(warn.length?' akfwarn':'');info.textContent=warn.length?warn.join(' · ')+'. Větší soubory pošlete na info@tojako.cz nebo WhatsApp 774 152 624.':'Fotky (JPG, PNG, HEIC) nebo PDF s projektem · až 10 souborů · PDF do 5 MB, fotky zmenšíme sami'}}}
 
 
 }
