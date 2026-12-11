@@ -60,13 +60,14 @@ import collections
 cnt=collections.Counter(g['r'] for g in G);weak=[x for x in Q if cnt[x[0]]<MIN_PER_ROOM];rest=[x for x in Q if cnt[x[0]]>=MIN_PER_ROOM]
 random.shuffle(weak);random.shuffle(rest);weak.sort(key=lambda x:cnt[x[0]])
 print('weak rooms',{r:cnt[r] for r in sorted({x[0] for x in weak})})
+KNOWN={v.get('s') for v in P.values()}  # stejná fotka může být v P pod jiným klíčem (id fotky vs. slug)
 for room,q in (weak+rest)[:budget]:
     pg=st['page'].get(q,0)+1;st['page'][q]=pg
     try:d=json.load(get('https://api.unsplash.com/search/photos?'+urllib.parse.urlencode(dict(query=q,per_page=30,page=pg,content_filter='high'))))
     except Exception as e:print('api',e);break
     for x in d['results']:
         k=x['id'];alt=x.get('alt_description') or ''
-        if k in P or BAD.search(alt) or x.get('likes',0)<3:continue
+        if k in P or k in KNOWN or BAD.search(alt) or x.get('likes',0)<3:continue
         try:
             im=Image.open(get(x['urls']['raw']+'&w=360&h=260&fit=crop&fm=jpg&q=60',False)).convert('RGB');buf='/tmp/r.jpg';im.save(buf)
             pal=palette(buf)
@@ -81,6 +82,8 @@ for room,q in (weak+rest)[:budget]:
         P[k]=dict(f=k,ar=round(x['width']/x['height'],3),n=x['user']['name'],u=x['user']['username'],s=k,pal=pal,src='u',url=x['urls']['raw']+'&auto=format&fm=webp&q=70',new=str(datetime.date.today()))
         G.append(dict(g=len(G),home=max(g['home'] for g in G)+1,r=room,ids=[k],s=s,c=near(hx(named[0][1]))[2],m=m,t=2,p=p,a=area,w=3,l=0.45,pal=named[:5]));added+=1
 for i,g in enumerate(G):g['g']=i
+from merge import dedupe
+dedupe(D)
 if added:
     from merge import merge
     merge(D,only={k for k,v in P.items() if v.get('new')==str(datetime.date.today())})

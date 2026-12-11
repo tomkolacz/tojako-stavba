@@ -16,6 +16,25 @@ def _thumb(p):
     h=[0]*512
     for r,g,b in im.getdata():h[(r>>5)*64+(g>>5)*8+(b>>5)]+=1
     n=sum(h);return [x/n for x in h]
+def dedupe(D,log=print):
+    """Stejná fotka pod dvěma klíči (id fotky a slug z Unsplash): nechá první výskyt, druhý smaže."""
+    P,G=D['P'],D['G'];key=lambda i:P[i].get('s') or i;seen={};drop=set()
+    for g in sorted(G,key=lambda g:g['g']):
+        keep=[]
+        for i in g['ids']:
+            if i not in P:continue
+            k=key(i)
+            if k in seen and seen[k]!=i:drop.add(i);continue
+            seen.setdefault(k,i)
+            if i not in keep:keep.append(i)
+        g['ids']=keep
+    for i in drop:
+        if i not in seen.values():P.pop(i,None)
+    n0=len(G);G[:]=[g for g in G if g['ids']]
+    for i,g in enumerate(G):g['g']=i
+    if drop or n0!=len(G):log('dedupe: odstraněno duplicitních fotek %d, prázdných galerií %d'%(len(drop),n0-len(G)))
+    return len(drop)
+
 def merge(D,only=None,log=print):
     """only: set of photo ids added this run -> look only at their groups (full pass when None)"""
     P,G=D['P'],D['G']

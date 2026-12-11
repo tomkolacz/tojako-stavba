@@ -1,0 +1,403 @@
+# -*- coding: utf-8 -*-
+"""Statické stránky pro Google a AI vyhledávače.
+
+Z data.json (a _prices.json, pokud existuje) vytvoří:
+  /inspirace/<slug>/index.html  – každá galerie zvlášť
+  /inspirace/index.html         – přehled všech inspirací
+  /clanky/<slug>/index.html     – články z content/clanky/*.md s datem <= dnes
+  /clanky/index.html            – seznam článků
+  sitemap.xml                   – všechny stránky s lastmod
+  blok Novinky v index.html     – 3 nejnovější články (mezi <!--NOVINKY--> a <!--/NOVINKY-->)
+Spouští robot po každém běhu; lze spustit i ručně: python scripts/pages.py
+"""
+import datetime as dt
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://stavba.tojako.cz'
+TEL = '774 152 624'
+TELH = 'tel:+420774152624'
+GA = 'G-HMTGFLSY3T'
+os.chdir(ROOT)
+
+try:
+    from zoneinfo import ZoneInfo
+    TODAY = dt.datetime.now(ZoneInfo('Europe/Prague')).date()
+except Exception:
+    TODAY = dt.date.today()
+if os.environ.get('PAGES_TODAY'):
+    TODAY = dt.date.fromisoformat(os.environ['PAGES_TODAY'])
+
+D = json.load(open('data.json', encoding='utf-8'))
+P, G = D['P'], D['G']
+PR = json.load(open('_prices.json', encoding='utf-8')) if os.path.exists('_prices.json') else {}
+APP = open('app.js', encoding='utf-8').read()
+INDEX = open('index.html', encoding='utf-8').read()
+
+
+def js_obj(name):
+    """Načte jednoduchý objekt `const NAME={...}` z app.js (texty a pole textů)."""
+    m = re.search(r'const ' + name + r'=(\{.*?\})\n', APP) or re.search(r'const ' + name + r'=(\{[^\n]*?\})(?:;|\n)', APP)
+    s = m.group(1)
+    s = re.sub(r"([{,])\s*([A-Za-z_]\w*):", r'\1"\2":', s)
+    s = s.replace("'", '"')
+    return json.loads(s)
+
+
+R = js_obj('R')
+MW = js_obj('MW')
+CTAW = js_obj('CTAW')
+M = js_obj('M')
+S = {}
+for k, n, f, mm, lead in re.findall(r"(\w+):\{n:'([^']*)',f:'([^']*)',m:'([^']*)',slug:'[^']*',lead:'([^']*)'", APP):
+    S[k] = {'n': n, 'f': f, 'm': mm, 'lead': lead}
+LOGO = re.search(r'<svg class="lg".*?</svg>', INDEX, re.S).group(0)
+
+# ------------------------------------------------------------------ pomocné
+esc = lambda s: html.escape(str(s), quote=True)
+
+
+def kc(p):
+    if p >= 1e6:
+        return ('%.1f' % (round(p / 1e5) / 10)).replace('.', ',') + ' mil. Kč'
+    return '{:,}'.format(int(p)).replace(',', ' ') + ' Kč'
+
+
+def slugify(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def fotek(n):
+    return '%d %s' % (n, 'fotka' if n == 1 else 'fotky' if n < 5 else 'fotek')
+
+
+def s_adj(g):
+    r = R[g['r']]
+    st = S.get(g['s']) or {'f': '', 'm': '', 'n': ''}
+    if r[2] == 'f':
+        return st['f']
+    if r[2] == 'n':
+        return re.sub('ý$', 'é', st['m'])
+    return st['m']
+
+
+def title(g):
+    t = (s_adj(g) + ' ' + R[g['r']][1] + ' ' + MW.get(g['m'], '')).strip()
+    return t[:1].upper() + t[1:]
+
+
+def img(id, w=1200):
+    return P[id]['url'] + '&w=%d' % w
+
+
+def credit(id):
+    p = P[id]
+    if p.get('src') == 'p':
+        a, s = 'https://www.pexels.com/photo/%s/' % p['s'], ('Pexels', 'https://www.pexels.com')
+    else:
+        a, s = 'https://unsplash.com/@%s?utm_source=tojako_stavba&utm_medium=referral' % p.get('u', ''), ('Unsplash', 'https://unsplash.com/?utm_source=tojako_stavba&utm_medium=referral')
+    return 'Foto: <a href="%s" rel="noopener">%s</a> / <a href="%s" rel="noopener">%s</a>' % (esc(a), esc(p.get('n', '')), esc(s[1]), s[0])
+
+
+def price(g):
+    x = PR.get(g['ids'][0]) or {}
+    return x.get('p') or g.get('p') or 0, x.get('a') or g.get('a') or 0, x.get('i') or g['g'] + 1
+
+
+GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var tjS=null;try{tjS=localStorage.getItem('tj_cookies')}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:tjS==='ano'?'granted':'denied'});gtag('js',new Date());gtag('config','%s');</script>""" % (GA, GA)
+
+CSS = """:root{--or:#f25c19;--ord:#c9450b;--ink:#1b1714;--mut:#6d6359;--line:#ebe4db;--sand:#f6f1ea;--dark:#17120e}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--ord)}h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}h1{font-size:clamp(28px,4.4vw,46px);font-weight:900}h2{font-size:26px;font-weight:800;margin-top:1.6em}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{background:var(--dark);color:#fff}.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.lgo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800}.lg{height:22px;width:auto}.lgo span{opacity:.8;font-weight:600}
+.tel{background:var(--or);color:#fff;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.claim{background:var(--or);color:#fff;font-size:14px;font-weight:700;text-align:center;padding:6px 12px}.claim a{color:#fff}
+.crumb{font-size:14px;color:var(--mut);margin:22px 0 10px}.crumb a{color:var(--mut)}
+.meta{color:var(--mut);margin-bottom:18px}
+.lay{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}@media(max-width:860px){.lay{grid-template-columns:1fr}}
+.ph figure{margin:0 0 18px}.ph img{width:100%;height:auto;border-radius:14px;display:block;background:var(--sand)}.ph figcaption{font-size:12px;color:var(--mut);margin-top:4px}
+.box{position:sticky;top:16px;background:var(--sand);border-radius:16px;padding:22px}.box .p{font-family:Archivo,sans-serif;font-size:34px;font-weight:900}.box small{display:block;color:var(--mut);font-size:13px;margin-bottom:14px}
+.btn{display:block;text-align:center;background:var(--or);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:14px 18px;border-radius:12px;margin:10px 0}.btn:hover{background:var(--ord)}
+.btn.o{background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:16px}
+.pal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pal span{font-size:13px;display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:3px 10px 3px 4px}.pal i{width:18px;height:18px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:12px 0 30px}
+.card{text-decoration:none;color:var(--ink);display:block}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:var(--sand)}.card b{display:block;margin-top:8px;line-height:1.3}.card small{color:var(--mut)}
+.list{columns:3 260px;padding:0;list-style:none}.list li{margin:0 0 6px;break-inside:avoid}
+.art{max-width:760px}.art img{max-width:100%;border-radius:14px}.art p,.art li{font-size:18px}
+.cta{background:var(--sand);border-radius:16px;padding:24px;margin:34px 0}
+footer{background:var(--dark);color:#cfc6bb;font-size:14px;margin-top:50px;padding:26px 0}footer a{color:#fff}
+"""
+
+
+def page(path, t, desc, body, og=None, ld=None, typ='website'):
+    url = SITE + path
+    ogimg = og or 'https://images.unsplash.com/photo-1758565811522-86b7ba4d5300?auto=format&fit=crop&w=1200&h=630&q=75&fm=jpg'
+    lds = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in (ld or []))
+    return """<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(t)s</title><meta name="description" content="%(d)s"><link rel="canonical" href="%(u)s">
+<meta property="og:type" content="%(typ)s"><meta property="og:site_name" content="TOJAKO stavba"><meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:url" content="%(u)s"><meta property="og:image" content="%(og)s">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(t)s"><meta name="twitter:description" content="%(d)s"><meta name="twitter:image" content="%(og)s">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#17120e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>%(css)s</style>%(ld)s
+%(ga)s
+</head><body>
+<div class="claim">📍 Stavební firma z Plzně · stavby a rekonstrukce na klíč v celém Plzeňském kraji · <a href="%(telh)s">☎ %(tel)s</a></div>
+<header class="top"><div class="w"><a class="lgo" href="/" aria-label="TOJAKO stavba – úvod">%(logo)s<span>stavba</span></a><a class="tel" href="%(telh)s">☎ %(tel)s</a></div></header>
+<main class="w">%(body)s</main>
+<footer><div class="w"><p><strong>TOJAKO stavba</strong> · stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji · <a href="%(telh)s">%(tel)s</a> · <a href="mailto:info@tojako.cz">info@tojako.cz</a></p>
+<p><a href="/">Galerie inspirací</a> · <a href="/inspirace/">Všechny inspirace</a> · <a href="/clanky/">Články</a> · <a href="/#poradna">Poradna</a> · <a href="https://tojako.cz/">Architektonický ateliér TOJAKO</a></p>
+<p>Fotografie z Unsplash a Pexels podle jejich licencí, autor je uveden u každé fotky. Ceny jsou orientační ukázkové výpočty, nejde o nabídku.</p></div></footer>
+</body></html>
+""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body)
+
+
+# ------------------------------------------------------------------ inspirace
+items = []
+for g in G:
+    if g['r'] not in R or not g['ids'] or g['ids'][0] not in P:
+        continue
+    t = title(g)
+    cover = g['ids'][0]
+    slug = slugify(t) + '-' + slugify(cover)[:10].strip('-')
+    p, a, hi = price(g)
+    items.append(dict(g=g, t=t, slug=slug, cover=cover, p=p, a=a, hi=hi))
+
+seen = set()
+for it in items:  # jistota jedinečnosti
+    while it['slug'] in seen:
+        it['slug'] += '-x'
+    seen.add(it['slug'])
+
+
+def similar(it, n=6):
+    g = it['g']
+    c = [x for x in items if x is not it and x['g']['r'] == g['r']]
+    c.sort(key=lambda x: (x['g']['s'] != g['s']) * 1.0 + abs((x['p'] or 1) - (it['p'] or 1)) / max(it['p'] or 1, 1))
+    return c[:n]
+
+
+def card(x):
+    return '<a class="card" href="/inspirace/%s/"><img src="%s" alt="%s" loading="lazy" width="400" height="300"><b>%s</b><small>orientačně %s</small></a>' % (
+        x['slug'], esc(img(x['cover'], 500) + '&h=375&fit=crop'), esc(x['t']), esc(x['t']), kc(x['p']))
+
+
+out = {}  # cesta -> html
+for it in items:
+    g, t = it['g'], it['t']
+    room, style = R[g['r']], S.get(g['s'], {'n': '', 'lead': ''})
+    cta = CTAW.get(g['r'], 'Chci to taky u sebe')
+    link = '%s/#i-%d' % (SITE, it['hi'])
+    n = len(g['ids'])
+    desc = '%s v Plzeňském kraji: %s, orientační cena %s na klíč. Postavíme vám to – TOJAKO stavba, cenu po položkách spočítáme do 48 h zdarma.' % (t, fotek(n), kc(it['p']).replace(' ', ' '))
+    figs = ''.join('<figure><img src="%s" alt="%s – fotka %d" %s width="1200" height="%d"><figcaption>%s</figcaption></figure>' % (
+        esc(img(id)), esc(t), i + 1, 'loading="lazy"' if i else 'fetchpriority="high"', round(1200 / (P[id].get('ar') or 1.5)), credit(id))
+        for i, id in enumerate(g['ids']) if id in P)
+    pal = ''.join('<span><i style="background:%s"></i>%s</span>' % (esc(h), esc(nm)) for nm, h in (g.get('pal') or [])[:5])
+    area = ('cca %d m² · ' % it['a']) if it['a'] else ''
+    body = """<p class="crumb"><a href="/">Galerie</a> › <a href="/inspirace/">Inspirace</a> › <a href="/inspirace/#%(rs)s">%(rn)s</a></p>
+<h1>%(t)s</h1><p class="meta">%(sn)s styl · %(rn)s · %(nf)s · stavíme v Plzni a celém Plzeňském kraji</p>
+<div class="lay"><div class="ph">%(figs)s</div>
+<aside class="box"><div class="p">%(kc)s</div><small>orientační cena na klíč (materiál i práce) · %(area)sukázkový výpočet pro Plzeňský kraj</small>
+<a class="btn" href="%(link)s">%(cta)s →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a>
+<p><strong>Postavíme vám to.</strong> Podle fotky spočítáme rozpočet po položkách pro váš byt nebo dům, zdarma a do 48 hodin. Máte vlastní projekt nebo představu? Navrhneme to i na míru.</p>
+<p><strong>Barvy z fotky</strong></p><div class="pal">%(pal)s</div>
+<p><strong>Materiál:</strong> %(mat)s</p></aside></div>
+<h2>%(sn)s styl</h2><p>%(lead)s</p>
+<h2>Podobné inspirace</h2><div class="grid">%(sim)s</div>
+<p><a href="/inspirace/">← Zpět na inspirace</a> · <a href="/">Galerie s filtry a cenami</a></p>""" % dict(
+        rs=room[3], rn=esc(room[0]), t=esc(t), sn=esc(style['n']), nf=fotek(n), figs=figs, kc=kc(it['p']), area=area, link=esc(link), cta=esc(cta),
+        telh=TELH, tel=TEL, pal=pal, mat=esc(M.get(g['m'], '')), lead=esc(style['lead']), sim=''.join(card(x) for x in similar(it)))
+    ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Galerie', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Inspirace', 'item': SITE + '/inspirace/'},
+        {'@type': 'ListItem', 'position': 3, 'name': t}]}]
+    path = '/inspirace/%s/' % it['slug']
+    out[path] = page(path, '%s – orientačně %s | TOJAKO stavba' % (t, kc(it['p']).replace(' ', ' ')), desc, body, img(it['cover'], 1200) + '&h=630&fit=crop&fm=jpg', ld)
+
+# přehled inspirací
+sec = []
+for rk, r in R.items():
+    xs = [x for x in items if x['g']['r'] == rk]
+    if not xs:
+        continue
+    xs.sort(key=lambda x: x['t'])
+    sec.append('<h2 id="%s">%s <small style="color:#6d6359;font-size:16px">(%d)</small></h2><ul class="list">%s</ul>' % (
+        r[3], esc(r[0]), len(xs), ''.join('<li><a href="/inspirace/%s/">%s</a> · %s</li>' % (x['slug'], esc(x['t']), kc(x['p'])) for x in xs)))
+out['/inspirace/'] = page('/inspirace/', 'Inspirace s cenou: koupelny, kuchyně, domy | TOJAKO stavba',
+                          'Všech %d inspirací s orientační cenou na klíč v Plzeňském kraji: koupelny, kuchyně, obýváky, ložnice, domy a dřevostavby. Postavíme vám to – TOJAKO stavba.' % len(items),
+                          '<p class="crumb"><a href="/">Galerie</a> › Inspirace</p><h1>Inspirace s cenou na klíč</h1><p>%d inspirací z koupelen, kuchyní, obýváků i celých domů. U každé je orientační cena v Plzeňském kraji a tlačítko pro rozpočet po položkách zdarma.</p>%s' % (len(items), ''.join(sec)))
+
+# ------------------------------------------------------------------ články
+
+
+def md(s):
+    """Jednoduchý převod Markdownu (nadpisy, odstavce, seznamy, tučné, kurzíva, odkazy, obrázky)."""
+    def inline(t):
+        t = esc(t)
+        t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', r'<img src="\2" alt="\1" loading="lazy">', t)
+        t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', t)
+        t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+        t = re.sub(r'(?<!\*)\*(?!\s)(.+?)\*', r'<em>\1</em>', t)
+        return t
+    outl, buf, lst = [], [], None
+
+    def flush():
+        nonlocal buf, lst
+        if buf:
+            outl.append('<p>%s</p>' % inline(' '.join(buf)))
+            buf = []
+        if lst:
+            outl.append('<%s>%s</%s>' % (lst[0], ''.join('<li>%s</li>' % inline(x) for x in lst[1]), lst[0]))
+            lst = None
+    for line in s.splitlines():
+        l = line.strip()
+        h = re.match(r'(#{2,4})\s+(.*)', l)
+        ul = re.match(r'[-*]\s+(.*)', l)
+        ol = re.match(r'\d+[.)]\s+(.*)', l)
+        if not l:
+            flush()
+        elif h:
+            flush()
+            outl.append('<h%d>%s</h%d>' % (len(h.group(1)), inline(h.group(2)), len(h.group(1))))
+        elif ul or ol:
+            if buf:
+                flush()
+            k = 'ul' if ul else 'ol'
+            if not lst or lst[0] != k:
+                flush()
+                lst = (k, [])
+            lst[1].append((ul or ol).group(1))
+        else:
+            if lst:
+                flush()
+            buf.append(l)
+    flush()
+    return '\n'.join(outl)
+
+
+def front(txt):
+    m = re.match(r'---\s*\n(.*?)\n---\s*\n(.*)', txt, re.S)
+    if not m:
+        return {}, txt
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ':' in line:
+            k, v = line.split(':', 1)
+            v = v.strip()
+            if v.startswith('[') and v.endswith(']'):
+                v = [x.strip().strip('"\'') for x in v[1:-1].split(',') if x.strip()]
+            else:
+                v = v.strip('"\'')
+            meta[k.strip()] = v
+    return meta, m.group(2)
+
+
+arts = []
+cdir = os.path.join('content', 'clanky')
+for fn in sorted(os.listdir(cdir)) if os.path.isdir(cdir) else []:
+    mm = re.match(r'(\d{4}-\d{2}-\d{2})-(.+)\.md$', fn)
+    if not mm:
+        continue
+    meta, text = front(open(os.path.join(cdir, fn), encoding='utf-8').read())
+    try:
+        d = dt.date.fromisoformat(str(meta.get('date') or mm.group(1))[:10])
+    except ValueError:
+        continue
+    if d > TODAY:
+        continue
+    cov = meta.get('cover')
+    arts.append(dict(slug=slugify(mm.group(2)), date=d, t=meta.get('title') or mm.group(2), desc=meta.get('description', ''),
+                     cover=img(cov, 1200) if cov in P else (cov if cov and str(cov).startswith('http') else None), cid=cov if cov in P else None,
+                     tags=meta.get('tags') or [], html=md(text)))
+arts.sort(key=lambda a: a['date'], reverse=True)
+
+
+def dcz(d):
+    return '%d. %d. %d' % (d.day, d.month, d.year)
+
+
+for a in arts:
+    path = '/clanky/%s/' % a['slug']
+    cov = '<img src="%s" alt="%s" width="1200" height="675" style="width:100%%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">%s' % (
+        esc(a['cover']), esc(a['t']), ('<p style="font-size:12px;color:#6d6359">%s</p>' % credit(a['cid'])) if a['cid'] else '') if a['cover'] else ''
+    more = ''.join(['<li><a href="/clanky/%s/">%s</a></li>' % (b['slug'], esc(b['t'])) for b in arts if b is not a][:5])
+    body = """<article class="art"><p class="crumb"><a href="/">Galerie</a> › <a href="/clanky/">Články</a></p>
+<h1>%s</h1><p class="meta">%s · TOJAKO stavba, Plzeňský kraj</p>%s%s
+<div class="cta"><h2 style="margin-top:0">Postavíme vám to</h2><p>Stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji. Rozpočet po položkách spočítáme zdarma do 48 hodin.</p>
+<a class="btn" href="/#poptavka">Chci rozpočet zdarma →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div>
+%s<p><a href="/clanky/">← Všechny články</a></p></article>""" % (
+        esc(a['t']), dcz(a['date']), cov, a['html'], TELH, TEL, ('<h2>Další články</h2><ul>%s</ul>' % more) if more else '')
+    ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': a['t'], 'description': a['desc'], 'datePublished': a['date'].isoformat(),
+           'image': a['cover'] or None, 'inLanguage': 'cs', 'mainEntityOfPage': SITE + path,
+           'author': {'@type': 'Organization', 'name': 'TOJAKO stavba', 'url': SITE + '/'},
+           'publisher': {'@type': 'Organization', 'name': 'TOJAKO stavba', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}}]
+    out[path] = page(path, '%s | TOJAKO stavba' % a['t'], a['desc'] or a['t'], body, (a['cover'] + '&h=630&fit=crop&fm=jpg') if a['cid'] else a['cover'], ld, 'article')
+
+if True:
+    lst = ''.join('<a class="card" href="/clanky/%s/">%s<b>%s</b><small>%s</small></a>' % (
+        a['slug'], ('<img src="%s" alt="" loading="lazy" width="400" height="300">' % esc((P[a['cid']]['url'] + '&w=500&h=375&fit=crop') if a['cid'] else a['cover'])) if a['cover'] else '',
+        esc(a['t']), dcz(a['date'])) for a in arts)
+    out['/clanky/'] = page('/clanky/', 'Články o stavbě a rekonstrukci | TOJAKO stavba',
+                           'Praktické články o stavbě domu a rekonstrukci bytu, koupelny a kuchyně v Plzeňském kraji: ceny, postup, materiály. TOJAKO stavba.',
+                           '<p class="crumb"><a href="/">Galerie</a> › Články</p><h1>Články o stavbě a rekonstrukci</h1>%s' % ('<div class="grid">%s</div>' % lst if lst else '<p>První články připravujeme. Zatím se podívejte do <a href="/#poradna">poradny</a> nebo na <a href="/inspirace/">inspirace s cenou</a>.</p>'))
+
+# ------------------------------------------------------------------ zápis, úklid, sitemap
+MAN = '_pages.json'
+man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
+today = TODAY.isoformat()
+for path, h in out.items():
+    hs = hashlib.sha1(re.sub(r'G-\w+', '', h).encode()).hexdigest()[:16]
+    if man.get(path, [None])[0] != hs:
+        man[path] = [hs, today]
+    fp = os.path.join(ROOT, path.strip('/'), 'index.html')
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    old = open(fp, encoding='utf-8').read() if os.path.exists(fp) else None
+    if old != h:
+        open(fp, 'w', encoding='utf-8', newline='\n').write(h)
+
+# stránky, které zmizely (sloučené galerie): smazat a vyřadit ze sitemapy
+for base in ('inspirace', 'clanky'):
+    bd = os.path.join(ROOT, base)
+    if not os.path.isdir(bd):
+        continue
+    for sub in os.listdir(bd):
+        p = '/%s/%s/' % (base, sub)
+        if os.path.isdir(os.path.join(bd, sub)) and p not in out:
+            shutil.rmtree(os.path.join(bd, sub))
+for p in list(man):
+    if p not in out:
+        del man[p]
+json.dump(man, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+
+home_mod = max([v[1] for v in man.values()] + [today])
+urls = [(SITE + '/', home_mod, '1.0')] + [(SITE + p, man[p][1], '0.8' if p.count('/') == 2 else '0.6') for p in sorted(out)]
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+    '<url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (esc(u), m, pr) for u, m, pr in urls) + '</urlset>\n'
+open('sitemap.xml', 'w', encoding='utf-8', newline='\n').write(sm)
+
+# blok Novinky v index.html (3 nejnovější články)
+nov = ''
+if arts:
+    nov = ('<section id="novinky"><div class="w"><h2>Novinky a články</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:14px 0">%s</div>'
+           '<p><a href="/clanky/" style="font-weight:800;color:var(--or)">Všechny články →</a></p></div></section>') % ''.join(
+        '<a href="/clanky/%s/" style="text-decoration:none;color:inherit">%s<b style="display:block;margin-top:8px;line-height:1.3">%s</b><small style="color:var(--mut)">%s</small></a>' % (
+            a['slug'], ('<img src="%s" alt="" loading="lazy" style="width:100%%;aspect-ratio:4/3;object-fit:cover;border-radius:12px">' % esc((P[a['cid']]['url'] + '&w=500&h=375&fit=crop') if a['cid'] else a['cover'])) if a['cover'] else '',
+            esc(a['t']), dcz(a['date'])) for a in arts[:3])
+new_index = re.sub(r'<!--NOVINKY-->.*?<!--/NOVINKY-->', lambda m: '<!--NOVINKY-->' + nov + '<!--/NOVINKY-->', INDEX, flags=re.S)
+if new_index != INDEX:
+    open('index.html', 'w', encoding='utf-8', newline='').write(new_index)
+
+print('stránek:', len(out), '· inspirací:', len(items), '· článků:', len(arts), '· v sitemapě:', len(urls), '· ceny z webu:', len(PR))
