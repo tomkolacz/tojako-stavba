@@ -487,6 +487,10 @@ document.addEventListener('click',e=>{const t=e.target;
   if(!out&&t.naturalWidth&&getComputedStyle(t).objectFit=='contain'){const r=t.getBoundingClientRect(),k=Math.min(r.width/t.naturalWidth,r.height/t.naturalHeight),w=t.naturalWidth*k,h=t.naturalHeight*k,x0=r.left+(r.width-w)/2,y0=r.top+(r.height-h)/2;out=e.clientX<x0||e.clientX>x0+w||e.clientY<y0||e.clientY>y0+h}
   if(out){dlg.close();return}}
  if(!$('tjP').hidden&&!t.closest('#tj')){$('tjP').hidden=true}});
+// visible photographer credit (Unsplash/Pexels guidelines)
+const cr=id=>{const p=P[id];return `Foto: <a href="${p.src=='p'?'https://www.pexels.com/photo/'+p.s+'/':'https://unsplash.com/@'+p.u+'?utm_source=tojako_stavba&utm_medium=referral'}" target="_blank" rel="noopener">${esc(p.n)}</a> / <a href="${p.src=='p'?'https://www.pexels.com':'https://unsplash.com/?utm_source=tojako_stavba&utm_medium=referral'}" target="_blank" rel="noopener">${p.src=='p'?'Pexels':'Unsplash'}</a>`};
+{const _oc=openD;openD=function(i){_oc(i);const g=G[i];if(!g)return;[...$('car').children].forEach((f,k)=>{if(!f.querySelector('.pcr'))f.insertAdjacentHTML('beforeend',`<span class="pcr">${cr(g.ids[k]||g.cover)}</span>`)})}}
+new MutationObserver(()=>document.querySelectorAll('#fl2 .sl:not([data-cr])').forEach(s=>{s.dataset.cr=1;const g=G[+s.dataset.g];if(g)s.insertAdjacentHTML('beforeend',`<span class="pcr fcr">${cr(g.cover)}</span>`)})).observe(document.body,{childList:true,subtree:true});
 window.__t={openD:i=>openD(i),G};
 
 }
