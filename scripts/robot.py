@@ -81,6 +81,9 @@ for room,q in (weak+rest)[:budget]:
         P[k]=dict(f=k,ar=round(x['width']/x['height'],3),n=x['user']['name'],u=x['user']['username'],s=k,pal=pal,src='u',url=x['urls']['raw']+'&auto=format&fm=webp&q=70',new=str(datetime.date.today()))
         G.append(dict(g=len(G),home=max(g['home'] for g in G)+1,r=room,ids=[k],s=s,c=near(hx(named[0][1]))[2],m=m,t=2,p=p,a=area,w=3,l=0.45,pal=named[:5]));added+=1
 for i,g in enumerate(G):g['g']=i
+if added:
+    from merge import merge
+    merge(D,only={k for k,v in P.items() if v.get('new')==str(datetime.date.today())})
 D['v']=D.get('v',1)+1
 json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
 print('dead',len(dead),'added',added,'total',len(G))
