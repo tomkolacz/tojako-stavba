@@ -1,14 +1,5 @@
 {
 const {P,G}=window.__D;
-// Fotky ze stejné série (stejný fotograf, stejný typ místnosti, podobné barvy) = jedna galerie s jednou cenou; duplicitní snímky pryč
-{const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),pc=g=>(g.pal||[]).slice(0,3).map(x=>hx(x[1]));
- const f=(X,Y)=>X.reduce((s,x)=>s+Math.min(...Y.map(y=>Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]))),0)/X.length,dist=(a,b)=>{const A=pc(a),B=pc(b);return A.length&&B.length?(f(A,B)+f(B,A))/2:999};
- const by={};G.forEach(g=>{const p=P[g.ids[0]]||{},u=p.u||'';if(!u||/^pexels$/i.test(u))return;const k=u+'|'+(/dum|drevo/.test(g.r)?'dum':g.r);(by[k]=by[k]||[]).push(g)});
- const drop=new Set();
- Object.entries(by).forEach(([k,L])=>{const house=k.endsWith('|dum'),cl=[];L.forEach(g=>{const c=cl.find(c=>c.length<8&&(house||c.some(x=>dist(g,x)<25)));c?c.push(g):cl.push([g])});
-  cl.filter(c=>c.length>1).forEach(c=>{const b=c[0],seen=[b];c.slice(1).forEach(g=>{drop.add(g);g.ids.forEach(id=>{if(b.ids.includes(id)||seen.some(s=>dist(s,g)<4&&s.ids.length==1&&g.ids.length==1))return;b.ids.push(id)});seen.push(g)});b.ids=b.ids.slice(0,10)})});
- for(let i=G.length-1;i>=0;i--)if(drop.has(G[i]))G.splice(i,1);G.forEach((g,i)=>g.g=i)}
-
 // Rozpočet po položkách: cena každé inspirace = součet reálných položek (materiál + práce, Plzeňský kraj 2026), podle standardu, který je na fotce vidět
 const DA={koupelna:6,kuchyne:12,obyvak:28,loznice:16,jidelna:18,detsky:14,ostatni:10,podkrovi:40,dum:130,drevostavba:120};
 const SM={lux:1.6,min:1.25,mod:1.2,klas:1.2,ind:1.12,prir:1.08,skan:1.05,rust:1.0};
