@@ -929,6 +929,8 @@ const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{co
  const _bu=window.baseUrl;window.tjIUrl=g=>{const s=window.tjSlug[g.g];return s?location.origin+'/inspirace/'+s+'/':baseUrl()+'#i-'+(g.g+1)};
  const _o7=openD;openD=function(i){_o7(i);const g=G[i];const lr=document.querySelector('#dBd .lnkrow');if(!g||!lr)return;const u=tjIUrl(g);const inp=lr.querySelector('input');if(inp&&u!=inp.value){inp.value=u;const b=lr.querySelector('button');b.onclick=async()=>{try{await navigator.clipboard.writeText(u)}catch(e){inp.select();document.execCommand&&document.execCommand('copy')}b.textContent='✓ Zkopírováno';setTimeout(()=>b.textContent='Kopírovat odkaz',2200)}}};
 }
+{const s=document.createElement('style');s.textContent='.ftx-bot{padding-right:150px}@media(max-width:560px){.ftx-bot{padding-right:0}}';document.head.appendChild(s);
+ addEventListener('hashchange',()=>{if(location.hash=='#poptavka'){openAsk();try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}})}
 
 
 }
