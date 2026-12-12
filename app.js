@@ -1092,6 +1092,14 @@ body:not(.tj-ingal) .fab{opacity:0!important;pointer-events:none!important;trans
  const dn=$('akDone');if(dn){const add=()=>{if(dn.hidden||dn.querySelector('.pp-n'))return;const p=dn.querySelector('p');p&&p.insertAdjacentHTML('afterend',`<ol class="pp-n"><li><b>Do 48 h vám zavoláme</b> a řekneme, s jakou cenou počítat.</li><li><b>Při telefonátu domluvíme termín zaměření</b> u vás (1 990 Kč, dál od Líní 2 490 Kč, při podpisu smlouvy odečteme).</li><li><b>Do 5 pracovních dnů</b> dostanete přesnou nabídku.</li></ol>`)};new MutationObserver(add).observe(dn,{attributes:true,attributeFilter:['hidden']});add()}}
 {const g=$('grid');if(g)new IntersectionObserver(es=>document.body.classList.toggle('tj-ingal',es[0].isIntersecting),{rootMargin:'-20% 0px -20% 0px'}).observe(g);
  const _o=openD;openD=function(i){_o.apply(this,arguments);const o=document.querySelector('#dBd .pvb ol');if(o&&!o.parentNode.querySelector('.pp-lnk'))o.insertAdjacentHTML('afterend','<a class="pvm pp-lnk" href="#postup" onclick="this.closest(\'dialog\').close()" style="display:inline-block;margin-top:6px;font-size:14px">Jak to probíhá a kolik stojí zaměření →</a>')}}
+;(function(){
+// Rozpočet podle typu poptávky (dům ≠ koupelna)
+const BR={koupelna:['do 250 tis.','250–400 tis.','400–600 tis.','přes 600 tis.'],kuchyne:['do 400 tis.','400–700 tis.','0,7–1,2 mil.','přes 1,2 mil.'],byt:['do 800 tis.','0,8–1,5 mil.','1,5–2,5 mil.','přes 2,5 mil.'],dum:['do 6 mil.','6–9 mil.','9–13 mil.','přes 13 mil.'],podkrovi:['do 1 mil.','1–2 mil.','2–3 mil.','přes 3 mil.'],jine:['do 300 tis.','300 tis.–1 mil.','1–3 mil.','přes 3 mil.']};
+function setBud(w){const box=document.querySelector('#akBud .akw');if(!box)return;const L=BR[w]||BR.jine;const cur=box.dataset.w;if(cur===(w||'jine'))return;box.dataset.w=w||'jine';
+ box.innerHTML=L.map(x=>`<button type="button" data-b="${x.replace(/^přes/,'přes')} Kč">${x}</button>`).join('')+'<button type="button" data-b="nevím">nevím</button>'}
+const ps=setW;setW=function(w){ps(w);setBud(w)};
+try{setBud(askW)}catch(_){setBud('jine')}
+})();
 
 // Naše realizace: skutečné stavby z tojako.cz, data v /realizace/realizace.json (RC), sekce se ukáže, jen když data existují
 {const s=document.createElement('style');s.textContent=`.real{background:#fff;color:#1d1a17;padding:60px 0}.real h2{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:6px 0 10px}.real h2 em{font-style:normal;color:var(--or)}.real .rl-l{max-width:720px;margin:0 0 22px;font-size:17px}
