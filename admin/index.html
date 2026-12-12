@@ -76,6 +76,7 @@ a{color:var(--a)}
 
   <section id="s-prehled" class="on">
     <div class="kpi" id="kpi"></div>
+    <p class="muted" style="margin:-6px 0 16px">Počítají se jen skuteční lidé. Vaše vlastní návštěvy z tohoto prohlížeče, testy a roboti se nezapočítávají. Na telefonu se jednou přihlaste sem do administrace (nebo otevřete stavba.tojako.cz/?nolog) a ani odtamtud se počítat nebudete. Celkovou návštěvnost ukazuje Google Analytics.</p>
     <div class="box"><h2>Nejčastější hledání</h2><div id="pHled"></div></div>
     <div class="box"><h2>Poslední poptávky</h2><div id="pPop"></div></div>
     <div class="box"><h2>Odkazy</h2>
@@ -145,6 +146,7 @@ async function start(){
   $('odhlasit').hidden=false;$('kdo').textContent=session.user.email||'';
   const {data:prof}=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();
   if(!prof||prof.role!=='admin'){$('login').hidden=false;say('Účet '+(session.user.email||'')+' nemá roli admin. Přihlas se jiným.',true);return}
+  try{localStorage.setItem('tj_admin','1')}catch(e){}
   $('login').hidden=true;$('app').hidden=false;nacti();nastaveni();
 }
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&$('app').hidden)start()});
@@ -160,7 +162,7 @@ async function nacti(){
   for(;;){const {data,error}=await sb.from('stavba_udalosti').select('id,druh,text,detail,url,ua,navstevnik,created_at').gte('created_at',od).order('created_at',{ascending:false}).range(from,from+999);
     if(error){$('stav').innerHTML='<span class="err">Chyba: '+esc(error.message)+(/does not exist|schema cache/.test(error.message)?' (je potřeba spustit SQL v Supabase)':'')+'</span>';return}
     all=all.concat(data);if(data.length<1000||all.length>=20000)break;from+=1000}
-  U=all;
+  U=all.filter(x=>!/Headless|bot|crawl|spider|Lighthouse/i.test(x.ua||'')&&x.navstevnik!=='test'&&x.ua!=='test');
   const r=await sb.from('stavba_poptavky').select('*').order('created_at',{ascending:false}).limit(500);
   P=r.data||[];
   $('stav').textContent='Aktualizováno '+new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'});
@@ -176,7 +178,7 @@ function kresli(){
   const ch=skup(by('chyba'),x=>x.text);const nove=P.filter(p=>p.stav==='nova').length;
   const lidi=new Set(U.map(x=>x.navstevnik).filter(Boolean)).size;
   const od=Date.now()-(+$('obdobi').value)*864e5;const popO=P.filter(p=>new Date(p.created_at)>od).length;
-  $('kpi').innerHTML=[['poptavky',popO,'poptávek za období'],['poptavky',nove,'nevyřízených poptávek'],['hledani',by('hledani').length,'hledání'],['hledani',by('tojik').length,'dotazů na Tojíka'],['inspirace',by('inspirace').length,'otevřených inspirací'],['chyby',by('chyba').length,'chyb na webu'],['prehled',lidi,'aktivních návštěvníků']].map(a=>'<div data-go="'+a[0]+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></div>').join('');
+  $('kpi').innerHTML=[['poptavky',popO,'poptávek za období'],['poptavky',nove,'nevyřízených poptávek'],['hledani',by('hledani').length,'hledání'],['hledani',by('tojik').length,'dotazů na Tojíka'],['inspirace',by('inspirace').length,'otevřených inspirací'],['chyby',by('chyba').length,'chyb na webu'],['prehled',lidi,'návštěvníků, kteří něco hledali nebo rozklikli']].map(a=>'<div data-go="'+a[0]+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></div>').join('');
   $('kpi').querySelectorAll('[data-go]').forEach(d=>d.onclick=()=>tab(d.dataset.go));
   $('nNove').hidden=!nove;$('nNove').textContent=nove;$('nChyby').hidden=!ch.length;$('nChyby').textContent=ch.length;
   $('pHled').innerHTML=tabulka(hl,10,'Hledaný text');
