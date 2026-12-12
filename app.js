@@ -181,7 +181,7 @@ const ctas=[`<div class="cta-card how"><span class="kick" style="color:#fff;opac
 function update(){
  renderChips();renderCats();
  list=filtered();
- if(st.o=='lo')list=[...list].sort((a,b)=>a.p-b.p);if(st.o=='hi')list=[...list].sort((a,b)=>b.p-a.p);if(st.o=='ph')list=[...list].sort((a,b)=>b.n-a.n);
+ if(st.o=='lo')list=[...list].sort((a,b)=>a.p-b.p);if(st.o=='hi')list=[...list].sort((a,b)=>b.p-a.p);if(st.o=='ph')list=[...list].sort((a,b)=>b.n-a.n);if(st.o=='top'&&window.tjRt)list=[...list].sort((a,b)=>tjRt(b.g)-tjRt(a.g));
  renderPops();
  let h='';list.slice(0,st.n).forEach((g,i)=>{h+=card(g);if(i%10==5)h+=ctas[Math.floor(i/10)%ctas.length]});
  const act=st.s.size+st.c.size+st.m.size+(st.p?1:0);
@@ -1196,6 +1196,24 @@ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('
  window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#mnD nav a');if(a&&!/^https?:/.test(a.getAttribute('href')))setTimeout(()=>d.open&&d.close(),0)},true);
  b.onclick=()=>{build();d.showModal();try{gtag('event','otevreno_menu')}catch(_){}};
  d.addEventListener("click",e=>{if(e.target==d)d.close()})})();
+
+// Hodnocení inspirací hvězdičkami (Supabase RPC, 1 hlas na prohlížeč a inspiraci). Bez strukturovaných dat.
+(()=>{const SB='https://hlmadxspcvczdplhnnrg.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhsbWFkeHNwY3ZjemRwbGhubnJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI4NDA1NjAsImV4cCI6MjEwODQxNjU2MH0.jq92cZQj9jm-wA7xmOW8D8xxuZOpXv4m03nAhOfnebw';
+ const rpc=(fn,b)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+ let vid='';try{vid=localStorage.getItem('tj_hl')||('h'+Math.random().toString(36).slice(2,12)+Date.now().toString(36));localStorage.setItem('tj_hl',vid)}catch(e){vid='h'+Math.random().toString(36).slice(2,14)}
+ let mine={};try{mine=JSON.parse(localStorage.getItem('tj_hv')||'{}')}catch(e){}
+ const R={};window.tjRt=g=>{const r=R[g];return r?(r.p*r.n+3.5*3)/(r.n+3):3.5-0.001};
+ rpc('stavba_hodnoceni_souhrn').then(r=>r.ok?r.json():[]).then(a=>{(a||[]).forEach(x=>R[x.g]={p:+x.prumer,n:+x.pocet});marks();if(st.o=='top')update()}).catch(()=>{});
+ const s=document.createElement('style');s.textContent=`.rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px 14px;background:#f6f1ea;border-radius:14px}.rate b{font-size:15px}.rate .st{display:inline-flex;gap:2px}.rate .st button{border:0;background:none;font-size:30px;line-height:1;color:#d8cfc3;cursor:pointer;padding:0 1px}.rate .st button.on{color:#f2a10f}.rate small{opacity:.7;font-size:13px}.card .rtb{position:absolute;bottom:12px;right:12px;z-index:2;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:800;padding:4px 9px;border-radius:999px;pointer-events:none}`;document.head.appendChild(s);
+ const txt=g=>{const r=R[g];return r&&r.n?`★ ${r.p.toFixed(1).replace('.',',')} · ${r.n} ${r.n==1?'hodnocení':r.n<5?'hodnocení':'hodnocení'}`:'Zatím bez hodnocení'};
+ function marks(){document.querySelectorAll('#grid .card').forEach(c=>{const b=c.querySelector('[data-fav]');const g=b?+b.dataset.fav:NaN;if(isNaN(g))return;const r=R[g];let e=c.querySelector('.rtb');if(r&&r.n>=1){const im=c.querySelector('.im');if(!e&&im){e=document.createElement('span');e.className='rtb';im.appendChild(e)}e&&(e.textContent='★ '+r.p.toFixed(1).replace('.',','))}else if(e)e.remove()})}
+ const gr=$('grid');gr&&new MutationObserver(()=>marks()).observe(gr,{childList:true});
+ const box=g=>{const m=mine[g]||0;return `<div class="rate" data-rg="${g}"><b>Jak se vám líbí?</b><span class="st">${[1,2,3,4,5].map(i=>`<button type="button" data-hv="${i}" class="${i<=m?'on':''}" aria-label="${i} z 5">★</button>`).join('')}</span><small>${m?'Díky za hodnocení. ':''}${txt(g)}</small></div>`};
+ const _o=openD;openD=function(i){_o.apply(this,arguments);const d=$('dBd');if(!d||d.querySelector('.rate'))return;const at=d.querySelector('.tags')||d.querySelector('h2,h1');at&&at.insertAdjacentHTML('afterend',box(i))};
+ document.addEventListener('click',e=>{const b=e.target.closest('.rate [data-hv]');if(!b)return;const w=b.closest('.rate'),g=+w.dataset.rg,v=+b.dataset.hv;const old=mine[g];mine[g]=v;try{localStorage.setItem('tj_hv',JSON.stringify(mine))}catch(_){}
+  const r=R[g]||{p:0,n:0};if(old){r.p=(r.p*r.n-old+v)/r.n}else{r.p=(r.p*r.n+v)/(r.n+1);r.n++}R[g]=r;w.outerHTML=box(g);marks();
+  rpc('stavba_hodnot',{p_g:g,p_hlasujici:vid,p_hvezdy:v}).catch(()=>{});try{gtag('event','hodnoceni',{g,v})}catch(_){}});
+ O.top='Nejlépe hodnocené'})();
 
 
 }

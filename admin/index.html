@@ -95,6 +95,7 @@ a{color:var(--a)}
 
   <section id="s-inspirace">
     <div class="box"><h2>Nejotevíranější inspirace</h2><p class="muted">Které galerie si lidé nejčastěji rozkliknou. Číslo je stejné jako v adrese (#i-číslo).</p><div id="iList"></div></div>
+    <div class="box"><h2>Nejlépe hodnocené inspirace</h2><p class="muted">Hvězdičky od návštěvníků za celou dobu. Řazeno podle průměru, u stejného průměru podle počtu hlasů.</p><div id="iHvezdy"></div></div>
     <div class="box"><h2>Zájem podle místnosti</h2><div id="iKat"></div></div>
   </section>
 
@@ -183,6 +184,7 @@ function kresli(){
   $('hHled').innerHTML=tabulka(hl,200,'Hledaný text');$('hTojik').innerHTML=tabulka(tj,200,'Dotaz');
   $('iList').innerHTML=tabulka(ins,100,'Inspirace').replace(/>#(\d+)/g,(m,n)=>'><a href="/#i-'+n+'" target="_blank">#'+n+'</a>');
   $('iKat').innerHTML=tabulka(skup(by('inspirace'),x=>{const m=/#\d+ (\w+)/.exec(x.text);return m?(MIST[m[1]]||m[1]):'statické stránky'}),30,'Místnost');
+  hvezdy();
   chybyIds=by('chyba').map(x=>x.id);
   $('cList').innerHTML=ch.length?ch.map(o=>{const ex=by('chyba').filter(x=>x.text===o.k).slice(0,3);return '<details class="pop"><summary><b>'+esc(o.k)+'</b> <span class="muted">· '+o.n+'× · '+o.lidi.size+' lidí · naposledy '+dt(o.pos)+'</span></summary>'+ex.map(x=>'<pre>'+esc(dt(x.created_at)+'  '+x.url+'\n'+(x.ua||'')+'\n'+(x.detail||''))+'</pre>').join('')+'</details>'}).join(''):'<p class="muted">Žádné chyby. 👍</p>';
   kreslPop();
@@ -195,6 +197,16 @@ function kreslPop(){
   $('popList').querySelectorAll('.pop').forEach(d=>{d.querySelector('.ul').onclick=async()=>{const id=+d.dataset.id,stav=d.querySelector('.st').value,poz=d.querySelector('.pz').value;const {error}=await sb.from('stavba_poptavky').update({stav,poznamka:poz,updated_at:new Date().toISOString()}).eq('id',id);d.querySelector('.ok').textContent=error?'Chyba: '+error.message:'Uloženo';if(!error){const p=P.find(x=>x.id===id);p.stav=stav;p.poznamka=poz;setTimeout(kresli,600)}}});
 }
 $('smazChyby').onclick=async()=>{if(!chybyIds.length)return;if(!confirm('Smazat '+chybyIds.length+' záznamů o chybách?'))return;for(let i=0;i<chybyIds.length;i+=200){await sb.from('stavba_udalosti').delete().in('id',chybyIds.slice(i,i+200))}nacti()};
+
+async function hvezdy(){
+  const {data,error}=await sb.rpc('stavba_hodnoceni_souhrn');
+  if(error){$('iHvezdy').innerHTML='<p class="muted">Hodnocení zatím není k dispozici.</p>';return}
+  if(!data||!data.length){$('iHvezdy').innerHTML='<p class="muted">Zatím nikdo nehodnotil.</p>';return}
+  if(!G){try{G=await (await fetch('/data.json',{cache:'no-cache'})).json()}catch(e){}}
+  const nm=g=>{const x=G&&G.G&&G.G[g];return x?[MIST[x.r]||x.r,x.s].filter(Boolean).join(' · '):''};
+  const l=data.slice().sort((a,b)=>b.prumer-a.prumer||b.pocet-a.pocet);
+  $('iHvezdy').innerHTML='<p class="muted">'+l.reduce((a,x)=>a+x.pocet,0)+' hlasů u '+l.length+' inspirací</p><table><tr><th>Inspirace</th><th class="num">Hodnocení</th><th class="num">Hlasů</th></tr>'+l.slice(0,50).map(x=>'<tr><td><a href="/#i-'+(x.g+1)+'" target="_blank">#'+(x.g+1)+'</a> '+esc(nm(x.g))+'</td><td class="num">'+'★'.repeat(Math.round(x.prumer))+' '+Number(x.prumer).toLocaleString('cs-CZ')+'</td><td class="num">'+x.pocet+'</td></tr>').join('')+'</table>';
+}
 
 let PG=null;
 async function stranky(){
