@@ -1227,5 +1227,41 @@ document.querySelectorAll('.pop').forEach(p=>mo.observe(p,{attributes:true,attri
 addEventListener('resize',()=>document.querySelectorAll('.pop').forEach(fit));
 })();
 
+;(function(){
+// Scrollovat: u inspirace s více fotkami ukázat počet a dovolit listovat (jako stories)
+const css=document.createElement('style');css.textContent=`
+#feed .sl .fsb{position:absolute;left:12px;right:12px;top:6px;display:flex;gap:4px;z-index:4;pointer-events:none}
+#feed .sl .fsb i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}
+#feed .sl .fsb i.on{background:#fff}
+#feed .sl .fcnt{position:absolute;left:14px;top:78px;z-index:4;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:14px;padding:6px 11px;border-radius:999px;pointer-events:none;backdrop-filter:blur(4px)}
+#feed .sl .fnx{position:absolute;top:15%;height:24%;width:56px;z-index:3;border:0;background:none;color:#fff;font-size:34px;font-weight:300;text-shadow:0 1px 6px rgba(0,0,0,.6);cursor:pointer}
+#feed .sl .fnx.l{left:0}#feed .sl .fnx.r{right:0}
+#feed .sl .fnx[hidden]{display:none}
+#feed .sl .fmore{display:inline-block;margin-left:8px;background:#fff;color:#111;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;vertical-align:middle;cursor:pointer;border:0}
+@media(min-width:701px){#feed .sl .fg{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}}
+@media(pointer:fine){#feed .sl .fnx{width:70px}}`;document.head.appendChild(css);
+const BW=()=>Math.min(2400,Math.round(Math.max(innerWidth,innerHeight*1.5)*(devicePixelRatio||1)/100)*100);const big=u=>innerWidth>700?u.replace(/&w=\d+/,'&w='+BW()):u;
+const fotkyW=n=>n==1?'fotka':n<5?'fotky':'fotek';
+function setup(sl){if(sl.dataset.fg)return;sl.dataset.fg=1;{const f=sl.querySelector('img.fg');if(f){const b=big(f.getAttribute('src'));if(b!=f.getAttribute('src'))f.src=b}}const g=G[+sl.dataset.g];if(!g)return;const ids=[...new Set(g.ids)].filter(i=>P[i]);if(ids.length<2)return;
+ let k=0;const fg=sl.querySelector('img.fg'),bg=sl.querySelector('img.bg');
+ sl.insertAdjacentHTML('beforeend',`<div class="fsb">${ids.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><span class="fcnt">📷 1 / ${ids.length}</span><button class="fnx l" type="button" aria-label="Předchozí fotka" hidden>‹</button><button class="fnx r" type="button" aria-label="Další fotka">›</button>`);
+ const tag=sl.querySelector('.ov .tag');tag&&tag.insertAdjacentHTML('afterend',`<button class="fmore" type="button">+${ids.length-1} ${fotkyW(ids.length-1)} →</button>`);
+ const show=j=>{k=(j+ids.length)%ids.length;const src=P[ids[k]].url+'&w=1000';fg.src=big(src);bg.src=src;sl.querySelectorAll('.fsb i').forEach((e,i)=>e.classList.toggle('on',i<=k));sl.querySelector('.fcnt').textContent=`📷 ${k+1} / ${ids.length}`;sl.querySelector('.fnx.l').hidden=k==0;const m=sl.querySelector('.fmore');m&&(m.textContent=k<ids.length-1?`+${ids.length-1-k} ${fotkyW(ids.length-1-k)} →`:'Zpět na 1. fotku ↺');
+  const cr=sl.querySelectorAll('.fcr a');if(cr.length>1){const q=P[ids[k]];cr[0].textContent=q.n||'';cr[1].textContent=q.src=='p'?'Pexels':'Unsplash'}
+  ids.slice(k+1,k+2).forEach(i=>{const im=new Image();im.src=P[i].url+'&w=1000'});try{gtag('event','feed_fotka',{g:g.g,k})}catch(_){}};
+ const stop=e=>{e.stopPropagation();e.preventDefault()};
+ sl.querySelector('.fnx.r').addEventListener('click',e=>{stop(e);show(k+1)});
+ sl.querySelector('.fnx.l').addEventListener('click',e=>{stop(e);show(k-1)});
+ const fm=sl.querySelector('.fmore');fm&&fm.addEventListener('click',e=>{stop(e);show(k+1)});
+ let x0=0,y0=0;sl.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ sl.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(k+(dx<0?1:-1))},{passive:true});
+ // předem načíst 2. fotku
+ const im=new Image();im.src=P[ids[1]].url+'&w=1000'}
+const run=()=>document.querySelectorAll('#feed .sl[data-g]').forEach(setup);
+const host=document.getElementById('fl2')||document.getElementById('feed');
+if(host)new MutationObserver(run).observe(host,{childList:true,subtree:false});
+const fd=document.getElementById('feed');fd&&new MutationObserver(run).observe(fd,{attributes:true,attributeFilter:['open']});
+run()})();
+
 
 }
