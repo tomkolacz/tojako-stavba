@@ -202,7 +202,7 @@ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&list.length>st.n){
 $('grid').addEventListener('click',e=>{if(e.target.closest('[data-quiz]')){quiz();return}const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(+f.dataset.fav);return}const c=e.target.closest('.card');if(c)openD(+c.dataset.g)});
 $('grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target==c&&(e.key=='Enter'||e.key==' ')){e.preventDefault();openD(+c.dataset.g)}});
 function toggleFav(id){fav.includes(id)?fav=fav.filter(x=>x!=id):fav.push(id);saveFav();document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',fav.includes(id)));favUI()}
-function favUI(){$('favN').textContent=fav.length;const ds=fav.map(i=>G[i]).filter(Boolean);$('picked').innerHTML=ds.map(g=>`<img src="${u(g.cover)}" alt="${esc(title(g))}">`).join('');$('pickedT').textContent=ds.length?`${ds.length} vybráno, dohromady orientačně ${kc(ds.reduce((s,g)=>s+g.p,0))}`:'Zatím nic. Klikněte na ♥ u interiérů, které se vám líbí.'}
+function favUI(){$('favN').textContent=fav.length;const ds=fav.map(i=>G[i]).filter(Boolean);$('picked').innerHTML=ds.map(g=>`<img src="${u(g.cover)}" alt="${esc(title(g))}">`).join('');$('pickedT').textContent=ds.length?`${ds.length} vybráno`:'Zatím nic. Klikněte na ♥ u interiérů, které se vám líbí.'}
 $('favBtn').onclick=()=>boardsUI();
 // detail
 const dlg=$('dlg');let cur=null,ci=0;
@@ -1171,7 +1171,7 @@ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('
  const h=a.getAttribute('href').replace(/^\//,'').slice(1);if(!h||h=='poptavka')return;const el=document.getElementById(h);if(!el||el.tagName=='DIALOG'||el.closest('dialog'))return;
  e.preventDefault();e.stopPropagation();const d=a.closest('dialog');d&&d.open&&d.close();
  const go=b=>{const hd=document.querySelector('header');const off=(hd?hd.getBoundingClientRect().height:64)+8;const sk=getComputedStyle(el).position=='sticky';if(sk)el.style.position='static';const t=el.getBoundingClientRect().top+scrollY;if(sk)el.style.position='';window.scrollTo({top:t-(sk?0:off),behavior:b})};
- go('smooth');setTimeout(()=>go('auto'),900);try{history.replaceState(null,'','#'+h)}catch(_){}},true);
+ go('smooth');let stop=0;const st0=()=>{stop=1};['wheel','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,st0,{once:true,passive:true}));[700,1300,2000].forEach(t=>setTimeout(()=>{if(!stop)go('auto')},t));try{history.replaceState(null,'','#'+h)}catch(_){}},true);
 
 
 }
