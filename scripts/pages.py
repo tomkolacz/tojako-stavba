@@ -484,12 +484,12 @@ if os.path.exists('realizace/realizace.json'):
         blk.append('<h2>%s</h2><p class="meta">%s · %s</p>%s<div class="rlg">%s</div>' % (
             esc(p['n']), esc(p.get('t', '')), esc(p.get('m', '')), ('<p>%s</p>' % esc(p['d'])) if p.get('d') else '', figs))
     first = SITE + '/' + RL[0]['f'][0].lstrip('/')
-    out['/realizace/'] = page('/realizace/', 'Naše realizace: rodinné domy z ateliéru TOJAKO | TOJAKO stavba',
-                              'Skutečné fotky staveb rodinných domů podle projektů ateliéru TOJAKO: %s. Stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji. ☎ %s' % (', '.join(p['n'].replace('Rodinný dům ', '') for p in RL), TEL),
+    out['/realizace/'] = page('/realizace/', 'Stavby podle našich projektů: rodinné domy | TOJAKO stavba',
+                              'Stavby podle našich projektů, jen skutečné fotky přímo ze stavby: %s. Stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji. ☎ %s' % (', '.join(p['n'].replace('Rodinný dům ', '') for p in RL), TEL),
                               '<style>.rlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0 34px}.rlg figure{margin:0}.rlg img{width:100%%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}</style>'
-                              '<p class="crumb"><a href="/">Galerie</a> › Naše realizace</p><h1>Naše realizace</h1><p>Skutečné stavby rodinných domů podle projektů ateliéru TOJAKO, fotky přímo ze stavby. Žádné vizualizace.</p>%s'
+                              '<p class="crumb"><a href="/">Galerie</a> › Stavby podle našich projektů</p><h1>Stavby podle našich projektů</h1><p>Rodinné domy podle projektů ateliéru TOJAKO, jen skutečné fotky přímo ze stavby. Žádné vizualizace.</p>%s'
                               '<p><a class="btn" href="/#poptavka">Chci podobný dům →</a> <a class="btn o" href="%s">☎ Zavolat %s</a></p>' % (''.join(blk), TELH, TEL),
-                              first, None, 'website', 'Naše realizace – %s' % RL[0]['n'])
+                              first, None, 'website', 'Stavby podle našich projektů – %s' % RL[0]['n'])
 
 # ------------------------------------------------------------------ zápis, úklid, sitemap
 MAN = '_pages.json'
