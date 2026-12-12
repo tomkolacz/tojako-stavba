@@ -51,8 +51,8 @@ main .btn.o{background:#fff;color:var(--ink);border:2px solid var(--ink);font-si
 .claim .w{min-height:34px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;text-align:center}
 .claim b{font-weight:900}
 .claim a{color:#fff;font-weight:900;text-decoration:none;white-space:nowrap}
-@media(max-width:700px){.claim .cl2{display:none}}
-@media(max-width:600px){.claim{font-size:12.5px}.claim span{display:none}}
+@media(max-width:700px){.claim .cl1,.claim .cl2,.claim .cl3{display:none}.claim .w{flex-wrap:nowrap;white-space:nowrap}}
+@media(max-width:600px){.claim{font-size:12.5px}.claim .cl2,.claim .cl3{display:none}}
 .top nav a,.top .btn,.top .fav{white-space:nowrap}
 .top nav a{padding:9px 9px}
 @media(max-width:1380px){.top .w{gap:12px}.logo .loc{display:none}}
@@ -87,7 +87,7 @@ main .btn.o{background:#fff;color:var(--ink);border:2px solid var(--ink);font-si
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HMTGFLSY3T"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var tjS=null;try{tjS=localStorage.getItem('tj_cookies')}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:tjS==='ano'?'granted':'denied'});gtag('js',new Date());gtag('config','G-HMTGFLSY3T');</script>
 </head><body>
-<div class="claim"><div class="w"><b>Stavební firma z Plzně</b><span class="cl2"> · 15 let v Plzeňském kraji · Bourání, zednické práce, obklady, zateplení</span> · <a href="tel:+420774152624">☎ 774 152 624</a></div></div>
+<div class="claim"><div class="w"><b class="cl1">Stavební firma z Plzně</b><span class="cl2"> · 15 let v Plzeňském kraji · Bourání, zednické práce, obklady, zateplení</span><span class="cl3"> · </span><span class="kapc"><b>🟢 <span class="kapt">Volné termíny</span></b></span> · <a href="tel:+420774152624">☎ 774 152 624</a><script>(function(){var M=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'],d=new Date(),m=(d.getMonth()+1)%12,y=d.getFullYear()+(d.getMonth()==11?1:0);document.querySelectorAll('.kapt').forEach(function(e){e.textContent='Volné termíny od '+M[m]+(m==0?' '+y:'')})})()</script></div></div>
 <header class="top"><div class="w">
 <a class="logo" href="/" aria-label="TOJAKO stavba"><span class="lt"><svg class="lg" viewBox="0 0 828 150" role="img" aria-label="TOJAKO"><g fill="currentColor"><rect x="0" y="0" width="92" height="33"/><rect x="27" y="0" width="39" height="150"/><circle cx="173.5" cy="75" r="75"/><rect x="315" y="0" width="38.5" height="105"/><path d="M263 105h90.5a45.25 45.25 0 0 1-90.5 0z"/><path d="M443 0L520.5 150H365.5z" fill="#f25c19"/><rect x="532" y="0" width="40" height="150"/><path d="M653.5 0V150L572 75z"/><circle cx="750.5" cy="75" r="75"/></g></svg> <span>stavba</span><small class="loc">stavby a rekonstrukce na klíč · Plzeňský kraj</small></span></a>
 <nav aria-label="Sekce"><a href="/#galerie">Inspirace</a><a href="/#styly">Průvodce styly</a><a href="/clanky/">Články</a><a href="/#poradna">Poradna</a><a href="/#cenik">Ceník</a><a href="/#kde">Kde stavíme</a><a href="/#onas">Kdo jsme</a><a href="/#poptavka">Poptávka</a></nav>

@@ -1017,5 +1017,19 @@ const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{co
  try{if(typeof ctas!='undefined'&&Array.isArray(ctas))ctas.push(`<div class="cta-card dk"><h3>Bourání, zdění, obklady, zateplení</h3><p>Uděláme celou práci v Plzni a celém Plzeňském kraji. 15 let zkušeností, vlastní parta.</p><button class="btn" type="button" data-cen="">Orientační ceník</button></div>`)}catch(e){}
 }
 
+// „Volné termíny od <měsíce>“ – blikající štítek; měsíc se počítá sám (vždy příští měsíc)
+{const MG=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];
+ const d=new Date(),m=(d.getMonth()+1)%12,y=d.getFullYear()+(d.getMonth()==11?1:0),txt='Volné termíny od '+MG[m]+(m==0?' '+y:'');
+ const st=document.createElement('style');st.textContent=`.kap{display:inline-flex;align-items:center;gap:8px;background:#e8f7ee;color:#11613a;border:1px solid #bfe6cf;border-radius:99px;padding:6px 12px 6px 10px;font-weight:800;font-size:14px;white-space:nowrap;text-decoration:none;cursor:pointer}.kap i{width:10px;height:10px;border-radius:50%;background:#1fae5b;box-shadow:0 0 0 0 rgba(31,174,91,.6);animation:kapP 1.6s infinite}@keyframes kapP{0%{box-shadow:0 0 0 0 rgba(31,174,91,.65)}70%{box-shadow:0 0 0 10px rgba(31,174,91,0)}100%{box-shadow:0 0 0 0 rgba(31,174,91,0)}}
+.kap.dk{background:rgba(31,174,91,.16);color:#9ff0c0;border-color:rgba(31,174,91,.45)}header.top .kap{margin-right:6px}@media(max-width:1599px){header.top .kap{display:none}}.hero .kap{margin:0 0 12px}.prace .kap{margin:0 0 12px}#dBd .kap{margin:0 0 12px}`;document.head.appendChild(st);
+ const mk=(cls)=>{const a=document.createElement('a');a.className='kap'+(cls?' '+cls:'');a.href='#poptavka';a.setAttribute('data-ask-open','');a.innerHTML='<i></i>'+txt;return a};
+ window.tjKap=txt;
+ const tel=document.querySelector('header.top .tel');if(tel)tel.insertAdjacentElement('beforebegin',mk('dk'));
+ const hl=document.querySelector('.hero .hloc');if(hl)hl.insertAdjacentElement('beforebegin',mk('dk'));else{const h1=document.querySelector('.hero h1');h1&&h1.insertAdjacentElement('beforebegin',mk('dk'))}
+ const ph=document.querySelector('#prace .pr-h .kick');if(ph){ph.insertAdjacentElement('beforebegin',mk('dk'));ph.insertAdjacentHTML('beforebegin','<br>')}
+ const _ok=openD;openD=function(i){_ok(i);const bd=document.getElementById('dBd');if(!bd||bd.querySelector('.kap'))return;const pv=bd.querySelector('.pvb');if(pv)pv.insertAdjacentElement('afterbegin',mk('dk'))};
+
+}
+
 
 }
