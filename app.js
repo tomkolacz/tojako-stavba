@@ -1140,13 +1140,35 @@ body:not(.tj-ingal) .fab{opacity:0!important;pointer-events:none!important;trans
  const s3=document.createElement('style');s3.textContent=`#vidD{border:0;padding:0;background:#000;width:min(100vw,560px);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto}#vidD::backdrop{background:rgba(0,0,0,.85)}#vidD video{width:100%;height:100%;object-fit:contain;background:#000}#vidD .x2{position:absolute;top:12px;right:12px;z-index:3;background:#fff;border:0;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;font:inherit;font-weight:800}#vidD .vov{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 22px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;z-index:2}#vidD .vov h3{font-size:26px;margin:0 0 12px;line-height:1.1}#vidD .vrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#vidD .vrow .ghost{background:rgba(255,255,255,.15);color:#fff;border:0}#vidD small{display:block;margin-top:10px;font-size:12px;opacity:.75}#vidD small a{color:#fff}#vidD .vnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(255,255,255,.85);border:0;border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer}#vidD .vp{left:10px}#vidD .vn{right:10px}#vidD #tj{display:none!important}#vidD .snd{position:absolute;top:12px;left:12px;z-index:3;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer}`;document.head.appendChild(s3);
  const vd=document.createElement('dialog');vd.id='vidD';vd.setAttribute('aria-label','Video');document.body.appendChild(vd);
  const NM={koupelna:'koupelnu',kuchyne:'kuchyň',obyvak:'obývák',loznice:'ložnici',dum:'dům'};
- function openV(x){const L=V.filter(v=>!st.r||v.r==st.r);const list=L.length?L:V;let k=Math.max(0,list.findIndex(v=>v.id==x.id));
+ function openVold(x){const L=V.filter(v=>!st.r||v.r==st.r);const list=L.length?L:V;let k=Math.max(0,list.findIndex(v=>v.id==x.id));
   const show=()=>{const y=list[k];vd.querySelectorAll(':scope>:not(#tj)').forEach(e=>e.remove());vd.insertAdjacentHTML('afterbegin',`<button class="x2" type="button">× Zavřít</button><video autoplay muted loop playsinline src="${y.src}"${y.poster?` poster="${y.poster}"`:''}></video>${list.length>1?'<button class="vnav vp" type="button" aria-label="Předchozí">‹</button><button class="vnav vn" type="button" aria-label="Další">›</button>':''}<div class="vov"><h3>${esc(y.t||'')}</h3><div class="vrow"><button class="btn big" type="button" data-vw>Chci takov${y.r=='obyvak'||y.r=='dum'||!NM[y.r]?'ý':'ou'} ${NM[y.r]||'interiér'}</button><button class="ghost" type="button" data-vi>Podobné inspirace</button></div><small>Video: <a href="https://www.pexels.com/video/${y.id}/" target="_blank" rel="noopener">${esc(y.a||'')} / Pexels</a></small></div>`);
    vd.querySelector('.x2').onclick=()=>vd.close();const n=vd.querySelector('.vn'),p=vd.querySelector('.vp');n&&(n.onclick=()=>{k=(k+1)%list.length;show()});p&&(p.onclick=()=>{k=(k-1+list.length)%list.length;show()});
    vd.querySelector('[data-vw]').onclick=()=>{vd.close();openAsk();try{setW(y.r=='obyvak'||y.r=='loznice'?'byt':y.r)}catch(_){}try{gtag('event','klik_video',{id:y.id,player:1})}catch(_){}};
    vd.querySelector('[data-vi]').onclick=()=>{vd.close();try{applyF({r:y.r,s:[],c:[],m:[],max:0})}catch(_){}$('galerie').scrollIntoView({behavior:'smooth'})};
    const v=vd.querySelector('video');v.addEventListener('click',()=>{v.paused?v.play():v.pause()})};
   show();if(!vd.open)vd.showModal();try{gtag('event','otevreno_video',{id:x.id})}catch(_){}}
+
+ // Video v detailu stejně jako fotka: vlevo video, vpravo stejný panel (CTA, postup, kategorie, podobné)
+ const SW=[['minimal','min'],['skandin','skan'],['japandi','prir'],['přírod','prir'],['modern','mod'],['luxus','lux'],['industri','ind'],['rustik','rust'],['klasick','klas']];
+ const vs=document.createElement('style');vs.textContent='#dlg.isv #thumbs,#dlg.isv .tags,#dlg.isv .dpal,#dlg.isv .dpall,#dlg.isv .desc,#dlg.isv .bud,#dlg.isv .kpis,#dlg.isv .lnkrow,#dlg.isv #dfav,#dlg.isv .rate{display:none!important}#dlg.isv .car{align-items:center;justify-content:center;background:#0f0c09}#dlg.isv .car video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}#dlg.isv .vcr{color:#cfc6bb;font-size:12px;padding:6px 12px}#dlg.isv .vcr a{color:inherit}';document.head.appendChild(vs);
+ const dlgE=document.getElementById('dlg');
+ const _oD=openD;openD=function(){dlgE&&dlgE.classList.remove('isv');const ov=dlgE&&dlgE.querySelector('.car video');ov&&ov.pause();return _oD.apply(this,arguments)};
+ try{window.__t.openD=openD}catch(_){}
+ dlgE&&dlgE.addEventListener('close',()=>{const v=dlgE.querySelector('.car video');v&&(v.pause(),v.removeAttribute('src'),v.load())});
+ function pickG(y){const t=(y.t||'').toLowerCase();const sc=(SW.find(([a])=>t.includes(a))||[])[1];let best=-1,bi=-1;
+  G.forEach((g,i)=>{if(g.r!=y.r)return;const sc2=(g.s==sc?2:0)+((g.ids||[]).length>1?1:0);if(sc2>best){best=sc2;bi=i}});return bi}
+ function openV(x){const L=V.filter(v=>!st.r||v.r==st.r);const list=L.length?L:V;let k=Math.max(0,list.findIndex(v=>v.id==x.id));
+  const show=()=>{const y=list[k];const gi=pickG(y);if(gi<0||!dlgE){openVold(y);return}
+   openD(gi);dlgE.classList.add('isv');
+   const car=dlgE.querySelector('#car');car.innerHTML=`<video autoplay muted loop playsinline src="${y.src}"${y.poster?` poster="${y.poster}"`:''}></video>`;
+   const v=car.querySelector('video');v.addEventListener('click',()=>{v.paused?v.play():v.pause()});
+   const ph=dlgE.querySelector('.ph');ph.querySelectorAll('.vcr').forEach(e=>e.remove());ph.insertAdjacentHTML('beforeend',`<div class="vcr">Video: <a href="https://www.pexels.com/video/${y.id}/" target="_blank" rel="noopener">${esc(y.a||'')} / Pexels</a></div>`);
+   ['prev','next'].forEach((id,j)=>{const o=dlgE.querySelector('#'+id);if(!o)return;const n=o.cloneNode(true);n.hidden=list.length<2;n.style.display=list.length<2?'none':'';o.replaceWith(n);n.addEventListener('click',e=>{e.stopPropagation();k=j?(k+1)%list.length:(k-1+list.length)%list.length;show()})});
+   const h=dlgE.querySelector('#dBd h2');h&&(h.textContent=y.t||h.textContent);
+   const kc=dlgE.querySelector('#dBd .kick');kc&&kc.childNodes.forEach(n=>{if(n.nodeType==3)n.textContent=n.textContent.replace(/·\s*\d+\s*fot\S*/,'· video')});
+   try{gtag('event','otevreno_video',{id:y.id,detail:1})}catch(_){}};
+  show()}
+ window.tjOpenV=openV;
  vd.addEventListener('click',e=>{if(e.target==vd)vd.close()});vd.addEventListener('close',()=>{const v=vd.querySelector('video');v&&(v.pause(),v.removeAttribute('src'),v.load())});
  let tx=0;vd.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});vd.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){const b=vd.querySelector(d<0?'.vn':'.vp');b&&b.click()}},{passive:true})}
 // Nástěnky: odebrat, přesunout, přeřadit, nová nástěnka, bez cen; poptávka přes nový formulář
