@@ -230,7 +230,7 @@ function openD(id){if(!G[id])return;cur=G[id];const g=cur;ci=0;
  <details class="src"><summary>ⓘ Zdroj fotek</summary>Inspirace, ne naše realizace: ${[...new Set(g.ids)].map(credit).join(', ')}. Cenu upřesníme podle vašeho bytu nebo domu.</details>`;
  $('dBd').querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>openArt(b.dataset.art));
  $('dBd').querySelectorAll('.minis button').forEach(b=>b.onclick=()=>openD(+b.dataset.g));
- $('want').onclick=()=>{dlg.close();openAsk(g);return;if(!fav.includes(g.g))toggleFav(g.g);dlg.close();if(!$('fm').value)$('fm').value=`${cap(title(g))} jako v inspiraci č. ${g.g+1} (orientačně ${kc(g.p)})`;$('poptavka').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fl').focus({preventScroll:true}),600)};
+ $('want').onclick=()=>{dlg.close();openAsk(g);return;if(!fav.includes(g.g))toggleFav(g.g);dlg.close();if(!$('fm').value)$('fm').value=`${cap(title(g))} jako v inspiraci č. ${g.g+1}`;$('poptavka').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fl').focus({preventScroll:true}),600)};
  $('dfav').onclick=()=>{toggleFav(g.g);$('dfav').textContent=fav.includes(g.g)?'♥ Líbí se mi':'♡ Líbí se mi'};$('dpin').onclick=()=>pinUI(g.g);$('dshare').onclick=()=>shareUI(g);
  $('dBd').scrollTop=0;$('car').scrollLeft=0;if(!dlg.open)dlg.showModal();
 }
@@ -357,7 +357,7 @@ const R2W={koupelna:'koupelna',kuchyne:'kuchyne',dum:'dum',drevostavba:'dum',pod
 function setW(w){askW=w;const a=AW[w];document.querySelectorAll('#akWhat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==w));$('akPhL').textContent=askFiles.length?$('akPhL').textContent:a[1];$('akGo').textContent=a[2];$('akPlot').hidden=w!='dum';$('akLink').hidden=w!='byt';$('akRest').hidden=false;if(!askG)$('akH').textContent='Chci '+a[0]+'.'}
 function openAsk(g){askG=g||null;askFiles=[];askPlot='';$('akThumbs').innerHTML='';$('akPh').value='';$('akErr').hidden=true;
  document.querySelectorAll('#akPlot button').forEach(b=>b.setAttribute('aria-pressed','false'));
- if(g){$('akKick').textContent='Chci to taky';$('akH').textContent='Kolik by to stálo u vás?';$('akIns').innerHTML=`<div class="aki"><img src="${u(g.cover)}" alt=""><div><b>${esc(cap(title(g)))}</b><span>orientačně ${kc(g.p)} v Plzeňském kraji</span></div></div>`;$('akWhat').hidden=true;setW(R2W[g.r]||'byt')}
+ if(g){$('akKick').textContent='Chci to taky';$('akH').textContent='Kolik by to stálo u vás?';$('akIns').innerHTML=`<div class="aki"><img src="${u(g.cover)}" alt=""><div><b>${esc(cap(title(g)))}</b><span>${esc(S[g.s].n)} styl · postavíme v Plzeňském kraji</span></div></div>`;$('akWhat').hidden=true;setW(R2W[g.r]||'byt')}
  else{$('akKick').textContent='Zdarma a nezávazně';$('akH').textContent='Co chcete postavit nebo předělat?';$('akIns').innerHTML='';$('akWhat').hidden=false;$('akRest').hidden=true;askW='';document.querySelectorAll('#akWhat button').forEach(b=>b.setAttribute('aria-pressed','false'))}
  $('akDone').hidden=true;$('akForm').hidden=false;showEst();if(!ask.open)ask.showModal()}
 document.querySelectorAll('#akWhat button').forEach(b=>b.onclick=()=>setW(b.dataset.w));
@@ -652,7 +652,7 @@ const f=document.querySelector('#akRest .akf'),plot=$('akPlot');if(f&&plot){
  wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopImmediatePropagation();askPlot=b.textContent;wrap.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));const k=b.dataset.p,n=NOTE[k];
   link.hidden=k!='vyhl';if(n){if(!askFiles.length)$('akPhL').textContent=n[0];note.textContent=n[1];note.hidden=!n[1]}num()},true);
  // vzor s křížkem a jasným popisem
- const _oa2=openAsk;openAsk=function(g){_oa2(g);if(!g)return;$('akH').textContent='Chci to v tomhle stylu';const a=document.querySelector('#akIns .aki');if(a){const d=a.querySelector('div');d.innerHTML=`<span class="akvz">Váš vzor</span><b>${esc(cap(title(g)))}</b><span>${esc(S[g.s].n)} styl${g.a?` · u vzoru ${g.a} m² vychází orientačně na ${kc(g.p)}`:''}</span>`;a.insertAdjacentHTML('beforeend','<button type="button" class="akxx" aria-label="Odebrat vzor">×</button>');a.querySelector('.akxx').onclick=()=>{askG=null;$('akIns').innerHTML='';$('akKick').textContent='Zdarma a nezávazně';$('akH').textContent='Co chcete postavit nebo předělat?';showEst()}}};
+ const _oa2=openAsk;openAsk=function(g){_oa2(g);if(!g)return;$('akH').textContent='Chci to v tomhle stylu';const a=document.querySelector('#akIns .aki');if(a){const d=a.querySelector('div');d.innerHTML=`<span class="akvz">Váš vzor</span><b>${esc(cap(title(g)))}</b><span>${esc(S[g.s].n)} styl · podle tohoto stylu vám to navrhneme a postavíme</span>`;a.insertAdjacentHTML('beforeend','<button type="button" class="akxx" aria-label="Odebrat vzor">×</button>');a.querySelector('.akxx').onclick=()=>{askG=null;$('akIns').innerHTML='';$('akKick').textContent='Zdarma a nezávazně';$('akH').textContent='Co chcete postavit nebo předělat?';showEst()}}};
  // cena až po zadání plochy + z čeho vychází
  estimate=function(){const w=askW||'jine',m=parseFloat(($('akM2').value||'').replace(',','.'));
   // Kuchyň a koupelna: cena roste s plochou jen mírně (linka, spotřebiče, sanita jsou stejné), byt/dům/podkroví lineárně za m²
@@ -725,7 +725,7 @@ const _o7=openD;openD=function(i){_o7(i);const g=G[i];const d=$('dBd');if(!g||!d
  const row=x=>`<tr><td>${esc(x.n)}<small>${x.p?`${nf2.format(Math.round(x.q*10)/10)} ${x.u} × ${nf2.format(r5(x.p,10))} Kč`:'3,5 % ze stavebních prací'}</small></td><td>${nf2.format(r5(x.sum,100))} Kč</td></tr>`;
  const O=b.O,X=b.X;
  const S1=b.I.filter(x=>x.grp=='s'),V=b.I.filter(x=>x.grp=='v'),sum=a=>a.reduce((s,x)=>s+x.sum,0);
- const html=`<details class="bud"><summary><span>Z čeho je cena ${kc(g.p)}? Rozpočet po položkách<small>${TL(b.t)} · ${g.r=='kuchyne'&&!g.a?'linka na míru':nf2.format(b.A)+' m²'} · materiál i práce</small></span></summary><table>
+ const html=`<details class="bud"><summary><span>Kolik zhruba stojí podobný interiér<small>Přesnou cenu určí až zaměření · ${TL(b.t)} · ${g.r=='kuchyne'&&!g.a?'linka na míru':nf2.format(b.A)+' m²'} · materiál i práce</small></span></summary><table>
  <tr class="gh"><td>Stavební práce a materiál</td><td>${kc(r5(sum(S1),1000))}</td></tr>${S1.map(row).join('')}
  ${V.length?`<tr class="gh"><td>Vybavení a nábytek</td><td>${kc(r5(sum(V),1000))}</td></tr>${V.map(row).join('')}`:''}
  <tr class="tt"><td>Celkem orientačně</td><td class="btot">${kc(g.p)}</td></tr></table>

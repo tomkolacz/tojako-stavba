@@ -278,10 +278,10 @@ for it in items:
 <aside class="box"><div class="p" style="font-size:26px;line-height:1.15">Postavíme vám to v Plzeňském kraji</div><small>Rekonstrukce i stavby na klíč, vlastní parta, 15 let zkušeností.</small>
 <a class="btn" href="%(link)s">%(cta)s →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a>
 <p><strong>Postavíme vám to.</strong> Inspirujte se a pošlete nám poptávku. Do 48 hodin se ozveme s hrubým odhadem, přesnou cenu dáme po zaměření. Máte vlastní projekt nebo představu? Navrhneme to i na míru.</p>
-<p style="font-size:13px;color:#6d6359">Ukázkový výpočet: %(area)sorientačně %(kc)s. Přesnou cenu dáme po zaměření.</p>
 <p><strong>Barvy z fotky</strong></p><div class="pal">%(pal)s</div>
 <p><strong>Materiál:</strong> %(mat)s</p></aside></div>
 <h2>%(sn)s styl</h2><p>%(lead)s</p>
+<h2>Kolik zhruba stojí podobný interiér</h2><p>Ukázkový výpočet: %(area)sorientačně %(kc)s s materiálem, prací a DPH. Přesnou cenu určí až zaměření.</p>
 <h2>Podobné inspirace</h2><div class="grid">%(sim)s</div>
 <p><a href="/inspirace/">← Zpět na inspirace</a> · <a href="/">Galerie s filtry a cenami</a></p>""" % dict(
         rs=room[3], rn=esc(room[0]), t=esc(t), sn=esc(style['n']), nf=fotek(n), figs=figs, kc=kc(it['p']), area=area, link=esc(link), cta=esc(cta),
