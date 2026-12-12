@@ -1092,5 +1092,44 @@ body:not(.tj-ingal) .fab{opacity:0!important;pointer-events:none!important;trans
 {const g=$('grid');if(g)new IntersectionObserver(es=>document.body.classList.toggle('tj-ingal',es[0].isIntersecting),{rootMargin:'-20% 0px -20% 0px'}).observe(g);
  const _o=openD;openD=function(i){_o.apply(this,arguments);const o=document.querySelector('#dBd .pvb ol');if(o&&!o.parentNode.querySelector('.pp-lnk'))o.insertAdjacentHTML('afterend','<a class="pvm pp-lnk" href="#postup" onclick="this.closest(\'dialog\').close()" style="display:inline-block;margin-top:6px;font-size:14px">Jak to probíhá a kolik stojí zaměření →</a>')}}
 
+// Naše realizace: skutečné stavby z tojako.cz, data v /realizace/realizace.json (RC), sekce se ukáže, jen když data existují
+{const s=document.createElement('style');s.textContent=`.real{background:#fff;color:#1d1a17;padding:60px 0}.real h2{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:6px 0 10px}.real h2 em{font-style:normal;color:var(--or)}.real .rl-l{max-width:720px;margin:0 0 22px;font-size:17px}
+.rl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.rl-c{border-radius:18px;overflow:hidden;background:#f6f1ea;display:flex;flex-direction:column;cursor:pointer;border:0;padding:0;text-align:left;font:inherit;color:inherit}.rl-c img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.rl-c div{padding:12px 14px 14px}.rl-c b{display:block;font-size:18px}.rl-c span{font-size:14px;opacity:.8}.rl-c i{font-style:normal;font-size:12px;font-weight:800;color:#b4470f}
+#rlD{max-width:min(1100px,96vw);width:96vw;border:0;border-radius:20px;padding:0;background:#111}#rlD .rl-sw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}#rlD .rl-sw img{flex:none;width:100%;max-height:80vh;object-fit:contain;scroll-snap-align:center;background:#111}#rlD .rl-cap{color:#fff;padding:12px 16px 16px}#rlD .x2{position:absolute;top:10px;right:10px;z-index:2;background:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+@media(max-width:560px){.real{padding:40px 0}.rl-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px}.rl-c{flex:none;width:78vw;scroll-snap-align:start}}`;document.head.appendChild(s);
+ fetch('/realizace/realizace.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(L=>{if(!Array.isArray(L)||!L.length)return;
+  const sec=document.createElement('section');sec.className='real';sec.id='realizace';
+  sec.innerHTML=`<div class="w"><span class="kick">Naše realizace</span><h2>Co jsme <em>postavili</em></h2><p class="rl-l">Skutečné stavby z ateliéru TOJAKO v Plzeňském kraji a okolí. Žádné vizualizace, jen fotky z hotových staveb.</p><div class="rl-g">${L.map((p,i)=>`<button class="rl-c" type="button" data-rl="${i}"><img src="/${p.f[0].replace(/^\//,'')}" alt="${esc(p.n)}" loading="lazy"><div><i>${esc(p.t||'')}</i><b>${esc(p.n)}</b><span>${esc(p.m||'')}${p.f.length>1?` · ${p.f.length} fotek`:''}</span></div></button>`).join('')}</div></div>`;
+  const at=$('postup')||$('prace')||$('nabizime');at&&at.insertAdjacentElement('afterend',sec);
+  const d=document.createElement('dialog');d.id='rlD';d.setAttribute('aria-label','Realizace');document.body.appendChild(d);
+  sec.addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(!b)return;const p=L[+b.dataset.rl];
+   d.innerHTML=`<button class="x2" type="button">× Zavřít</button><div class="rl-sw">${p.f.map(f=>`<img src="/${f.replace(/^\//,'')}" alt="${esc(p.n)}">`).join('')}</div><div class="rl-cap"><b>${esc(p.n)}</b>${p.m?' · '+esc(p.m):''}${p.d?`<p style="margin:6px 0 0;opacity:.85">${esc(p.d)}</p>`:''}${p.f.length>1?'<p style="margin:6px 0 0;font-size:13px;opacity:.6">Další fotky posunete do strany.</p>':''}</div>`;
+   d.querySelector('.x2').onclick=()=>d.close();d.showModal();try{gtag('event','otevrena_realizace',{n:p.n})}catch(x){}});
+  d.addEventListener('click',e=>{if(e.target==d)d.close()});
+  if(location.hash=='#realizace')setTimeout(()=>sec.scrollIntoView(),300)}).catch(()=>{})}
+
+// Videa interiérů z Pexels mezi fotkami v galerii (zkouška). Data: /videa/videa.json (RC), jinak záložní seznam z Pexels.
+{const FB=[
+{id:37522009,r:'obyvak',a:'Fernanda Neitzel',src:'https://videos.pexels.com/video-files/37522009/15896878_1440_2560_24fps.mp4',poster:'https://images.pexels.com/videos/37522009/pexels-photo-37522009.jpeg?auto=compress&cs=tinysrgb&w=600',t:'Minimalistický obývák'},
+{id:40187004,r:'koupelna',a:'Cá Bảo',src:'https://videos.pexels.com/video-files/40187004/17167491_1440_2560_30fps.mp4',poster:'https://images.pexels.com/videos/40187004/pexels-photo-40187004.jpeg?auto=compress&cs=tinysrgb&w=600',t:'Minimalistická koupelna'},
+{id:41352477,r:'kuchyne',a:'Cá Bảo',src:'https://videos.pexels.com/video-files/41352477/17729572_1440_2560_30fps.mp4',poster:'https://images.pexels.com/videos/41352477/pexels-photo-41352477.jpeg?auto=compress&cs=tinysrgb&w=600',t:'Kuchyň s mramorovým ostrůvkem'},
+{id:39936361,r:'loznice',a:'Fernanda Neitzel',src:'https://videos.pexels.com/video-files/39936361/17042765_1440_2560_24fps.mp4',poster:'https://images.pexels.com/videos/39936361/pexels-photo-39936361.jpeg?auto=compress&cs=tinysrgb&w=600',t:'Klidná ložnice'},
+{id:34955001,r:'koupelna',a:'Owen Mathias',src:'https://videos.pexels.com/video-files/34955001/14806978_2560_1440_25fps.mp4',poster:'https://images.pexels.com/videos/34955001/bathroom-british-home-comfortable-home-decoration-34955001.jpeg?auto=compress&cs=tinysrgb&w=600',t:'Moderní koupelna'},
+{id:39958085,r:'kuchyne',a:'Cá Bảo',src:'https://videos.pexels.com/video-files/39958085/17050674_2560_1440_30fps.mp4',poster:'https://images.pexels.com/videos/39958085/pexels-photo-39958085.jpeg?auto=compress&cs=tinysrgb&w=600',t:'Kuchyň s jídelnou'},
+{id:38413576,r:'obyvak',a:'Alef Morais',src:'https://videos.pexels.com/video-files/38413576/16311810_1440_2560_30fps.mp4',poster:'https://images.pexels.com/videos/38413576/architectural-detail-luxury-home-minimalist-design-modern-interior-38413576.jpeg?auto=compress&cs=tinysrgb&w=600',t:'Schodiště s kamennou stěnou'}];
+ let V=FB;fetch('/videa/videa.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length){V=j;place(true)}}).catch(()=>{});
+ const s=document.createElement('style');s.textContent=`.vcard{break-inside:avoid;margin:0 0 30px;display:block;cursor:pointer;position:relative}.vcard .vw{position:relative;border-radius:16px;overflow:hidden;background:#1d1a17;aspect-ratio:9/14}.vcard video{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .vb{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px}.vcard .vt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:10px}.vcard .vt b{font-size:18px}.vcard .vt small{font-size:12px;opacity:.6;white-space:nowrap}
+.vcard .vgo{position:absolute;left:12px;bottom:12px;background:var(--or);color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800;font:inherit;font-weight:800;cursor:pointer}`;document.head.appendChild(s);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.35});
+ const AW={koupelna:'koupelnu',kuchyne:'kuchyň',obyvak:'obývák',loznice:'ložnici'};
+ const card=x=>{const d=document.createElement('div');d.className='vcard';d.dataset.vid=x.id;d.innerHTML=`<div class="vw"><video muted loop playsinline preload="none" data-src="${x.src}"${x.poster?` poster="${x.poster}"`:''}></video><span class="vb">▶ Video</span><button class="vgo" type="button">Chci takov${x.r=='obyvak'?'ý':'ou'} ${AW[x.r]||'interiér'} →</button></div><div class="vt"><b>${esc(x.t||'')}</b><small>Video: <a href="https://www.pexels.com/video/${x.id}/" target="_blank" rel="noopener">${esc(x.a||'')} / Pexels</a></small></div>`;
+  d.querySelector('.vgo').onclick=e=>{e.stopPropagation();openAsk();try{setW(x.r=='obyvak'||x.r=='loznice'?'byt':x.r)}catch(_){}try{gtag('event','klik_video',{id:x.id})}catch(_){}};
+  d.querySelector('video').addEventListener('click',e=>{const v=e.target;v.muted=!v.muted});io.observe(d.querySelector('video'));return d};
+ let busy=0,lastR;const place=force=>{const g=$('grid');if(!g||busy)return;busy=1;try{if(force||lastR!==st.r){g.querySelectorAll('.vcard').forEach(x=>x.remove());lastR=st.r}
+  const L=V.filter(x=>!st.r||x.r==st.r);const cs=[...g.querySelectorAll('.card')];let j=0;
+  for(let i=4;i<cs.length&&j<L.length;i+=9,j++){const n=cs[i].nextElementSibling;if(n&&n.classList.contains('vcard'))continue;cs[i].insertAdjacentElement('afterend',card(L[j]))}}finally{busy=0}};
+ const g=$('grid');if(g)new MutationObserver(()=>place()).observe(g,{childList:true});place()}
+
 
 }

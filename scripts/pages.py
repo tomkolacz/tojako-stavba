@@ -195,7 +195,9 @@ def page(path, t, desc, body, og=None, ld=None, typ='website', alt=None):
     alt = alt or re.sub(r'\s*\|\s*TOJAKO stavba$', '', t)
     # obrázky z těla stránky (fotky z Unsplash/Pexels) pro image sitemap, nejvýš 5
     found = []
-    for u in re.findall(r'<img src="(https://images\.(?:unsplash|pexels)\.com/[^"]+)"', body):
+    for u in re.findall(r'<img src="((?:https://images\.(?:unsplash|pexels)\.com/|/realizace/img/)[^"]+)"', body):
+        if u.startswith('/'):
+            u = SITE + u
         u = html.unescape(u)
         if u not in found:
             found.append(u)
@@ -471,6 +473,23 @@ if os.path.exists('content/cenik.json'):
 <a class="btn" href="/#poptavka">Chci nabídku →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div></article>""" % (esc(CEN.get('note', '')), ''.join(secs), doj, TELH, TEL)
     out['/cenik/'] = page('/cenik/', 'Orientační ceník stavebních prací – Plzeňský kraj | TOJAKO stavba',
                           'Orientační ceny bourání, zednických prací, obkladů, zateplení, sádrokartonu a podlah v Plzni a Plzeňském kraji.', body)
+
+# ------------------------------------------------------------------ naše realizace /realizace/
+if os.path.exists('realizace/realizace.json'):
+    RL = json.load(open('realizace/realizace.json', encoding='utf-8'))
+    blk = []
+    for p in RL:
+        figs = ''.join('<figure><img src="/%s" alt="%s – %s, fotka %d" %s width="1600" height="1200"></figure>' % (
+            esc(f.lstrip('/')), esc(p['n']), esc(p.get('m', '')), i + 1, 'loading="lazy"' if (i or blk) else 'fetchpriority="high"') for i, f in enumerate(p['f']))
+        blk.append('<h2>%s</h2><p class="meta">%s · %s</p>%s<div class="rlg">%s</div>' % (
+            esc(p['n']), esc(p.get('t', '')), esc(p.get('m', '')), ('<p>%s</p>' % esc(p['d'])) if p.get('d') else '', figs))
+    first = SITE + '/' + RL[0]['f'][0].lstrip('/')
+    out['/realizace/'] = page('/realizace/', 'Naše realizace: rodinné domy z ateliéru TOJAKO | TOJAKO stavba',
+                              'Skutečné fotky staveb rodinných domů podle projektů ateliéru TOJAKO: %s. Stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji. ☎ %s' % (', '.join(p['n'].replace('Rodinný dům ', '') for p in RL), TEL),
+                              '<style>.rlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0 34px}.rlg figure{margin:0}.rlg img{width:100%%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}</style>'
+                              '<p class="crumb"><a href="/">Galerie</a> › Naše realizace</p><h1>Naše realizace</h1><p>Skutečné stavby rodinných domů podle projektů ateliéru TOJAKO, fotky přímo ze stavby. Žádné vizualizace.</p>%s'
+                              '<p><a class="btn" href="/#poptavka">Chci podobný dům →</a> <a class="btn o" href="%s">☎ Zavolat %s</a></p>' % (''.join(blk), TELH, TEL),
+                              first, None, 'website', 'Naše realizace – %s' % RL[0]['n'])
 
 # ------------------------------------------------------------------ zápis, úklid, sitemap
 MAN = '_pages.json'

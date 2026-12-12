@@ -1,0 +1,58 @@
+[
+ {
+  "n": "Rodinný dům Hrádek",
+  "m": "Hrádek u Rokycan",
+  "t": "Přízemní rodinný dům (bungalov)",
+  "d": "Bungalov 4+kk s užitnou plochou 147 m² a valbovou střechou. Navržen jako nízkoenergetický, s tepelným čerpadlem vzduch-voda a větráním s rekuperací. Projekt ateliéru TOJAKO, stavba začala v srpnu 2012.",
+  "f": [
+   "realizace/img/hradek-1.webp",
+   "realizace/img/hradek-2.webp",
+   "realizace/img/hradek-3.webp",
+   "realizace/img/hradek-4.webp",
+   "realizace/img/hradek-5.webp",
+   "realizace/img/hradek-6.webp"
+  ]
+ },
+ {
+  "n": "Rodinný dům Vodňany",
+  "m": "Vodňany",
+  "t": "Rodinný dům s obytným podkrovím",
+  "d": "Dům 4+kk s užitnou plochou 113,65 m², z keramických broušených bloků, se sedlovou střechou a vikýři. Projekt ateliéru TOJAKO 02–07/2012, stavba 08/2012–09/2013.",
+  "f": [
+   "realizace/img/vodnany-1.webp",
+   "realizace/img/vodnany-2.webp",
+   "realizace/img/vodnany-3.webp",
+   "realizace/img/vodnany-4.webp",
+   "realizace/img/vodnany-5.webp",
+   "realizace/img/vodnany-6.webp"
+  ]
+ },
+ {
+  "n": "Rodinný dům Dobřany",
+  "m": "Dobřany u Plzně",
+  "t": "Novostavba rodinného domu",
+  "d": "Dům 3+kk s obytným podkrovím a pultovou střechou, užitná plocha 108,1 m², z pórobetonového zdiva. Projekt ateliéru TOJAKO 05–07/2012, stavba od 09/2012.",
+  "f": [
+   "realizace/img/dobrany-1.webp",
+   "realizace/img/dobrany-2.webp",
+   "realizace/img/dobrany-3.webp",
+   "realizace/img/dobrany-4.webp",
+   "realizace/img/dobrany-5.webp",
+   "realizace/img/dobrany-6.webp"
+  ]
+ },
+ {
+  "n": "Rodinný dům Chlum",
+  "m": "Plzeň, pod vrchem Chlum",
+  "t": "Rodinný dům, hrubá stavba",
+  "d": "Dvoupodlažní nízkoenergetický dům 5+kk na svahu, zastavěná plocha 100 m², s řízeným větráním s rekuperací. Projekt ateliéru TOJAKO, stavba začala v říjnu 2012.",
+  "f": [
+   "realizace/img/chlum-1.webp",
+   "realizace/img/chlum-2.webp",
+   "realizace/img/chlum-3.webp",
+   "realizace/img/chlum-4.webp",
+   "realizace/img/chlum-5.webp",
+   "realizace/img/chlum-6.webp"
+  ]
+ }
+]
