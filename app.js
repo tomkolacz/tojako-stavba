@@ -393,7 +393,7 @@ PSČ: ${zip||'–'}
 Typ: ${AW[askW||'jine'][0]}, ${E&&E.given?E.area+' m²':'plocha nezadána'}
 ${E&&E.given?'Orientační rozpočet (interní odhad): '+kc(E.lo)+' až '+kc(E.hi)+(isFinite(E.ppm)?' ('+nf.format(E.ppm)+' Kč/m²)':'')+'\n':''}${zip?'Plzeňský kraj: '+inKraj(zip)+' · ':''}Fotky: ${askFiles.length} · Kontakt: ${tel.length>=9?'telefon':''}${tel.length>=9&&mail?' + ':''}${mail?'e-mail':''}${ai?'\nAI posouzení: '+ai:''}`;
  if($('akEst2'))$('akEst2').innerHTML=E?`<b>Orientačně ${kc(E.lo)} až ${kc(E.hi)}</b><span>Do 48 hodin vám zavoláme, přesnou cenu dáme po zaměření.</span>`:'';
- $('akGo').disabled=true;$('akGo').textContent='Odesílám…';const sent=await sendMail(text,{name:$('akName').value.trim(),mail,tel});$('akGo').disabled=false;$('akGo').textContent=AW[askW||'jine'][2];const dh=document.querySelector('#akDone h2'),dp=document.querySelector('#akDone p');if(sent){dh.textContent='Poptávka odeslána ✓';dp.textContent='Přišla nám e-mailem i s fotkami. Ozveme se do 48 hodin. Chcete to rychleji? Napište nám i přes WhatsApp, nebo zavolejte.'}else{dh.textContent='Skoro hotovo';dp.textContent='Zprávu odešlete přes WhatsApp a do 48 hodin se ozveme.'}
+ $('akGo').disabled=true;$('akGo').textContent='Odesílám…';const sent=await sendMail(text,{name:$('akName').value.trim(),mail,tel});$('akGo').disabled=false;$('akGo').textContent=AW[askW||'jine'][2];const dh=document.querySelector('#akDone h2'),dp=document.querySelector('#akDone p');if(sent){dh.textContent='Poptávka odeslána ✓';dp.textContent='Přišla nám e-mailem'+(askFiles&&askFiles.length?' i s fotkami.':'.')+' Ozveme se do 48 hodin. Chcete to rychleji? Napište nám i přes WhatsApp, nebo zavolejte.'}else{dh.textContent='Skoro hotovo';dp.textContent='Zprávu odešlete přes WhatsApp a do 48 hodin se ozveme.'}
  $('akWa').href='https://wa.me/420774152624?text='+encodeURIComponent(text);$('akNote').textContent=askFiles.length?'Fotky pak přiložte ve WhatsAppu.':'';done();
  function done(){$('akForm').hidden=true;$('akDone').hidden=false}};
 $('akx').onclick=()=>ask.close();
@@ -1067,7 +1067,7 @@ body:not(.tj-ingal) .fab{opacity:0!important;pointer-events:none!important;trans
 
 // Postup od poptávky po smlouvu (Tom 12. 12.: schváleno, ceny podle návrhu)
 {const ST=[['Pošlete poptávku','Inspiraci z galerie nebo vlastní představu. Stačí telefon, pár fotek a přibližný rozpočet.','zdarma'],
-['Do 48 h vám zavoláme','Probereme, co chcete, a řekneme, v jakém rozmezí se cena pohybuje.','zdarma'],
+['Do 48 h vám zavoláme','Probereme, co chcete, řekneme, v jakém rozmezí se cena pohybuje, a domluvíme termín zaměření.','zdarma'],
 ['Zaměření a konzultace u vás','Přijedeme, změříme a poradíme. Do 5 pracovních dnů dostanete přesnou nabídku po položkách.','1 990 Kč do 30 min od Líní, 2 490 Kč dál. Dojezd v ceně. Při podpisu smlouvy odečteme.'],
 ['Návrh na míru (pokud chcete)','Architekti z ateliéru TOJAKO připraví 2 varianty, abyste věděli, jak to bude vypadat.','koupelna 4 900 Kč, byt 9 900 Kč. Při podpisu smlouvy odečteme.'],
 ['Smlouva s pevnou cenou','Cena, harmonogram a termín dokončení černé na bílém. Pak už jen stavíme.','zakázky od 100 000 Kč']];
@@ -1088,7 +1088,7 @@ body:not(.tj-ingal) .fab{opacity:0!important;pointer-events:none!important;trans
  const fm=$('akForm');if(fm)fm.addEventListener('submit',()=>{const d=$('akDesc');if(!d)return;d.value=d.value.replace(/\n?\[Rozpočet:[^\]]*\]/,'');const b=sel('akBud'),k=sel('akKdy');if(b||k)d.value=(d.value?d.value+'\n':'')+`[Rozpočet: ${b||'neuvedeno'}, začátek: ${k||'neuvedeno'}]`},true);
  const go=$('akGo');if(go)go.textContent='Odeslat poptávku';const kk=$('akKick');if(kk)kk.textContent='Telefonát zdarma a nezávazně';
  // Hotovo: co bude dál
- const dn=$('akDone');if(dn){const add=()=>{if(dn.hidden||dn.querySelector('.pp-n'))return;const p=dn.querySelector('p');p&&p.insertAdjacentHTML('afterend',`<ol class="pp-n"><li><b>Do 48 h vám zavoláme</b> a řekneme, s jakou cenou počítat.</li><li><b>Domluvíme zaměření</b> u vás (1 990 Kč, dál od Líní 2 490 Kč, při podpisu smlouvy odečteme).</li><li><b>Do 5 pracovních dnů</b> dostanete přesnou nabídku.</li></ol>`)};new MutationObserver(add).observe(dn,{attributes:true,attributeFilter:['hidden']});add()}}
+ const dn=$('akDone');if(dn){const add=()=>{if(dn.hidden||dn.querySelector('.pp-n'))return;const p=dn.querySelector('p');p&&p.insertAdjacentHTML('afterend',`<ol class="pp-n"><li><b>Do 48 h vám zavoláme</b> a řekneme, s jakou cenou počítat.</li><li><b>Při telefonátu domluvíme termín zaměření</b> u vás (1 990 Kč, dál od Líní 2 490 Kč, při podpisu smlouvy odečteme).</li><li><b>Do 5 pracovních dnů</b> dostanete přesnou nabídku.</li></ol>`)};new MutationObserver(add).observe(dn,{attributes:true,attributeFilter:['hidden']});add()}}
 {const g=$('grid');if(g)new IntersectionObserver(es=>document.body.classList.toggle('tj-ingal',es[0].isIntersecting),{rootMargin:'-20% 0px -20% 0px'}).observe(g);
  const _o=openD;openD=function(i){_o.apply(this,arguments);const o=document.querySelector('#dBd .pvb ol');if(o&&!o.parentNode.querySelector('.pp-lnk'))o.insertAdjacentHTML('afterend','<a class="pvm pp-lnk" href="#postup" onclick="this.closest(\'dialog\').close()" style="display:inline-block;margin-top:6px;font-size:14px">Jak to probíhá a kolik stojí zaměření →</a>')}}
 
