@@ -915,7 +915,7 @@ const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{co
 
 // Mobil: nic se nepřekrývá ani nezalamuje po jednom slově; galerie „ze stejného domu“ jen ze stejného focení; odkazy na pevné stránky inspirací
 {const st=document.createElement('style');st.textContent=`
-@media(max-width:700px){.card .im .bld{display:none}}
+.card .im .bld{display:none!important}
 .pgrid .psub a,.pgrid .psub{white-space:nowrap}.pgrid .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media(max-width:560px){.pgrid{grid-template-columns:1fr!important;gap:14px!important}.pgrid .pt{display:grid!important;grid-template-columns:118px 1fr;align-items:stretch}.pgrid .pt img{height:100%!important;min-height:100%;aspect-ratio:auto!important;object-fit:cover}.pgrid .pt>div{padding:12px 14px!important}.pgrid .pt span:not(.od):not(.psub){font-size:14px}.pgrid .btn{font-size:15px!important;min-height:44px;padding:0 14px!important}}
 @media(max-width:560px){.pgrid .od{font-size:17px!important}#dBd .acts2 button{white-space:nowrap;font-size:15px;padding:0 10px}#dBd .acts{display:grid!important;grid-template-columns:1fr;gap:10px}#dBd .acts .btn,#dBd .acts .ghost{width:100%;white-space:nowrap;font-size:17px}#dBd .acts2{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}}
@@ -931,6 +931,19 @@ const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{co
 }
 {const s=document.createElement('style');s.textContent='.ftx-bot{padding-right:150px}@media(max-width:560px){.ftx-bot{padding-right:0}}';document.head.appendChild(s);
  addEventListener('hashchange',()=>{if(location.hash=='#poptavka'){openAsk();try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}})}
+{const s=document.createElement('style');s.textContent='.card .im .go{position:absolute!important;left:12px!important;right:auto!important;bottom:12px!important;top:auto!important;z-index:2;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card{isolation:isolate}.card .im{position:relative}@media(min-width:701px){.fab{left:24px!important;right:auto!important;transform:none!important;bottom:24px!important}.fab:hover{transform:none!important}}';document.head.appendChild(s)}
+// Detail se vždy otevře nahoře; telefon přímo v detailu; změna filtru skočí na začátek galerie
+{const top0=el=>{if(!el)return;el.scrollTop=0;el.querySelectorAll('*').forEach(e=>{if(e.scrollTop>0)e.scrollTop=0})};
+ const _o8=openD;openD=function(i){_o8(i);const d=document.getElementById('dlg');top0(d);requestAnimationFrame(()=>top0(d));
+  const a=document.querySelector('#dBd .acts');if(a&&!a.querySelector('.dtel'))a.insertAdjacentHTML('beforeend','<a class="ghost dtel" href="tel:+420774152624">☎ 774 152 624</a>')};
+ const s=document.createElement('style');s.textContent='#dBd .acts .dtel{white-space:nowrap;text-decoration:none}';document.head.appendChild(s);
+ const key=()=>[st.r,[...st.s].join(),[...st.c].join(),[...st.m].join(),st.p,st.o,trendF&&trendF.t].join('|');let k0=key();
+ const _u=update;update=function(){_u.apply(this,arguments);const k=key();if(k!==k0){k0=k;const g=document.getElementById('galerie');if(g){const y=g.getBoundingClientRect().top+scrollY;if(Math.abs(scrollY-y)>40&&scrollY>y-innerHeight*0.2)window.tjGo?tjGo('galerie'):scrollTo(0,y)}}};
+}
+// Každé okno (detail, článek, formulář, nástěnky, kvíz) se vždy otevře od začátku
+{const sm=HTMLDialogElement.prototype.showModal,sh=HTMLDialogElement.prototype.show;const z=d=>{d.scrollTop=0;d.querySelectorAll('*').forEach(e=>{if(e.scrollTop>0)e.scrollTop=0})};
+ HTMLDialogElement.prototype.showModal=function(){const r=sm.apply(this,arguments);z(this);requestAnimationFrame(()=>z(this));return r};
+ HTMLDialogElement.prototype.show=function(){const r=sh.apply(this,arguments);z(this);requestAnimationFrame(()=>z(this));return r}}
 
 
 }
