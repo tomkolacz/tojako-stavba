@@ -289,6 +289,40 @@ def card(x):
 
 
 out = {}  # cesta -> html
+
+# služby (SEO stránky „kuchyně Plzeň“ apod.)
+SV = json.load(open('content/sluzby.json', encoding='utf-8')) if os.path.exists('content/sluzby.json') else []
+SV_BY_R = {}
+for sv in SV:
+    SV_BY_R.setdefault(sv['r'], sv)
+SV_ROOM = {'kuchyne': 'kuchyne', 'koupelna': 'koupelna', 'podkrovi': 'podkrovi', 'dum': 'dum', 'drevostavba': 'dum',
+           'obyvak': 'obyvak', 'loznice': 'obyvak', 'jidelna': 'obyvak', 'detsky': 'obyvak', 'ostatni': 'obyvak'}
+
+
+def sv_for(r):
+    return SV_BY_R.get(SV_ROOM.get(r, ''))
+
+
+def best(r=None):
+    # nejvíc fotek, pak pořadí galerie
+    xs = [x for x in items if r is None or x['g']['r'] == r]
+    return sorted(xs, key=lambda x: (-len(x['g']['ids']), items.index(x)))
+
+
+# ~60 nejlepších inspirací do indexu: nejvíc fotek, váha podle poptávky (kuchyně a koupelny nejvíc)
+CAP = {'kuchyne': 15, 'koupelna': 15, 'dum': 8, 'drevostavba': 6, 'podkrovi': 4, 'obyvak': 5, 'loznice': 3, 'detsky': 2, 'jidelna': 1, 'ostatni': 1}
+INDEXED = set()
+for rk, n in CAP.items():
+    INDEXED |= {x['slug'] for x in best(rk)[:n]}
+TAK = {'f': 'Takovou', 'm': 'Takový', 'n': 'Takové'}
+# služba podle místnosti: (titulek, 4. pád do popisku, sloveso, stránka, text odkazu)
+_BYT = ('Rekonstrukce bytu Plzeň', 'Rekonstrukci bytu', 'uděláme', 'rekonstrukce-bytu-plzen', 'Rekonstrukce bytu v Plzni')
+SVCR = {'koupelna': ('Rekonstrukce koupelny Plzeň', 'Rekonstrukci koupelny', 'uděláme', 'koupelny-plzen', 'Rekonstrukce koupelny v Plzni'),
+        'kuchyne': ('Kuchyně na míru Plzeň', 'Kuchyni na míru', 'postavíme', 'kuchyne-plzen', 'Kuchyně na míru v Plzni'),
+        'obyvak': _BYT, 'loznice': _BYT, 'jidelna': _BYT, 'detsky': _BYT, 'ostatni': _BYT,
+        'podkrovi': ('Půdní vestavba Plzeň', 'Půdní vestavbu', 'postavíme', 'podkrovi-plzen', 'Půdní vestavba v Plzni'),
+        'dum': ('Dům na klíč Plzeň', 'Dům na klíč', 'postavíme', 'stavba-domu-plzen', 'Dům na klíč v Plzni'),
+        'drevostavba': ('Dřevostavba na klíč Plzeň', 'Dřevostavbu na klíč', 'postavíme', 'stavba-domu-plzen', 'Dřevostavba na klíč v Plzni')}
 SLUGS = {str(it['hi'] - 1): it['slug'] for it in items}  # app.js: tjSlug[g.g] → /inspirace/<slug>/
 for it in items:
     g, t = it['g'], it['t']
@@ -296,17 +330,27 @@ for it in items:
     cta = CTAW.get(g['r'], 'Chci to taky u sebe')
     link = '%s/#i-%d' % (SITE, it['hi'])
     n = len(g['ids'])
-    desc = 'Inspirace: %s. Rekonstrukce a stavby na klíč v Plzni a celém Plzeňském kraji. Bourání, zednické práce, obklady, zateplení. 15 let zkušeností, volné termíny. ☎ %s' % (t, TEL)
+    _l1 = (re.split(r'(?<=[.!?])\s', style.get('lead') or '') or [''])[0].strip()
+    _sc = SVCR.get(g['r'], _BYT)
+    _tail = '%s vám %s v Plzni a celém Plzeňském kraji. ☎ %s' % (_sc[1], _sc[2], TEL)
+    desc = '%s. %s%s' % (t, (_l1 + ' ') if _l1 else '', _tail)
+    if len(desc) > 160:
+        desc = '%s. %s' % (t, _tail)
+    ptitle = '%s | %s' % (t, _sc[0])
+    if len(ptitle + ' – TOJAKO') <= 60:
+        ptitle += ' – TOJAKO'
+    svlink = ''
+    svh = '<p class="svl"><a href="/%s/" style="font-weight:800;color:var(--or)">%s →</a></p>' % (_sc[3], esc(_sc[4]))
     figs = ''.join('<figure><img src="%s" alt="%s" %s width="1200" height="%d"><figcaption>%s</figcaption></figure>' % (
         esc(img(id)), esc('%s – inspirace, Plzeňský kraj' % t if i == 0 else '%s – fotka %d' % (t, i + 1)), 'loading="lazy"' if i else 'fetchpriority="high"', round(1200 / (P[id].get('ar') or 1.5)), credit(id))
         for i, id in enumerate(g['ids']) if id in P)
     pal = ''.join('<span><i style="background:%s"></i>%s</span>' % (esc(h), esc(nm)) for nm, h in (g.get('pal') or [])[:5])
     area = ('cca %d m² · ' % it['a']) if it['a'] else ''
     body = """<p class="crumb"><a href="/">Galerie</a> › <a href="/inspirace/">Inspirace</a> › <a href="/inspirace/#%(rs)s">%(rn)s</a></p>
-<h1>%(t)s</h1><p class="meta">%(sn)s styl · %(rn)s · %(nf)s · stavíme v Plzni a celém Plzeňském kraji</p>
+<h1>%(t)s</h1>%(svh)s<p class="meta">%(sn)s styl · %(rn)s · %(nf)s · stavíme v Plzni a celém Plzeňském kraji</p>
 <div class="lay"><div class="ph">%(figs)s</div>
 <aside class="box"><div class="p" style="font-size:26px;line-height:1.15">Postavíme vám to v Plzeňském kraji</div><small>Rekonstrukce i stavby na klíč, vlastní parta, 15 let zkušeností.</small>
-<a class="btn" href="%(link)s">%(cta)s →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a>
+<a class="btn" href="%(link)s">%(cta)s →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a>%(svlink)s
 <p><strong>Postavíme vám to.</strong> Inspirujte se a pošlete nám poptávku. Do 48 hodin se ozveme s hrubým odhadem, přesnou cenu dáme po zaměření. Máte vlastní projekt nebo představu? Navrhneme to i na míru.</p>
 <p><strong>Barvy z fotky</strong></p><div class="pal">%(pal)s</div>
 <p><strong>Materiál:</strong> %(mat)s</p></aside></div>
@@ -315,13 +359,14 @@ for it in items:
 <h2>Podobné inspirace</h2><div class="grid">%(sim)s</div>
 <p><a href="/inspirace/">← Zpět na inspirace</a> · <a href="/">Galerie s filtry a cenami</a></p>""" % dict(
         rs=room[3], rn=esc(room[0]), t=esc(t), sn=esc(style['n']), nf=fotek(n), figs=figs, kc=kc(it['p']), area=area, link=esc(link), cta=esc(cta),
-        telh=TELH, tel=TEL, pal=pal, mat=esc(M.get(g['m'], '')), lead=esc(style['lead']), sim=''.join(card(x) for x in similar(it)))
+        telh=TELH, tel=TEL, pal=pal, mat=esc(M.get(g['m'], '')), lead=esc(style['lead']), sim=''.join(card(x) for x in similar(it)), svlink=svlink, svh=svh)
     ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Galerie', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Inspirace', 'item': SITE + '/inspirace/'},
         {'@type': 'ListItem', 'position': 3, 'name': t}]}]
     path = '/inspirace/%s/' % it['slug']
-    out[path] = page(path, '%s – postavíme v Plzeňském kraji | TOJAKO stavba' % t, desc, body, img(it['cover'], 1200) + '&h=630&fit=crop&fm=jpg', ld, alt='%s – inspirace, Plzeňský kraj' % t, robots='noindex,follow')
+    out[path] = page(path, ptitle, desc, body, img(it['cover'], 1200) + '&h=630&fit=crop&fm=jpg', ld, alt='%s – inspirace, Plzeň' % t,
+                     robots='index,follow,max-image-preview:large' if it['slug'] in INDEXED else 'noindex,follow')
 
 # přehled inspirací
 sec = []
@@ -521,6 +566,66 @@ if os.path.exists('realizace/realizace.json'):
                               '<p><a class="btn" href="/#poptavka">Chci podobný dům →</a> <a class="btn o" href="%s">☎ Zavolat %s</a></p>' % (''.join(blk), TELH, TEL),
                               first, None, 'website', 'Stavby podle našich projektů – %s' % RL[0]['n'])
 
+# ------------------------------------------------------------------ služby /kuchyne-plzen/ …
+CEN_ALIAS = {'zdeni': 'zednicke', 'voda': 'instalace', 'elektro': 'instalace', 'topeni': 'instalace'}
+STEPS = [('Pošlete poptávku', 'Inspiraci z galerie nebo vlastní představu. Stačí telefon, pár fotek a přibližný rozpočet.', 'zdarma'),
+         ('Do 48 h vám zavoláme', 'Probereme, co chcete, řekneme, v jakém rozmezí se cena pohybuje, a domluvíme termín zaměření.', 'zdarma'),
+         ('Zaměření a konzultace u vás', 'Přijedeme, změříme a poradíme. Do 5 pracovních dnů dostanete přesnou nabídku po položkách.', '1 990 Kč do 30 min od Líní, 2 490 Kč dál. Dojezd v ceně. Při podpisu smlouvy odečteme.'),
+         ('Návrh na míru (pokud chcete)', 'Architekti z ateliéru TOJAKO připraví 2 varianty, abyste věděli, jak to bude vypadat.', 'koupelna 4 900 Kč, byt 9 900 Kč. Při podpisu smlouvy odečteme.'),
+         ('Smlouva s pevnou cenou', 'Cena, harmonogram a termín dokončení černé na bílém. Pak už jen stavíme.', 'zakázky od 100 000 Kč')]
+_CENG = {g['id']: g for g in (json.load(open('content/cenik.json', encoding='utf-8')).get('groups', []) if os.path.exists('content/cenik.json') else [])}
+SV_CSS = ('<style>.sv h2{margin-top:38px}.chk{list-style:none;padding:0}.chk li{position:relative;padding-left:32px;margin:8px 0}'
+          '.chk li:before{content:"✓";position:absolute;left:0;top:0;color:var(--or);font-weight:900}'
+          '.svc{background:var(--sand);border-radius:14px;padding:16px 20px;margin:18px 0}.svc ul{margin:6px 0 8px;padding-left:20px}.svc li{font-size:16px}'
+          '.stp{counter-reset:s;list-style:none;padding:0}.stp li{counter-increment:s;position:relative;padding:0 0 14px 46px}'
+          '.stp li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}'
+          '.stp em{display:block;color:var(--mut);font-style:normal;font-size:15px}'
+          '.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:800;font-size:18px}.faq details p{margin:8px 0 0}</style>')
+_used = {}
+for sv in SV:
+    r = sv['r']
+    pool = best(r)
+    off = _used.get(r, 0)
+    pick = pool[off:off + 12] if len(pool) >= off + 12 else pool[:12]
+    _used[r] = off + 12
+    cov = pick[0]['cover'] if pick else None
+    path = '/%s/' % sv['slug']
+    cens, seen_c = [], set()
+    for c in sv.get('cen', []):
+        c = CEN_ALIAS.get(c, c)
+        if c in _CENG and c not in seen_c:
+            seen_c.add(c)
+            cens.append('<li><a href="/cenik/#%s">%s</a></li>' % (esc(c), esc(_CENG[c]['n'])))
+    faq = sv.get('faq', [])
+    body = SV_CSS + """<article class="art sv"><p class="crumb"><a href="/">Galerie</a> › %(h1)s</p>
+<h1>%(h1)s</h1>%(cov)s<p style="font-size:20px">%(lead)s</p>%(body)s
+<h2>Co pro vás uděláme</h2><ul class="chk">%(do)s</ul>
+<h2>Na co si dát pozor</h2><ul>%(tips)s</ul>
+<div class="svc"><b>Orientační ceník</b><ul>%(cen)s</ul><a href="/cenik/">Celý ceník →</a></div>
+<h2>Jak to probíhá</h2><ol class="stp">%(steps)s</ol>
+</article>
+<h2>Inspirace: %(rn)s</h2><div class="grid">%(grid)s</div><p><a class="btn o" href="/#%(rf)s">Všechny inspirace →</a></p>
+<article class="art sv"><h2>Časté otázky</h2><div class="faq">%(faq)s</div>
+<div class="cta"><h2 style="margin-top:0">Chcete nabídku?</h2><p>Ozveme se do 48 hodin, přesnou cenu dáme po zaměření. Stavíme v Plzni a celém Plzeňském kraji.</p>
+<a class="btn" href="/#poptavka">Chci nabídku →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a><a class="btn o" href="https://wa.me/420774152624" rel="noopener">WhatsApp</a></div></article>""" % dict(
+        h1=esc(sv['h1']), lead=esc(sv.get('lead', '')), body=''.join('<p>%s</p>' % esc(x) for x in sv.get('body', [])),
+        cov=('<img src="%s" alt="%s" width="1200" height="675" fetchpriority="high" style="width:100%%;height:auto;aspect-ratio:16/9;object-fit:cover">' % (esc(img(cov, 1200) + '&h=675&fit=crop'), esc(sv['h1']))) if cov else '',
+        do=''.join('<li>%s</li>' % esc(x) for x in sv.get('do', [])), tips=''.join('<li>%s</li>' % esc(x) for x in sv.get('tips', [])),
+        cen=''.join(cens), steps=''.join('<li><b>%s</b><br>%s<em>%s</em></li>' % (esc(a), esc(b), esc(c)) for a, b, c in STEPS),
+        rn=esc(R[r][0]), rf=R[r][3], grid=''.join(card(x) for x in pick),
+        faq=''.join('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in faq), telh=TELH, tel=TEL)
+    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+              {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
+          {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', 'name': 'TOJAKO stavba', 'url': SITE + '/',
+           'telephone': '+420774152624', 'image': (img(cov, 1200) + '&h=630&fit=crop&fm=jpg') if cov else SITE + '/icon-512.png',
+           'address': {'@type': 'PostalAddress', 'addressLocality': 'Líně', 'addressRegion': 'Plzeňský kraj', 'addressCountry': 'CZ'},
+           'areaServed': {'@type': 'AdministrativeArea', 'name': 'Plzeňský kraj'},
+           'makesOffer': {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': sv['h1'], 'areaServed': 'Plzeňský kraj'}}},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+              {'@type': 'ListItem', 'position': 1, 'name': 'Galerie', 'item': SITE + '/'},
+              {'@type': 'ListItem', 'position': 2, 'name': sv['h1']}]}]
+    out[path] = page(path, sv['title'], sv['desc'], body, (img(cov, 1200) + '&h=630&fit=crop&fm=jpg') if cov else None, ld, alt=sv['h1'])
+
 # ------------------------------------------------------------------ zápis, úklid, sitemap
 MAN = '_pages.json'
 man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
@@ -551,7 +656,7 @@ json.dump(man, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, s
 
 home_mod = max([v[1] for v in man.values()] + [today])
 # /inspirace/ jsou noindex (cizí fotky, podobné texty): do sitemapy nepatří
-urls = [(SITE + '/', home_mod, '1.0')] + [(SITE + p, man[p][1], '0.8' if p.count('/') == 2 else '0.6') for p in sorted(out) if not p.startswith('/inspirace/')]
+urls = [(SITE + '/', home_mod, '1.0')] + [(SITE + p, man[p][1], '0.8' if p.count('/') == 2 else '0.6') for p in sorted(out) if not p.startswith('/inspirace/') or p.split('/')[2] in INDEXED]
 _hi = re.search(r'"image": \[([^\]]*)\]', open('index.html', encoding='utf-8').read())
 HOME_IMGS = re.findall(r'"(https://images[^"]+)"', _hi.group(1))[:3] if _hi else []
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(
