@@ -13,11 +13,11 @@ Jak to probíhá (https://stavba.tojako.cz/#postup): 1) poptávka přes formulá
 
 Kontakt: telefon +420 774 152 624 (i WhatsApp), poptávkový formulář na webu, web https://stavba.tojako.cz/
 
-Ceny v galerii jsou orientační ukázkové výpočty pro Plzeňský kraj (materiál i práce s DPH), nejsou nabídkou. Fotografie jsou z Unsplash a Pexels, autor je uveden u každé fotky.
+U inspirací je jen ukázkový odhad, kolik zhruba stojí podobný interiér; přesnou cenu určí až zaměření. Fotografie jsou z Unsplash a Pexels, autor je uveden u každé fotky.
 
 ## Hlavní stránky
-- [Galerie inspirací s cenou](https://stavba.tojako.cz/): koupelny, kuchyně, obýváky, ložnice, podkroví, domy a dřevostavby s filtry podle stylu, barvy a ceny
-- [Všechny inspirace](https://stavba.tojako.cz/inspirace/): samostatná stránka ke každé inspiraci s orientační cenou na klíč
+- [Galerie inspirací](https://stavba.tojako.cz/): koupelny, kuchyně, obýváky, ložnice, podkroví, domy a dřevostavby s filtry podle stylu, barvy a ceny
+- [Všechny inspirace](https://stavba.tojako.cz/inspirace/): samostatná stránka ke každé inspiraci s ukázkovým odhadem, kolik zhruba stojí podobný interiér
 - [Články](https://stavba.tojako.cz/clanky/): praktické články o stavbě a rekonstrukci
 - [Poradna](https://stavba.tojako.cz/#poradna): odpovědi na časté otázky o cenách a postupu
 - [Poptávka](https://stavba.tojako.cz/#poptavka): ozveme se do 48 hodin
