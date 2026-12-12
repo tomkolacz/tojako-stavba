@@ -88,8 +88,18 @@ def s_adj(g):
     return st['m']
 
 
-def title(g):
+def old_title(g):
     t = (s_adj(g) + ' ' + R[g['r']][1] + ' ' + MW.get(g['m'], '')).strip()
+    return t[:1].upper() + t[1:]
+
+
+TITLES = json.load(open('titles.json', encoding='utf-8')) if os.path.exists('titles.json') else {}
+
+
+def title(g):
+    t = TITLES.get(g['ids'][0]) if g.get('ids') else None
+    if not t:
+        return old_title(g)
     return t[:1].upper() + t[1:]
 
 
@@ -265,7 +275,7 @@ for g in G:
         continue
     t = title(g)
     cover = g['ids'][0]
-    slug = slugify(t) + '-' + slugify(cover)[:10].strip('-')
+    slug = slugify(old_title(g)) + '-' + slugify(cover)[:10].strip('-')  # slug ze starého titulku, URL se nemění
     p, a, hi = price(g)
     items.append(dict(g=g, t=t, slug=slug, cover=cover, p=p, a=a, hi=hi))
 
