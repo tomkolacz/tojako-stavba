@@ -954,6 +954,9 @@ const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{co
  // dvakrát stejný štítek (#dřevo #dřevo) jen jednou
  const _o9=openD;openD=function(i){_o9(i);const seen=new Set();document.querySelectorAll('#dBd [data-tk]').forEach(b=>{const t=b.textContent.trim();if(seen.has(t))b.remove();else seen.add(t)})};
 }
+// Mapa v sekci Kde stavíme: popisek Horažďovic uvnitř kraje
+{const fix=()=>{const m=document.getElementById('map');if(!m)return;m.querySelectorAll('text').forEach(t=>{if(t.textContent.trim()=='Horažďovice'&&t.getAttribute('text-anchor')!='end'){t.setAttribute('text-anchor','end');t.setAttribute('x',(+t.getAttribute('x')-14).toFixed(1))}})};
+ const m=document.getElementById('map');if(m){fix();new MutationObserver(fix).observe(m,{childList:true,subtree:true})}}
 
 
 }
