@@ -1173,6 +1173,9 @@ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('
  const go=b=>{const hd=document.querySelector('header');const off=(hd?hd.getBoundingClientRect().height:64)+8;const sk=getComputedStyle(el).position=='sticky';if(sk)el.style.position='static';const t=el.getBoundingClientRect().top+scrollY;if(sk)el.style.position='';window.scrollTo({top:t-(sk?0:off),behavior:b})};
  go('smooth');let stop=0;const st0=()=>{stop=1};['wheel','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,st0,{once:true,passive:true}));[700,1300,2000].forEach(t=>setTimeout(()=>{if(!stop)go('auto')},t));try{history.replaceState(null,'','#'+h)}catch(_){}},true);
 
+// Příchod s #sekce z jiné stránky: dorovnat po načtení
+{const h=location.hash.slice(1);if(h&&/^[a-z-]+$/.test(h)){const al=()=>{const el=document.getElementById(h);if(!el||el.tagName=='DIALOG'||el.closest('dialog'))return;const sk=getComputedStyle(el).position=='sticky';if(sk)el.style.position='static';const t=el.getBoundingClientRect().top+scrollY;if(sk)el.style.position='';const hd=document.querySelector('header');window.scrollTo({top:t-(sk?0:(hd?hd.getBoundingClientRect().height:64)+8),behavior:'auto'})};let stop=0;['wheel','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,()=>{stop=1},{once:true,passive:true}));[600,1300,2200].forEach(t=>setTimeout(()=>{if(!stop)al()},t))}}
+
 // Mobilní menu (☰) s odkazy a kontaktem; ukazuje se, když je horní nav schovaná (≤1230 px)
 (()=>{const s=document.createElement('style');s.textContent=`.mnb{display:none;align-items:center;gap:6px;border:0;border-radius:14px;background:#2a2622;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:0 14px;height:46px;cursor:pointer;flex:none}.mnb i{font-style:normal;font-size:20px;line-height:1}
 @media(max-width:1230px){.mnb{display:inline-flex}}@media(max-width:420px){.mnb span{display:none}.mnb{padding:0 13px}}
@@ -1183,7 +1186,7 @@ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('
  const hw=document.querySelector('header.top .w');if(!hw)return;const fb=$('favBtn');
  const b=document.createElement('button');b.type='button';b.className='mnb';b.setAttribute('aria-label','Menu');b.innerHTML='<i>☰</i><span>Menu</span>';(fb||hw.lastElementChild).insertAdjacentElement('afterend',b);
  const d=document.createElement('dialog');d.id='mnD';d.setAttribute('aria-label','Menu');document.body.appendChild(d);
- const build=()=>{const links=[...document.querySelectorAll('header.top nav a')].map(a=>`<a href="${a.getAttribute('href')}"${a.target?` target="${a.target}"`:''}>${esc(a.textContent.trim())}</a>`).join('');
+ const build=()=>{const links=[...document.querySelectorAll('header.top nav a')].filter(a=>!/^tel:|wa\.me/.test(a.getAttribute('href')||'')).map(a=>`<a href="${a.getAttribute('href')}"${a.target?` target="${a.target}"`:''}>${esc(a.textContent.trim())}</a>`).join('');
   const extra=[['#postup','Jak to probíhá'],['#realizace','Naše projekty']].filter(([h])=>document.getElementById(h.slice(1))&&!/href="#?(postup|realizace)"/.test(links)).map(([h,t])=>`<a href="${h}">${t}</a>`).join('');
   d.innerHTML=`<div class="mn"><div class="mnh"><b>Menu</b><button class="mnx" type="button">× Zavřít</button></div><nav>${links}${extra}</nav><div class="mnc"><a class="mask" href="#poptavka" data-mask>Chci nabídku</a><a class="mtel" href="tel:+420774152624">☎ 774 152 624</a><a class="mwa" href="https://wa.me/420774152624" target="_blank" rel="noopener">WhatsApp</a><small>Ozveme se do 48 hodin · jen Plzeňský kraj</small></div></div>`;
   d.querySelector('.mnx').onclick=()=>d.close();
