@@ -1173,5 +1173,26 @@ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('
  const go=b=>{const hd=document.querySelector('header');const off=(hd?hd.getBoundingClientRect().height:64)+8;const sk=getComputedStyle(el).position=='sticky';if(sk)el.style.position='static';const t=el.getBoundingClientRect().top+scrollY;if(sk)el.style.position='';window.scrollTo({top:t-(sk?0:off),behavior:b})};
  go('smooth');let stop=0;const st0=()=>{stop=1};['wheel','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,st0,{once:true,passive:true}));[700,1300,2000].forEach(t=>setTimeout(()=>{if(!stop)go('auto')},t));try{history.replaceState(null,'','#'+h)}catch(_){}},true);
 
+// Mobilní menu (☰) s odkazy a kontaktem; ukazuje se, když je horní nav schovaná (≤1230 px)
+(()=>{const s=document.createElement('style');s.textContent=`.mnb{display:none;align-items:center;gap:6px;border:0;border-radius:14px;background:#2a2622;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:0 14px;height:46px;cursor:pointer;flex:none}.mnb i{font-style:normal;font-size:20px;line-height:1}
+@media(max-width:1230px){.mnb{display:inline-flex}}@media(max-width:420px){.mnb span{display:none}.mnb{padding:0 13px}}
+#mnD{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(380px,88vw);max-width:88vw;background:#1d1a17;color:#fff}#mnD::backdrop{background:rgba(0,0,0,.55)}#mnD .mn{display:flex;flex-direction:column;min-height:100%;padding:18px 20px 24px;box-sizing:border-box}
+#mnD .mnh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#mnD .mnh b{font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}#mnD .mnx{border:0;background:#fff;color:#1d1a17;border-radius:999px;padding:9px 15px;font:inherit;font-weight:800;cursor:pointer}
+#mnD nav{display:flex;flex-direction:column}#mnD nav a{color:#fff;text-decoration:none;font-size:20px;font-weight:800;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.1)}#mnD nav a:active{color:var(--or)}
+#mnD .mnc{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:10px}#mnD .mnc a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none}#mnD .mtel{background:#fff;color:#1d1a17}#mnD .mwa{background:#25d366;color:#fff}#mnD .mask{background:var(--or);color:#fff}#mnD small{opacity:.65;text-align:center;font-size:13px}#mnD #tj,html:has(#mnD[open]) .callfab,html:has(#mnD[open]) .fab{display:none!important}`;document.head.appendChild(s);
+ const hw=document.querySelector('header.top .w');if(!hw)return;const fb=$('favBtn');
+ const b=document.createElement('button');b.type='button';b.className='mnb';b.setAttribute('aria-label','Menu');b.innerHTML='<i>☰</i><span>Menu</span>';(fb||hw.lastElementChild).insertAdjacentElement('afterend',b);
+ const d=document.createElement('dialog');d.id='mnD';d.setAttribute('aria-label','Menu');document.body.appendChild(d);
+ const build=()=>{const links=[...document.querySelectorAll('header.top nav a')].map(a=>`<a href="${a.getAttribute('href')}"${a.target?` target="${a.target}"`:''}>${esc(a.textContent.trim())}</a>`).join('');
+  const extra=[['#postup','Jak to probíhá'],['#realizace','Naše projekty']].filter(([h])=>document.getElementById(h.slice(1))&&!/href="#?(postup|realizace)"/.test(links)).map(([h,t])=>`<a href="${h}">${t}</a>`).join('');
+  d.innerHTML=`<div class="mn"><div class="mnh"><b>Menu</b><button class="mnx" type="button">× Zavřít</button></div><nav>${links}${extra}</nav><div class="mnc"><a class="mask" href="#poptavka" data-mask>Chci nabídku</a><a class="mtel" href="tel:+420774152624">☎ 774 152 624</a><a class="mwa" href="https://wa.me/420774152624" target="_blank" rel="noopener">WhatsApp</a><small>Ozveme se do 48 hodin · jen Plzeňský kraj</small></div></div>`;
+  d.querySelector('.mnx').onclick=()=>d.close();
+  d.querySelector('[data-mask]').onclick=e=>{e.preventDefault();e.stopPropagation();d.close();openAsk()};
+  };
+ new MutationObserver(ms=>{if(!d.open)return;if(ms.some(m=>m.target!==d&&m.target.tagName=='DIALOG'&&m.target.open))d.close()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#mnD nav a');if(a&&!/^https?:/.test(a.getAttribute('href')))setTimeout(()=>d.open&&d.close(),0)},true);
+ b.onclick=()=>{build();d.showModal();try{gtag('event','otevreno_menu')}catch(_){}};
+ d.addEventListener("click",e=>{if(e.target==d)d.close()})})();
+
 
 }
