@@ -254,8 +254,8 @@ def similar(it, n=6):
 
 
 def card(x):
-    return '<a class="card" href="/inspirace/%s/"><img src="%s" alt="%s" loading="lazy" width="400" height="300"><b>%s</b><small>orientačně %s</small></a>' % (
-        x['slug'], esc(img(x['cover'], 500) + '&h=375&fit=crop'), esc(x['t']), esc(x['t']), kc(x['p']))
+    return '<a class="card" href="/inspirace/%s/"><img src="%s" alt="%s" loading="lazy" width="400" height="300"><b>%s</b></a>' % (
+        x['slug'], esc(img(x['cover'], 500) + '&h=375&fit=crop'), esc(x['t']), esc(x['t']))
 
 
 out = {}  # cesta -> html
