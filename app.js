@@ -390,9 +390,8 @@ E-mail: ${mail||'–'}
 PSČ: ${zip||'–'}
 
 — Automatické vyhodnocení —
-Typ: ${AW[askW||'jine'][0]}, ${E?E.area+' m²'+(E.given?'':' (odhad, nezadáno)'):'plocha ?'}
-Orientační rozpočet: ${E?kc(E.lo)+' až '+kc(E.hi)+' ('+nf.format(E.ppm)+' Kč/m²)':'–'}
-Plzeňský kraj: ${inKraj(zip)} · Fotky: ${askFiles.length} · Kontakt: ${tel.length>=9?'telefon':''}${tel.length>=9&&mail?' + ':''}${mail?'e-mail':''}${ai?'\nAI posouzení: '+ai:''}`;
+Typ: ${AW[askW||'jine'][0]}, ${E&&E.given?E.area+' m²':'plocha nezadána'}
+${E&&E.given?'Orientační rozpočet (interní odhad): '+kc(E.lo)+' až '+kc(E.hi)+(isFinite(E.ppm)?' ('+nf.format(E.ppm)+' Kč/m²)':'')+'\n':''}${zip?'Plzeňský kraj: '+inKraj(zip)+' · ':''}Fotky: ${askFiles.length} · Kontakt: ${tel.length>=9?'telefon':''}${tel.length>=9&&mail?' + ':''}${mail?'e-mail':''}${ai?'\nAI posouzení: '+ai:''}`;
  $('akEst2').innerHTML=E?`<b>Orientačně ${kc(E.lo)} až ${kc(E.hi)}</b><span>Přesný rozpočet po položkách pošleme do 48 hodin.</span>`:'';
  $('akGo').disabled=true;$('akGo').textContent='Odesílám…';const sent=await sendMail(text,{name:$('akName').value.trim(),mail,tel});$('akGo').disabled=false;$('akGo').textContent=AW[askW||'jine'][2];const dh=document.querySelector('#akDone h2'),dp=document.querySelector('#akDone p');if(sent){dh.textContent='Poptávka odeslána ✓';dp.textContent='Přišla nám e-mailem i s fotkami. Ozveme se do 48 hodin. Chcete to rychleji? Napište nám i přes WhatsApp, nebo zavolejte.'}else{dh.textContent='Skoro hotovo';dp.textContent='Zprávu odešlete přes WhatsApp a do 48 hodin se ozveme.'}
  $('akWa').href='https://wa.me/420774152624?text='+encodeURIComponent(text);$('akNote').textContent=askFiles.length?'Fotky pak přiložte ve WhatsAppu.':'';done();
@@ -752,7 +751,7 @@ let tm=null,lt=0;$('fl2').addEventListener('pointerup',e=>{if(e.pointerType=='mo
 const hn=$('fhint');if(hn){try{if(localStorage.getItem('fhint'))new MutationObserver(()=>{if(!hn.hidden)hn.hidden=true}).observe(hn,{attributes:true});localStorage.setItem('fhint','1')}catch(e){}}}
 
 // Poptávka chodí e-mailem (FormSubmit, bez serveru); WhatsApp zůstává jako rychlejší možnost
-const MAILTO='info@tojako.cz';
+const MAILTO='10cf9b084482afeff35fb774fc7dc8c9';
 async function sendMail(text,o){try{const fd=new FormData();fd.append('_subject','Poptávka z webu ('+(askMode||'podle inspirace')+'): '+(AW[askW||'jine']||['stavba'])[0]+(o.name?' – '+o.name:''));fd.append('_template','box');fd.append('_captcha','false');
  if(o.mail)fd.append('_replyto',o.mail);fd.append('Typ poptávky',askMode||'podle inspirace');fd.append('Jméno',o.name||'–');fd.append('Telefon',o.tel||'–');fd.append('E-mail',o.mail||'–');fd.append('Poptávka',text);fd.append('Stránka',location.href);
  (askFiles||[]).slice(0,10).forEach((f,i)=>fd.append('attachment'+(i?i:''),f,f.name));
@@ -821,7 +820,7 @@ const d=document.getElementById('askD');if(d){
    lbl&&(lbl.textContent='Připravuji soubory…');const out=await Promise.all(fs.map(shrink));let tot=0;askFiles=out.filter(f=>{tot+=f.size;if(tot>MAXTOT){warn.push(`${f.name} se už nevejde (dohromady max. 10 MB)`);return false}return true});
    document.getElementById('akThumbs').innerHTML=askFiles.map(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?`<span class="pdf" title="${esc(f.name)}">PDF</span>`:`<img src="${URL.createObjectURL(f)}" alt="">`).join('');
    const n=askFiles.length;if(lbl)lbl.textContent=n?`${n} ${n==1?'soubor':n<5?'soubory':'souborů'} připraveno`:'Přidat fotky nebo PDF';
-   info.className='akfinfo'+(warn.length?' akfwarn':'');info.textContent=warn.length?warn.join(' · ')+'. Větší soubory pošlete na info@tojako.cz nebo WhatsApp 774 152 624.':'Fotky (JPG, PNG, HEIC) nebo PDF s projektem · až 10 souborů · PDF do 5 MB, fotky zmenšíme sami'}}}
+   info.className='akfinfo'+(warn.length?' akfwarn':'');info.textContent=warn.length?warn.join(' · ')+'. Větší soubory pošlete přes WhatsApp 774 152 624.':'Fotky (JPG, PNG, HEIC) nebo PDF s projektem · až 10 souborů · PDF do 5 MB, fotky zmenšíme sami'}}}
 
 // Ve scrollování: „Uložit“ a „Sdílet“ otevřou malou nabídku přímo nad fotkou (žádný skok do detailu ani rovnou e-mail)
 {const st=document.createElement('style');st.textContent=`.fsh{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}.fsh>div{background:#fff;color:#1d1a17;border-radius:22px 22px 0 0;width:min(520px,100%);padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:fshin .2s ease-out}@media(min-width:700px){.fsh{align-items:center}.fsh>div{border-radius:22px}}@keyframes fshin{from{transform:translateY(30px);opacity:0}}
@@ -1029,6 +1028,17 @@ const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{co
  const ph=document.querySelector('#prace .pr-h .kick');if(ph){ph.insertAdjacentElement('beforebegin',mk('dk'));ph.insertAdjacentHTML('beforebegin','<br>')}
  const _ok=openD;openD=function(i){_ok(i);const bd=document.getElementById('dBd');if(!bd||bd.querySelector('.kap'))return;const pv=bd.querySelector('.pvb');if(pv)pv.insertAdjacentElement('afterbegin',mk('dk'))};
 
+}
+
+// Formulář bez orientačních cen (nezavazujeme se), hezčí potvrzení po odeslání, povinný telefon
+{const s=document.createElement('style');s.textContent=`#akEst,#akEst2,.akest{display:none!important}
+#akDone{text-align:center;padding:10px 6px 4px}#akDone .big{display:grid;place-items:center;width:72px;height:72px;margin:6px auto 12px;border-radius:50%;background:#e8f7ee;color:#1fae5b;font-size:38px;font-weight:900;line-height:1}
+#akDone h2{margin:0 0 8px;font-size:clamp(28px,4vw,38px)}#akDone p{max-width:420px;margin:0 auto 18px;color:#4a433c}
+#akDone .row{display:flex!important;width:auto!important;margin:0 auto!important;gap:12px!important;justify-content:center!important;flex-wrap:wrap}#akDone .row>*{margin:0!important;flex:0 0 auto!important;min-height:48px;padding:0 22px!important;font-size:17px!important;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;flex:0 1 auto}
+#akDone #akWa{width:auto!important;height:auto!important;max-width:none!important;aspect-ratio:auto!important;white-space:nowrap;line-height:1.2;background:#1fae5b!important;color:#fff!important;border:0;box-shadow:none}#akDone .ghost{color:#1d1a17}`;document.head.appendChild(s);
+ const f=document.getElementById('akForm');
+ if(f)f.addEventListener('submit',e=>{const t=(document.getElementById('akTel')||{}).value||'';if(t.replace(/\D/g,'').length<9){e.preventDefault();e.stopImmediatePropagation();const er=document.getElementById('akErr');if(er){er.textContent='Napište nám prosím telefon, ať vám můžeme zavolat.';er.hidden=false}const tl=document.getElementById('akTel');tl&&tl.focus()}},true);
+ const ok=document.getElementById('akDone');if(ok)new MutationObserver(()=>{if(ok.hidden)return;const h=ok.querySelector('h2'),wa=document.getElementById('akWa');const bg=ok.querySelector('.big');if(h)h.textContent=h.textContent.replace(/\s*✓\s*$/,'');if(h&&/Skoro/.test(h.textContent)){h.textContent='Ještě jeden krok';if(bg){bg.textContent='!';bg.style.background='#fff4ec';bg.style.color='#f26522'}const p=ok.querySelector('p:not(.small)');if(p)p.textContent='Odeslání se nepovedlo. Pošlete nám zprávu přes WhatsApp, je už předvyplněná. Nebo zavolejte.';if(wa)wa.textContent='Poslat přes WhatsApp'}else if(wa){wa.textContent='Napsat na WhatsApp'}}).observe(ok,{attributes:true,attributeFilter:['hidden']});
 }
 
 

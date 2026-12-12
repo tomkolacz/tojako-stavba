@@ -186,16 +186,32 @@ FOOTER = re.search(r'<footer class="ftx">.*?</footer>', INDEX, re.S).group(0)
 FOOTER_JS = """<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-cookies]');if(b){try{localStorage.removeItem('tj_cookies')}catch(x){}location.href='/'}})</script>"""
 
 
-def page(path, t, desc, body, og=None, ld=None, typ='website'):
+IMGS = {}  # cesta -> obrázky stránky pro image sitemap
+
+
+def page(path, t, desc, body, og=None, ld=None, typ='website', alt=None):
     url = SITE + path
     ogimg = og or 'https://images.unsplash.com/photo-1758565811522-86b7ba4d5300?auto=format&fit=crop&w=1200&h=630&q=75&fm=jpg'
+    alt = alt or re.sub(r'\s*\|\s*TOJAKO stavba$', '', t)
+    # obrázky z těla stránky (fotky z Unsplash/Pexels) pro image sitemap, nejvýš 5
+    found = []
+    for u in re.findall(r'<img src="(https://images\.(?:unsplash|pexels)\.com/[^"]+)"', body):
+        u = html.unescape(u)
+        if u not in found:
+            found.append(u)
+    IMGS[path] = ([html.unescape(ogimg)] + [u for u in found if u != html.unescape(ogimg)])[:5]
+    ld = list(ld or []) + [{'@context': 'https://schema.org', '@type': 'WebPage', 'url': url, 'name': t, 'description': desc, 'inLanguage': 'cs',
+                            'primaryImageOfPage': {'@type': 'ImageObject', 'url': html.unescape(ogimg), 'width': 1200, 'height': 630, 'caption': alt},
+                            'image': html.unescape(ogimg),
+                            'isPartOf': {'@type': 'WebSite', 'url': SITE + '/', 'name': 'TOJAKO stavba'},
+                            'publisher': {'@type': 'GeneralContractor', 'name': 'TOJAKO stavba', 'url': SITE + '/', 'telephone': '+420774152624'}}]
     lds = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in (ld or []))
     return """<!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
-<title>%(t)s</title><meta name="description" content="%(d)s"><link rel="canonical" href="%(u)s">
+<title>%(t)s</title><meta name="description" content="%(d)s"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="%(u)s">
 <meta property="og:type" content="%(typ)s"><meta property="og:site_name" content="TOJAKO stavba"><meta property="og:locale" content="cs_CZ">
-<meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:url" content="%(u)s"><meta property="og:image" content="%(og)s">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(t)s"><meta name="twitter:description" content="%(d)s"><meta name="twitter:image" content="%(og)s">
+<meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:url" content="%(u)s"><meta property="og:image" content="%(og)s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%(alt)s">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(t)s"><meta name="twitter:description" content="%(d)s"><meta name="twitter:image" content="%(og)s"><meta name="twitter:image:alt" content="%(alt)s">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#17120e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>%(css)s
@@ -207,7 +223,7 @@ def page(path, t, desc, body, og=None, ld=None, typ='website'):
 <main class="w">%(body)s</main>
 %(footer)s%(fjs)s
 </body></html>
-""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body, shcss=SHELL_CSS, claim=CLAIM, header=HEADER, footer=FOOTER, fjs=FOOTER_JS)
+""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), alt=esc(alt), typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body, shcss=SHELL_CSS, claim=CLAIM, header=HEADER, footer=FOOTER, fjs=FOOTER_JS)
 
 
 # ------------------------------------------------------------------ inspirace
@@ -248,18 +264,19 @@ for it in items:
     cta = CTAW.get(g['r'], 'Chci to taky u sebe')
     link = '%s/#i-%d' % (SITE, it['hi'])
     n = len(g['ids'])
-    desc = '%s v Plzeňském kraji: %s, orientační cena %s na klíč. Postavíme vám to – TOJAKO stavba, cenu po položkách spočítáme do 48 h zdarma.' % (t, fotek(n), kc(it['p']).replace(' ', ' '))
-    figs = ''.join('<figure><img src="%s" alt="%s – fotka %d" %s width="1200" height="%d"><figcaption>%s</figcaption></figure>' % (
-        esc(img(id)), esc(t), i + 1, 'loading="lazy"' if i else 'fetchpriority="high"', round(1200 / (P[id].get('ar') or 1.5)), credit(id))
+    desc = 'Inspirace: %s. Rekonstrukce a stavby na klíč v Plzni a celém Plzeňském kraji. Bourání, zednické práce, obklady, zateplení. 15 let zkušeností, volné termíny. ☎ %s' % (t, TEL)
+    figs = ''.join('<figure><img src="%s" alt="%s" %s width="1200" height="%d"><figcaption>%s</figcaption></figure>' % (
+        esc(img(id)), esc('%s – inspirace, Plzeňský kraj' % t if i == 0 else '%s – fotka %d' % (t, i + 1)), 'loading="lazy"' if i else 'fetchpriority="high"', round(1200 / (P[id].get('ar') or 1.5)), credit(id))
         for i, id in enumerate(g['ids']) if id in P)
     pal = ''.join('<span><i style="background:%s"></i>%s</span>' % (esc(h), esc(nm)) for nm, h in (g.get('pal') or [])[:5])
     area = ('cca %d m² · ' % it['a']) if it['a'] else ''
     body = """<p class="crumb"><a href="/">Galerie</a> › <a href="/inspirace/">Inspirace</a> › <a href="/inspirace/#%(rs)s">%(rn)s</a></p>
 <h1>%(t)s</h1><p class="meta">%(sn)s styl · %(rn)s · %(nf)s · stavíme v Plzni a celém Plzeňském kraji</p>
 <div class="lay"><div class="ph">%(figs)s</div>
-<aside class="box"><div class="p">%(kc)s</div><small>orientační cena na klíč (materiál i práce) · %(area)sukázkový výpočet pro Plzeňský kraj</small>
+<aside class="box"><div class="p" style="font-size:26px;line-height:1.15">Postavíme vám to v Plzeňském kraji</div><small>Rekonstrukce i stavby na klíč, vlastní parta, 15 let zkušeností.</small>
 <a class="btn" href="%(link)s">%(cta)s →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a>
 <p><strong>Postavíme vám to.</strong> Podle fotky spočítáme rozpočet po položkách pro váš byt nebo dům, zdarma a do 48 hodin. Máte vlastní projekt nebo představu? Navrhneme to i na míru.</p>
+<p style="font-size:13px;color:#6d6359">Ukázkový výpočet: %(area)sorientačně %(kc)s. Přesnou cenu spočítáme po prohlídce.</p>
 <p><strong>Barvy z fotky</strong></p><div class="pal">%(pal)s</div>
 <p><strong>Materiál:</strong> %(mat)s</p></aside></div>
 <h2>%(sn)s styl</h2><p>%(lead)s</p>
@@ -272,7 +289,7 @@ for it in items:
         {'@type': 'ListItem', 'position': 2, 'name': 'Inspirace', 'item': SITE + '/inspirace/'},
         {'@type': 'ListItem', 'position': 3, 'name': t}]}]
     path = '/inspirace/%s/' % it['slug']
-    out[path] = page(path, '%s – orientačně %s | TOJAKO stavba' % (t, kc(it['p']).replace(' ', ' ')), desc, body, img(it['cover'], 1200) + '&h=630&fit=crop&fm=jpg', ld)
+    out[path] = page(path, '%s – postavíme v Plzeňském kraji | TOJAKO stavba' % t, desc, body, img(it['cover'], 1200) + '&h=630&fit=crop&fm=jpg', ld, alt='%s – inspirace, Plzeňský kraj' % t)
 
 # přehled inspirací
 sec = []
@@ -282,10 +299,10 @@ for rk, r in R.items():
         continue
     xs.sort(key=lambda x: x['t'])
     sec.append('<h2 id="%s">%s <small style="color:#6d6359;font-size:16px">(%d)</small></h2><ul class="list">%s</ul>' % (
-        r[3], esc(r[0]), len(xs), ''.join('<li><a href="/inspirace/%s/">%s</a> · %s</li>' % (x['slug'], esc(x['t']), kc(x['p'])) for x in xs)))
-out['/inspirace/'] = page('/inspirace/', 'Inspirace s cenou: koupelny, kuchyně, domy | TOJAKO stavba',
-                          'Všech %d inspirací s orientační cenou na klíč v Plzeňském kraji: koupelny, kuchyně, obýváky, ložnice, domy a dřevostavby. Postavíme vám to – TOJAKO stavba.' % len(items),
-                          '<p class="crumb"><a href="/">Galerie</a> › Inspirace</p><h1>Inspirace s cenou na klíč</h1><p>%d inspirací z koupelen, kuchyní, obýváků i celých domů. U každé je orientační cena v Plzeňském kraji a tlačítko pro rozpočet po položkách zdarma.</p>%s' % (len(items), ''.join(sec)))
+        r[3], esc(r[0]), len(xs), ''.join('<li><a href="/inspirace/%s/">%s</a></li>' % (x['slug'], esc(x['t'])) for x in xs)))
+out['/inspirace/'] = page('/inspirace/', 'Inspirace pro rekonstrukci a stavbu: koupelny, kuchyně, domy | TOJAKO stavba',
+                          'Všech %d inspirací: koupelny, kuchyně, obýváky, ložnice, domy a dřevostavby. Postavíme vám to na klíč v Plzni a celém Plzeňském kraji. 15 let zkušeností, volné termíny.' % len(items),
+                          '<p class="crumb"><a href="/">Galerie</a> › Inspirace</p><h1>Inspirace pro rekonstrukci a stavbu</h1><p>%d inspirací z koupelen, kuchyní, obýváků i celých domů. Vyberte, co se vám líbí, a postavíme vám to v Plzni a celém Plzeňském kraji.</p>%s' % (len(items), ''.join(sec)))
 
 # ------------------------------------------------------------------ články
 
@@ -399,7 +416,7 @@ if True:
         esc(a['t']), dcz(a['date'])) for a in arts)
     out['/clanky/'] = page('/clanky/', 'Články o stavbě a rekonstrukci | TOJAKO stavba',
                            'Praktické články o stavbě domu a rekonstrukci bytu, koupelny a kuchyně v Plzeňském kraji: ceny, postup, materiály. TOJAKO stavba.',
-                           '<p class="crumb"><a href="/">Galerie</a> › Články</p><h1>Články o stavbě a rekonstrukci</h1>%s' % ('<div class="grid">%s</div>' % lst if lst else '<p>První články připravujeme. Zatím se podívejte do <a href="/#poradna">poradny</a> nebo na <a href="/inspirace/">inspirace s cenou</a>.</p>'))
+                           '<p class="crumb"><a href="/">Galerie</a> › Články</p><h1>Články o stavbě a rekonstrukci</h1>%s' % ('<div class="grid">%s</div>' % lst if lst else '<p>První články připravujeme. Zatím se podívejte do <a href="/#poradna">poradny</a> nebo na <a href="/inspirace/">inspirace</a>.</p>'))
 
 # ------------------------------------------------------------------ průvodce styly
 ST = json.load(open('_styles.json', encoding='utf-8')) if os.path.exists('_styles.json') else {}
@@ -431,12 +448,12 @@ for k, st in ST.items():
         ('<h2>Na co si dát pozor</h2>' + ul(st.get('care'))) if st.get('care') else '',
         ('<h2>Pro koho je</h2><p>%s</p>' % esc(st['who'])) if st.get('who') else '',
         esc(st['slug']), TELH, TEL, esc(name.lower()), ''.join(card(x) for x in pick))
-    desc = '%s styl v interiéru: %s Barvy, materiály a inspirace s cenou pro Plzeňský kraj.' % (name, st.get('lead', ''))
+    desc = '%s styl v interiéru: %s Barvy, materiály a inspirace. Postavíme vám to v Plzeňském kraji.' % (name, st.get('lead', ''))
     out[path] = page(path, '%s styl v interiéru: barvy, materiály, inspirace | TOJAKO stavba' % name, desc[:300], body,
                      (img(cov, 1200) + '&h=630&fit=crop&fm=jpg') if cov else None, None, 'article')
     cards_s.append('<a class="card" href="%s">%s<b>%s</b><small>%s</small></a>' % (path, ('<img src="%s" alt="" loading="lazy" width="400" height="300">' % esc(img(cov, 500) + '&h=375&fit=crop')) if cov else '', esc(name), esc(st.get('lead', '')[:90])))
 if cards_s:
-    out['/styly/'] = page('/styly/', 'Průvodce interiérovými styly | TOJAKO stavba', 'Moderní, skandinávský, japandi, minimalistický, luxusní, klasický, rustikální a industriální styl: jak je poznat, barvy, materiály a inspirace s cenou.',
+    out['/styly/'] = page('/styly/', 'Průvodce interiérovými styly | TOJAKO stavba', 'Moderní, skandinávský, japandi, minimalistický, luxusní, klasický, rustikální a industriální styl: jak je poznat, barvy, materiály a inspirace. TOJAKO stavba, Plzeňský kraj.',
                           '<p class="crumb"><a href="/">Galerie</a> › Průvodce styly</p><h1>Průvodce interiérovými styly</h1><div class="grid">%s</div>' % ''.join(cards_s))
 
 # ------------------------------------------------------------------ orientační ceník /cenik/
@@ -485,8 +502,12 @@ json.dump(man, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, s
 
 home_mod = max([v[1] for v in man.values()] + [today])
 urls = [(SITE + '/', home_mod, '1.0')] + [(SITE + p, man[p][1], '0.8' if p.count('/') == 2 else '0.6') for p in sorted(out)]
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    '<url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (esc(u), m, pr) for u, m, pr in urls) + '</urlset>\n'
+_hi = re.search(r'"image": \[([^\]]*)\]', open('index.html', encoding='utf-8').read())
+HOME_IMGS = re.findall(r'"(https://images[^"]+)"', _hi.group(1))[:3] if _hi else []
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(
+    '<url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>%s</url>\n' % (
+        esc(u), m, pr, ''.join('<image:image><image:loc>%s</image:loc></image:image>' % esc(i) for i in (IMGS.get(u[len(SITE):]) or (HOME_IMGS if u == SITE + '/' else []))[:5]))
+    for u, m, pr in urls) + '</urlset>\n'
 open('sitemap.xml', 'w', encoding='utf-8', newline='\n').write(sm)
 open('inspirace/slugs.json', 'w', encoding='utf-8', newline='\n').write(json.dumps(SLUGS, ensure_ascii=False, separators=(',', ':')))
 
