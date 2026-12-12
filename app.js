@@ -1197,5 +1197,13 @@ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('
  b.onclick=()=>{build();d.showModal();try{gtag('event','otevreno_menu')}catch(_){}};
  d.addEventListener("click",e=>{if(e.target==d)d.close()})})();
 
+;(function(){
+const s=document.createElement('style');s.textContent='@media(min-width:701px){.pop{left:0;right:auto;max-width:calc(100vw - 24px)}}';document.head.appendChild(s);
+function fit(p){if(p.hidden||innerWidth<=700)return;p.style.transform='';const r=p.getBoundingClientRect();let dx=0;if(r.right>innerWidth-12)dx=innerWidth-12-r.right;if(r.left+dx<12)dx=12-r.left;if(dx)p.style.transform='translateX('+Math.round(dx)+'px)'}
+const mo=new MutationObserver(ms=>ms.forEach(m=>fit(m.target)));
+document.querySelectorAll('.pop').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['hidden']}));
+addEventListener('resize',()=>document.querySelectorAll('.pop').forEach(fit));
+})();
+
 
 }
