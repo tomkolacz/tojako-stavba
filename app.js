@@ -845,7 +845,7 @@ const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{co
   d.innerHTML='<b>🍪 Používáme cookies</b>Analytické cookies (Google Analytics) nám ukážou, které inspirace vás zajímají. Použijeme je jen s vaším souhlasem. Reklamní cookies nemáme. Volbu můžete kdykoli změnit dole v patičce.<div><button type="button" class="n">Jen nezbytné</button><button type="button" class="y">Přijmout cookies</button></div>';
   const set=a=>{try{localStorage.setItem('tj_cookies',a?'ano':'ne')}catch(_){}if(typeof gtag=='function')gtag('consent','update',{analytics_storage:a?'granted':'denied'});d.remove()};
   d.querySelector('.y').onclick=()=>set(true);d.querySelector('.n').onclick=()=>set(false);document.body.appendChild(d)};
- if(!v)setTimeout(window.tjCookies,1500)}
+ if(!v){const t=()=>{if(document.querySelector('dialog[open]'))return setTimeout(t,1000);window.tjCookies()};setTimeout(t,1500)}}
 
 // Menu a odkazy na sekce: plynulý, pomalejší posun, který dojede přesně (i když se mezitím načítají fotky), bez poskakování
 {const hdr=()=>{const h=document.querySelector('header.top')||document.querySelector('header');return h?h.getBoundingClientRect().bottom:0};
