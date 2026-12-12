@@ -21,20 +21,30 @@ def palette(path):
     tot=sum(c for _,c in out)
     return [('#%02x%02x%02x'%r,round(c/tot,3)) for r,c in out[:6]]
 K=os.environ['UNSPLASH_KEY'];D=json.load(open('data.json'));P=D['P'];G=D['G']
+# vyrazene fotky (rucni kontrola): smazat z dat a uz nikdy nepridat
+BLOCK=set(json.load(open('blocked.json'))) if os.path.exists('blocked.json') else set()
+for g in G:g['ids']=[i for i in g['ids'] if i not in BLOCK]
+G[:]=[g for g in G if g['ids']]
+for k in list(P):
+    if k in BLOCK or P[k].get('s') in BLOCK:P.pop(k)
 Q=[('koupelna','scandinavian bathroom'),('koupelna','modern bathroom apartment'),('koupelna','small bathroom'),('koupelna','bathroom tiles wood'),('koupelna','walk-in shower'),
 ('kuchyne','scandinavian kitchen'),('kuchyne','small apartment kitchen'),('kuchyne','wood kitchen'),('kuchyne','white kitchen'),('kuchyne','green kitchen'),
 ('obyvak','scandinavian living room'),('obyvak','apartment living room'),('obyvak','japandi interior'),('obyvak','minimalist living room'),
 ('loznice','scandinavian bedroom'),('loznice','minimalist bedroom'),('loznice','attic bedroom'),('jidelna','dining room interior'),
-('detsky','kids room'),('podkrovi','attic interior'),('ostatni','hallway interior'),('ostatni','home office'),
-('dum','modern family house exterior'),('dum','gable house'),('drevostavba','timber house'),('drevostavba','wooden house'),
+('detsky','kids room'),('podkrovi','modern attic bedroom'),('ostatni','hallway interior'),('ostatni','home office'),
+('dum','modern family house exterior'),('dum','gable house'),('drevostavba','modern timber house exterior'),('drevostavba','modern wooden house facade'),
 ('dum','european family house'),('dum','modern bungalow'),('dum','white house black roof'),('dum','brick house modern'),('dum','house with garden terrace'),('dum','scandinavian house exterior'),('dum','single family home facade'),
-('drevostavba','timber frame house'),('drevostavba','wooden facade house'),('drevostavba','scandinavian wooden house'),('drevostavba','larch cladding house'),('drevostavba','modern cabin house'),
-('podkrovi','attic room'),('podkrovi','loft bedroom skylight'),('podkrovi','attic living room'),('podkrovi','roof window interior'),('podkrovi','attic office'),
+('drevostavba','modern timber frame house'),('drevostavba','wooden facade family house'),('drevostavba','scandinavian modern wooden house'),('drevostavba','larch cladding modern house'),('drevostavba','black wooden house modern'),
+('podkrovi','attic bedroom skylight'),('podkrovi','loft bedroom skylight'),('podkrovi','modern attic living room'),('podkrovi','attic apartment interior'),('podkrovi','attic home office'),
 ('detsky','children bedroom'),('detsky','nursery interior'),('detsky','kids bedroom scandinavian'),('detsky','teen bedroom'),
 ('jidelna','dining table interior'),('jidelna','scandinavian dining room'),('jidelna','dining area kitchen'),
 ('ostatni','entryway interior'),('ostatni','staircase interior'),('ostatni','walk-in closet'),('ostatni','laundry room')]
 MIN_PER_ROOM=100
-BAD=re.compile(r'\b(man|woman|person|people|girl|boy|dog|cat|hotel|restaurant|cafe|store|shop|church|toy|drawing|illustration|render|3d|palm|beach|pool|villa|mansion|skyscraper|new york|texas|california|florida)\b',re.I)
+BAD=re.compile(r'\b(man|woman|person|people|girl|boy|dog|cat|hotel|restaurant|cafe|store|shop|church|cathedral|chapel|dome|basilica|mosque|temple|monastery|castle|palace|station|railway|train|museum|library|warehouse|factory|mall|airport|office building|skyscraper|tower|atrium|abandoned|derelict|ruin|ruins|decay|decaying|dilapidated|dusty|haunted|creepy|spooky|barn|shed|hut|treehouse|tree house|tent|camping|birdhouse|construction|scaffold|scaffolding|frame of|framing|close-up|closeup|book|laptop|toy|drawing|illustration|render|3d|palm|palms|beach|pool|villa|mansion|new york|texas|california|florida)\b',re.I)
+# pokojove fotky musi ukazovat zarizeny obytny interier
+ROOMOK=re.compile(r'\b(bed|beds|bedroom|sofa|couch|armchair|chair|chairs|table|desk|bathtub|tub|shower|sink|toilet|vanity|cabinet|cabinets|counter|countertop|kitchen|bathroom|living room|dining|shelf|shelves|bookshelf|wardrobe|closet|crib|bunk)\b',re.I)
+HOUSEOK=re.compile(r'\b(house|home|cottage|bungalow|cabin|residence|facade)\b',re.I)
+OLD=re.compile(r'\b(old|antique|historic|vintage|rustic|log|traditional|ancient|weathered)\b',re.I)
 SQ=[('scandinav','skan'),('nordic','skan'),('japandi','prir'),('minimal','min'),('industrial','ind'),('loft','ind'),('rustic','rust'),('cabin','rust'),('wood','prir'),('luxur','lux'),('marble','lux'),('classic','klas'),('vintage','klas')]
 KW=[('marble','mramor'),('stone','kamen'),('concrete','beton'),('brick','cihla'),('tile','obklad'),('wood','drevo'),('glass','sklo')]
 DEFM={'koupelna':'obklad','kuchyne':'lak','obyvak':'malba','loznice':'malba','jidelna':'drevo','detsky':'malba','podkrovi':'drevo','ostatni':'malba','dum':'omitka','drevostavba':'drevo'}
@@ -67,9 +77,14 @@ for room,q in (weak+rest)[:budget]:
     except Exception as e:print('api',e);break
     for x in d['results']:
         k=x['id'];alt=x.get('alt_description') or ''
-        if k in P or k in KNOWN or BAD.search(alt) or x.get('likes',0)<3:continue
+        if k in P or k in KNOWN or k in BLOCK or BAD.search(alt) or x.get('likes',0)<10:continue
+        if room in('dum','drevostavba'):
+            if not HOUSEOK.search(alt) or OLD.search(alt):continue
+        elif not ROOMOK.search(alt):continue
         try:
             im=Image.open(get(x['urls']['raw']+'&w=360&h=260&fit=crop&fm=jpg&q=60',False)).convert('RGB');buf='/tmp/r.jpg';im.save(buf)
+            from PIL import ImageStat
+            if sum(ImageStat.Stat(im.convert('L')).mean)<85:continue  # tmave fotky (pudy, sklepy) nechceme
             pal=palette(buf)
         except Exception:continue
         t=(q+' '+alt).lower();s=next((v for a,v in SQ if a in t),'mod');m=next((v for a,v in KW if a in t),DEFM[room])
