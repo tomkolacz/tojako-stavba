@@ -7,7 +7,11 @@
   var SB = 'https://hlmadxspcvczdplhnnrg.supabase.co';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhsbWFkeHNwY3ZjemRwbGhubnJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI4NDA1NjAsImV4cCI6MjEwODQxNjU2MH0.jq92cZQj9jm-wA7xmOW8D8xxuZOpXv4m03nAhOfnebw';
   var F = window.fetch.bind(window);
-  if (/^(localhost|127\.|192\.168\.)/.test(location.hostname) || /[?&]nolog\b/.test(location.search)) return;
+  // Nepočítat vlastní návštěvy (prohlížeč, kde byla otevřena administrace nebo ?nolog), testy a roboty
+  try { if (/[?&]nolog\b/.test(location.search)) localStorage.setItem('tj_admin', '1'); } catch (e) { }
+  var ja = false; try { ja = localStorage.getItem('tj_admin') === '1'; } catch (e) { }
+  var off = !!(ja || navigator.webdriver || /Headless|bot|crawl|spider|Lighthouse/i.test(navigator.userAgent) ||
+      /^(localhost|127\.|192\.168\.)/.test(location.hostname) || /[?&]nolog\b/.test(location.search));
   var vid = '';
   try { vid = sessionStorage.getItem('tj_vid') || Math.random().toString(36).slice(2, 10); sessionStorage.setItem('tj_vid', vid); } catch (e) { }
   var poslano = {}, pocet = 0;
@@ -19,6 +23,7 @@
     } catch (e) { }
   }
   function zapis(druh, text, detail) {
+    if (off) return;
     text = String(text || '').trim(); if (!text) return;
     var k = druh + '|' + text; if (poslano[k] || pocet > 80) return; poslano[k] = 1; pocet++;
     rpc('stavba_zapis', { p_druh: druh, p_text: text, p_detail: detail ? String(detail) : null,
@@ -58,7 +63,7 @@
   // Kopie poptávek: když web posílá formulář na FormSubmit, uloží se i do administrace
   window.fetch = function (u, o) {
     try {
-      if (String(u).indexOf('formsubmit.co') > -1 && o && o.body && typeof o.body.forEach === 'function') {
+      if (!off && String(u).indexOf('formsubmit.co') > -1 && o && o.body && typeof o.body.forEach === 'function') {
         var d = {};
         o.body.forEach(function (v, k) { if (k.charAt(0) === '_') return; d[k] = (typeof v === 'string') ? v : ('[příloha] ' + (v && v.name || '')); });
         var sub = o.body.get && o.body.get('_subject');
