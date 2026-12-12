@@ -392,7 +392,7 @@ PSČ: ${zip||'–'}
 — Automatické vyhodnocení —
 Typ: ${AW[askW||'jine'][0]}, ${E&&E.given?E.area+' m²':'plocha nezadána'}
 ${E&&E.given?'Orientační rozpočet (interní odhad): '+kc(E.lo)+' až '+kc(E.hi)+(isFinite(E.ppm)?' ('+nf.format(E.ppm)+' Kč/m²)':'')+'\n':''}${zip?'Plzeňský kraj: '+inKraj(zip)+' · ':''}Fotky: ${askFiles.length} · Kontakt: ${tel.length>=9?'telefon':''}${tel.length>=9&&mail?' + ':''}${mail?'e-mail':''}${ai?'\nAI posouzení: '+ai:''}`;
- $('akEst2').innerHTML=E?`<b>Orientačně ${kc(E.lo)} až ${kc(E.hi)}</b><span>Přesný rozpočet po položkách pošleme do 48 hodin.</span>`:'';
+ if($('akEst2'))$('akEst2').innerHTML=E?`<b>Orientačně ${kc(E.lo)} až ${kc(E.hi)}</b><span>Přesný rozpočet po položkách pošleme do 48 hodin.</span>`:'';
  $('akGo').disabled=true;$('akGo').textContent='Odesílám…';const sent=await sendMail(text,{name:$('akName').value.trim(),mail,tel});$('akGo').disabled=false;$('akGo').textContent=AW[askW||'jine'][2];const dh=document.querySelector('#akDone h2'),dp=document.querySelector('#akDone p');if(sent){dh.textContent='Poptávka odeslána ✓';dp.textContent='Přišla nám e-mailem i s fotkami. Ozveme se do 48 hodin. Chcete to rychleji? Napište nám i přes WhatsApp, nebo zavolejte.'}else{dh.textContent='Skoro hotovo';dp.textContent='Zprávu odešlete přes WhatsApp a do 48 hodin se ozveme.'}
  $('akWa').href='https://wa.me/420774152624?text='+encodeURIComponent(text);$('akNote').textContent=askFiles.length?'Fotky pak přiložte ve WhatsAppu.':'';done();
  function done(){$('akForm').hidden=true;$('akDone').hidden=false}};
