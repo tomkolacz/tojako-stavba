@@ -1222,7 +1222,8 @@ window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('
 ;(function(){
 const s=document.createElement('style');s.textContent='@media(min-width:701px){.pop{left:0;right:auto;max-width:calc(100vw - 24px);box-sizing:border-box}}body.popopen .fab{display:none!important}';document.head.appendChild(s);
 function fit(p){document.body.classList.toggle('popopen',!![...document.querySelectorAll('.pop')].find(x=>!x.hidden));if(p.hidden||innerWidth<=700)return;p.style.transform='';p.style.maxHeight='';p.style.overflowY='';{const t=p.getBoundingClientRect();if(t.bottom>innerHeight-12){p.style.maxHeight=Math.max(160,innerHeight-12-t.top)+'px';p.style.overflowY='auto'}}const r=p.getBoundingClientRect();let dx=0;if(r.right>innerWidth-12)dx=innerWidth-12-r.right;if(r.left+dx<12)dx=12-r.left;if(dx)p.style.transform='translateX('+Math.round(dx)+'px)'}
-const mo=new MutationObserver(ms=>ms.forEach(m=>fit(m.target)));
+const mo=new MutationObserver(ms=>ms.forEach(m=>{fit(m.target);requestAnimationFrame(()=>fit(m.target));setTimeout(()=>fit(m.target),250);setTimeout(()=>fit(m.target),600)}));
+addEventListener('scroll',()=>document.querySelectorAll('.pop').forEach(p=>{if(!p.hidden)fit(p)}),{passive:true});
 document.querySelectorAll('.pop').forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['hidden']}));
 addEventListener('resize',()=>document.querySelectorAll('.pop').forEach(fit));
 })();
