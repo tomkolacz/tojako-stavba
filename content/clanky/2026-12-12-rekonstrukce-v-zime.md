@@ -27,4 +27,4 @@ Stěrky, lepidla a omítky v interiéru potřebují stabilní teplotu a dobré v
 
 V zimě mají firmy víc času na přípravu rozpočtu a na jaro se obsazují termíny. Kdo má v lednu hotový rozpočet a vybraný materiál, začíná na jaře mezi prvními.
 
-[Pošlete nám poptávku](/#poptavka) a do 48 hodin dostanete rozpočet zdarma.
+[Pošlete nám poptávku](/#poptavka) a do 48 hodin se ozveme.

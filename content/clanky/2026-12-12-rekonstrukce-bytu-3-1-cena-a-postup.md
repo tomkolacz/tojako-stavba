@@ -34,4 +34,4 @@ Celkem počítejte s **8 až 12 týdny**.
 - Objednávky kuchyně a dveří mají dodací lhůty 4 až 8 týdnů. Zadejte je hned na začátku.
 - Rezerva 10 % rozpočtu na nečekané věci, které se ukážou po bourání.
 
-Chcete rozpočet pro svůj byt? [Napište nám](/#poptavka) a do 48 hodin pošleme rozpočet po položkách zdarma.
+Chcete rozpočet pro svůj byt? [Napište nám](/#poptavka) a do 48 hodin se ozveme. Přesnou cenu dáme po zaměření.

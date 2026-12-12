@@ -1,6 +1,6 @@
 ---
 title: Jak u nás probíhá stavba nebo rekonstrukce krok za krokem
-description: Od inspirace přes rozpočet po položkách a prohlídku až po předání: jak spolupráce s TOJAKO stavba probíhá a co od nás čekat.
+description: Od inspirace přes hrubý odhad a zaměření až po předání: jak spolupráce s TOJAKO stavba probíhá a co od nás čekat.
 cover: 1698345388734-93016ebbae35
 tags: [tojako, jak to funguje]
 poradi: 2
@@ -12,13 +12,13 @@ TOJAKO stavba vznikla při architektonickém ateliéru TOJAKO. Stavíme a rekons
 
 Vyberte si v [galerii](/) fotku, která se vám líbí, nebo nám pošlete vlastní projekt, náčrt či fotky současného stavu. Když nevíte, jak na to, navrhneme to na míru.
 
-## 2. Rozpočet po položkách do 48 hodin
+## 2. Ozveme se do 48 hodin
 
-Podle fotky a vašich údajů (plocha, typ bytu nebo domu, co se mění) spočítáme orientační rozpočet po položkách. Zdarma a nezávazně.
+Zavoláme vám a podle fotek a vašich údajů (plocha, typ bytu nebo domu, co se mění) řekneme hrubý odhad ceny. Nezávazně.
 
-## 3. Prohlídka na místě
+## 3. Zaměření a nabídka
 
-Přijedeme se podívat, změříme a ověříme stav. Upřesníme rozpočet a domluvíme termín.
+Přijedeme se podívat, změříme a ověříme stav. Teprve pak připravíme přesnou nabídku a domluvíme termín.
 
 ## 4. Smlouva a harmonogram
 

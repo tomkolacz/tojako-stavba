@@ -275,8 +275,8 @@ for it in items:
 <div class="lay"><div class="ph">%(figs)s</div>
 <aside class="box"><div class="p" style="font-size:26px;line-height:1.15">Postavíme vám to v Plzeňském kraji</div><small>Rekonstrukce i stavby na klíč, vlastní parta, 15 let zkušeností.</small>
 <a class="btn" href="%(link)s">%(cta)s →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a>
-<p><strong>Postavíme vám to.</strong> Podle fotky spočítáme rozpočet po položkách pro váš byt nebo dům, zdarma a do 48 hodin. Máte vlastní projekt nebo představu? Navrhneme to i na míru.</p>
-<p style="font-size:13px;color:#6d6359">Ukázkový výpočet: %(area)sorientačně %(kc)s. Přesnou cenu spočítáme po prohlídce.</p>
+<p><strong>Postavíme vám to.</strong> Inspirujte se a pošlete nám poptávku. Do 48 hodin se ozveme s hrubým odhadem, přesnou cenu dáme po zaměření. Máte vlastní projekt nebo představu? Navrhneme to i na míru.</p>
+<p style="font-size:13px;color:#6d6359">Ukázkový výpočet: %(area)sorientačně %(kc)s. Přesnou cenu dáme po zaměření.</p>
 <p><strong>Barvy z fotky</strong></p><div class="pal">%(pal)s</div>
 <p><strong>Materiál:</strong> %(mat)s</p></aside></div>
 <h2>%(sn)s styl</h2><p>%(lead)s</p>
@@ -400,8 +400,8 @@ for a in arts:
     more = ''.join(['<li><a href="/clanky/%s/">%s</a></li>' % (b['slug'], esc(b['t'])) for b in arts if b is not a][:5])
     body = """<article class="art"><p class="crumb"><a href="/">Galerie</a> › <a href="/clanky/">Články</a></p>
 <h1>%s</h1><p class="meta">%s · TOJAKO stavba, Plzeňský kraj</p>%s%s
-<div class="cta"><h2 style="margin-top:0">Postavíme vám to</h2><p>Stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji. Rozpočet po položkách spočítáme zdarma do 48 hodin.</p>
-<a class="btn" href="/#poptavka">Chci rozpočet zdarma →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div>
+<div class="cta"><h2 style="margin-top:0">Postavíme vám to</h2><p>Stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji. Ozveme se do 48 h, přesnou cenu dáme po zaměření.</p>
+<a class="btn" href="/#poptavka">Chci nabídku →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div>
 %s<p><a href="/clanky/">← Všechny články</a></p></article>""" % (
         esc(a['t']), dcz(a['date']), cov, a['html'], TELH, TEL, ('<h2>Další články</h2><ul>%s</ul>' % more) if more else '')
     ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': a['t'], 'description': a['desc'], 'datePublished': a['date'].isoformat(),
@@ -439,7 +439,7 @@ for k, st in ST.items():
 <h1>%s styl v interiéru</h1><p class="meta">Průvodce styly · TOJAKO stavba, Plzeňský kraj</p>%s
 <p style="font-size:20px">%s</p>
 %s%s<h2>Barvy</h2><div class="pal" style="background:#f6f1ea;padding:10px;border-radius:12px">%s</div>%s%s
-<div class="cta"><h2 style="margin-top:0">Chcete interiér v tomhle stylu?</h2><p>Postavíme vám ho v Plzni a celém Plzeňském kraji. Rozpočet po položkách spočítáme zdarma do 48 hodin.</p>
+<div class="cta"><h2 style="margin-top:0">Chcete interiér v tomhle stylu?</h2><p>Postavíme vám ho v Plzni a celém Plzeňském kraji. Ozveme se do 48 h, přesnou cenu dáme po zaměření.</p>
 <a class="btn" href="/#styl-%s">Prohlédnout styl v galerii →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div></article>
 <h2>Inspirace ve stylu %s</h2><div class="grid">%s</div><p><a href="/styly/">← Všechny styly</a></p>""" % (
         esc(name), ('<img src="%s" alt="%s" width="1200" height="675" style="width:100%%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px">' % (esc(img(cov, 1200) + '&h=675&fit=crop'), esc(name))) if cov else '',
@@ -467,8 +467,8 @@ if os.path.exists('content/cenik.json'):
     body = """<article class="art"><p class="crumb"><a href="/">Galerie</a> › Ceník</p>
 <h1>Orientační ceník stavebních prací – Plzeňský kraj</h1><p style="font-size:19px">%s</p>%s
 <h2>Dojezd z Líní u Plzně</h2><p>Stavíme a rekonstruujeme jen v Plzni a Plzeňském kraji.</p><ul>%s</ul>
-<div class="cta"><h2 style="margin-top:0">Chcete přesnou cenu?</h2><p>Pošlete nám poptávku nebo zavolejte. Rozpočet po položkách spočítáme zdarma do 48 hodin.</p>
-<a class="btn" href="/#poptavka">Chci rozpočet zdarma →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div></article>""" % (esc(CEN.get('note', '')), ''.join(secs), doj, TELH, TEL)
+<div class="cta"><h2 style="margin-top:0">Chcete přesnou cenu?</h2><p>Pošlete nám poptávku nebo zavolejte. Ozveme se do 48 h, přesnou cenu dáme po zaměření.</p>
+<a class="btn" href="/#poptavka">Chci nabídku →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div></article>""" % (esc(CEN.get('note', '')), ''.join(secs), doj, TELH, TEL)
     out['/cenik/'] = page('/cenik/', 'Orientační ceník stavebních prací – Plzeňský kraj | TOJAKO stavba',
                           'Orientační ceny bourání, zednických prací, obkladů, zateplení, sádrokartonu a podlah v Plzni a Plzeňském kraji.', body)
 

@@ -30,4 +30,4 @@ Dobrá příprava ušetří týdny i peníze. Než přijdou řemeslníci, projd�
 
 Počítejte s rezervou **10 % rozpočtu**. U starších domů se po bourání skoro vždy objeví něco, co nebylo vidět.
 
-Hotový rozpočet po položkách vám spočítáme zdarma, stačí [poslat poptávku](/#poptavka).
+Stačí [poslat poptávku](/#poptavka). Ozveme se do 48 h, přesnou cenu dáme po zaměření.

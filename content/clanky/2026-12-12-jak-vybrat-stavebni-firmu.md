@@ -23,4 +23,4 @@ Výběr firmy rozhoduje o výsledku víc než výběr obkladu. Než podepíšete
 
 Firma, která pracuje jen v jednom kraji, má na stavbě rychle člověka, zná místní dodavatele a nemá důvod odjet od rozdělané práce na jinou zakázku na druhém konci republiky.
 
-Chcete rozpočet po položkách? [Pošlete nám poptávku](/#poptavka), ozveme se do 48 hodin.
+Chcete nabídku? [Pošlete nám poptávku](/#poptavka), ozveme se do 48 hodin.

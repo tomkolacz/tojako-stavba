@@ -33,4 +33,4 @@ Ušetřit jde na dekoru obkladu nebo na značce sanity. **Nešetřete** na rozvo
 
 ## Jak získat přesnou cenu
 
-Vyberte si v naší [galerii koupelen](/inspirace/#koupelny) styl, který se vám líbí, a pošlete nám ho přes tlačítko u fotky. Do 48 hodin vám zdarma spočítáme rozpočet po položkách pro vaši koupelnu.
+Vyberte si v naší [galerii koupelen](/inspirace/#koupelny) styl, který se vám líbí, a pošlete nám ho přes tlačítko u fotky. Do 48 hodin se ozveme s hrubým odhadem pro vaši koupelnu.
