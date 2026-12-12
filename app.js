@@ -838,5 +838,13 @@ const pin=g=>{const id=g.g,names=Object.keys(boards);const d=sheet(`<h3>Uložit 
  d.querySelector('[data-a=new]').onclick=()=>{const n=(d.querySelector('input').value||'').trim()||('Nástěnka '+(names.length+1));boards[n]=boards[n]||[];if(!boards[n].includes(id))boards[n].push(id);done(n)}};
 const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{const b=e.target.closest('[data-pin],[data-shr]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const g=G[+(b.dataset.pin||b.dataset.shr)];if(!g)return;b.dataset.pin!=null?pin(g):share(g)},true)}
 
+// Lišta s cookies: měření návštěvnosti (Google Analytics) jen se souhlasem
+{let v=null;try{v=localStorage.getItem('tj_cookies')}catch(_){}
+ if(!v){const st=document.createElement('style');st.textContent='.ckb{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147482000;max-width:560px;margin:0 auto;background:#1d1a17;color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.4);font-size:14px;line-height:1.45}.ckb b{display:block;font-size:16px;margin-bottom:4px}.ckb div{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.ckb button{flex:1;min-height:44px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}.ckb .y{background:#f26522;border-color:#f26522}';document.head.appendChild(st);
+  const d=document.createElement('div');d.className='ckb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Souhlas s cookies');
+  d.innerHTML='<b>Smíme měřit návštěvnost?</b>Používáme Google Analytics, abychom věděli, které inspirace lidi zajímají. Bez souhlasu nic neměříme. Reklamy ani prodej údajů nepoužíváme.<div><button type="button" class="n">Jen nezbytné</button><button type="button" class="y">Souhlasím</button></div>';
+  const set=a=>{try{localStorage.setItem('tj_cookies',a?'ano':'ne')}catch(_){}if(a&&typeof gtag=='function')gtag('consent','update',{analytics_storage:'granted'});d.remove()};
+  d.querySelector('.y').onclick=()=>set(true);d.querySelector('.n').onclick=()=>set(false);setTimeout(()=>document.body.appendChild(d),1500)}}
+
 
 }
