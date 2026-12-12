@@ -183,6 +183,35 @@ HEADER = re.sub(r'<button class="fav".*?</button>\s*', '', HEADER, flags=re.S)
 HEADER = HEADER.replace('class="logo" href="#"', 'class="logo" href="/"')
 HEADER = re.sub(r'href="#(\w+)"', r'href="/#\1"', HEADER)
 HEADER = HEADER.replace('<a href="/#styly">Styly</a>', '<a href="/#styly">Styly</a><a href="/clanky/">Články</a>')
+# mobilní menu bez JS (checkbox): stejné odkazy jako ☰ na úvodní stránce
+_NAV = re.search(r'<nav aria-label="Sekce">(.*?)</nav>', HEADER, re.S).group(1)
+_NAV = _NAV.replace('<a href="https://tojako.cz/">Návrh</a>', '<a href="/#postup">Jak to probíhá</a><a href="/#realizace">Naše projekty</a><a href="https://tojako.cz/">Návrh</a>')
+SMN = ('<input type="checkbox" id="smn" class="smn" aria-hidden="true" tabindex="-1">'
+       '<label for="smn" class="mnb" role="button" aria-label="Menu"><i>☰</i><span>Menu</span></label>'
+       '<label for="smn" class="smbg" aria-hidden="true"></label>'
+       '<div class="smp" role="dialog" aria-label="Menu"><div class="mnh"><b>Menu</b><label for="smn" class="mnx" role="button">× Zavřít</label></div>'
+       '<nav>' + _NAV + '</nav><div class="mnc"><a class="mask" href="/#poptavka">Chci nabídku</a>'
+       '<a class="mtel" href="tel:+420774152624">☎ 774 152 624</a>'
+       '<a class="mwa" href="https://wa.me/420774152624" target="_blank" rel="noopener">WhatsApp</a>'
+       '<small>Ozveme se do 48 hodin · jen Plzeňský kraj</small></div></div>')
+HEADER = HEADER.replace('<a class="btn" href="/#poptavka">', SMN + '<a class="btn" href="/#poptavka">', 1)
+SMN_CSS = """.smn{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.mnb{display:none;align-items:center;gap:6px;border:0;border-radius:14px;background:#2a2622;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:0 14px;height:46px;cursor:pointer;flex:none;user-select:none}
+.mnb i{font-style:normal;font-size:20px;line-height:1}
+@media(max-width:1230px){.mnb{display:inline-flex}}@media(max-width:420px){.mnb span{display:none}.mnb{padding:0 13px}}
+.smbg,.smp{display:none}
+.smn:checked~.smbg{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90}
+.smn:checked~.smp{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:min(380px,88vw);background:#1d1a17;color:#fff;z-index:91;padding:18px 20px 24px;box-sizing:border-box;overflow-y:auto}
+.smp .mnh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.smp .mnh b{font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.smp .mnx{background:#fff;color:#1d1a17;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}
+.top .smp nav{display:flex!important;flex-direction:column;gap:0;margin:0}
+.top .smp nav a{color:#fff;text-decoration:none;font-size:20px;font-weight:800;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.1);opacity:1}
+.smp .mnc{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.top .smp .mnc a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none}
+.top .smp .mtel{background:#fff;color:#1d1a17}.top .smp .mwa{background:#25d366;color:#fff}.top .smp .mask{background:#f25c19;color:#fff}
+.smp small{opacity:.65;text-align:center;font-size:13px}
+"""
 FOOTER = re.search(r'<footer class="ftx">.*?</footer>', INDEX, re.S).group(0)
 FOOTER_JS = """<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-cookies]');if(b){try{localStorage.removeItem('tj_cookies')}catch(x){}location.href='/'}})</script>"""
 
@@ -226,7 +255,7 @@ def page(path, t, desc, body, og=None, ld=None, typ='website', alt=None, robots=
 <main class="w">%(body)s</main>
 %(footer)s%(fjs)s
 </body></html>
-""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), alt=esc(alt), robots=robots, typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body, shcss=SHELL_CSS, claim=CLAIM, header=HEADER, footer=FOOTER, fjs=FOOTER_JS)
+""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), alt=esc(alt), robots=robots, typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body, shcss=SHELL_CSS + SMN_CSS, claim=CLAIM, header=HEADER, footer=FOOTER, fjs=FOOTER_JS)
 
 
 # ------------------------------------------------------------------ inspirace
