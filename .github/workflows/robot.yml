@@ -35,7 +35,7 @@ jobs:
       - name: Uložit
         run: |
           git config user.name "tojako-robot"; git config user.email "robot@users.noreply.github.com"
-          git add -A data.json index.html inspirace clanky sitemap.xml _pages.json
+          git add -A data.json index.html inspirace clanky styly sitemap.xml _pages.json
           git diff --cached --quiet && exit 0
           git commit -m "Robot: aktualizace galerie a stránek"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done

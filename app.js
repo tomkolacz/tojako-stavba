@@ -846,5 +846,50 @@ const fl=document.getElementById('fl2');if(fl)fl.addEventListener('click',e=>{co
   const set=a=>{try{localStorage.setItem('tj_cookies',a?'ano':'ne')}catch(_){}if(a&&typeof gtag=='function')gtag('consent','update',{analytics_storage:'granted'});d.remove()};
   d.querySelector('.y').onclick=()=>set(true);d.querySelector('.n').onclick=()=>set(false);setTimeout(()=>document.body.appendChild(d),1500)}}
 
+// Menu a odkazy na sekce: plynulý, pomalejší posun, který dojede přesně (i když se mezitím načítají fotky), bez poskakování
+{const hdr=()=>{const h=document.querySelector('header.top')||document.querySelector('header');return h?h.getBoundingClientRect().bottom:0};
+ const tgt=id=>{if(id=='galerie'){const s=document.getElementById('stats')||document.getElementById('grid');return {el:s,extra:(document.getElementById('galerie')||{}).offsetHeight||0}}return {el:document.getElementById(id),extra:0}};
+ let anim=0;window.tjGo=(id,push)=>{const t=tgt(id);if(!t.el)return false;cancelAnimationFrame(anim);const y0=scrollY,t0=performance.now(),D=Math.min(1100,Math.max(550,Math.abs(t.el.getBoundingClientRect().top)*.35));
+  const dest=()=>Math.max(0,t.el.getBoundingClientRect().top+scrollY-Math.max(0,hdr())-t.extra-14);
+  const step=n=>{const k=Math.min(1,(n-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;window.scrollTo(0,y0+(dest()-y0)*e);if(k<1)anim=requestAnimationFrame(step);else{let c=0;const fix=()=>{const d=dest();if(Math.abs(scrollY-d)>2)window.scrollTo(0,d);if(++c<6)setTimeout(fix,120)};fix()}};
+  document.documentElement.style.scrollBehavior='auto';anim=requestAnimationFrame(step);if(push)history.replaceState(null,'','#'+id);return true};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const id=a.getAttribute('href').slice(1);if(!id||/^i-|^styl-/.test(id))return;if(!document.getElementById(id))return;e.preventDefault();window.tjGo(id,true)},true);
+ const gal=document.getElementById('galerie');if(gal)gal.scrollIntoView=()=>window.tjGo('galerie');
+ const pp=document.getElementById('poptavka');if(pp)pp.scrollIntoView=()=>window.tjGo('poptavka');
+ const st=document.createElement('style');st.textContent='html{scroll-behavior:auto!important}';document.head.appendChild(st)}
+
+// Trendy 2027, formulář hlavně přes telefon, vlastní odkaz u článků o stylech
+{const T7=[{t:'Sytější a hlubší barvy',p:'Lilková, švestková, sytě modrá a olivová. Stěny se nebojí tmavých tónů.',sw:['#4a2c40','#263548','#2f4a3a','#6b6e3e'],f:g=>['zelena','modra','barevna','cerna'].includes(g.c)&&g.r!='dum'},
+{t:'Zemité tóny místo béžové',p:'Terakota, čokoládová hnědá a mechově zelená. Obyčejná béžová ustupuje.',sw:['#b5613f','#47301f','#5d6b3a','#d9c7a8'],f:g=>g.c=='hneda'&&g.r!='dum'},
+{t:'Broušený kámen a poctivé dřevo',p:'Matný kámen, vápenné omítky, dřevo a ručně dělané obklady. Materiály, které krásně stárnou.',sw:['#b18b5f','#c4b8a6','#8c7e6c','#5a4a3a'],f:g=>['kamen','mramor','omitka','cihla'].includes(g.m)},
+{t:'Méně dokonalé, víc osobní',p:'Staré věci vedle nových, kousky s příběhem. Domov, ne katalog.',sw:['#8a5a3c','#c9a66b','#3e4a3a','#efe6d6'],f:g=>['rust','klas','ind'].includes(g.s)&&g.r!='dum'}];
+ TR.splice(0,TR.length,...T7);
+ const tw=document.getElementById('trends');
+ if(tw){tw.innerHTML=TR.map((t,i)=>{const a=G.filter(t.f);const c=(a.find(g=>P[g.cover].ar<1)||a[0]);return `<button class="trend" type="button" data-t="${i}">${c?`<img src="${u(c.cover)}" alt="" loading="lazy">`:''}<div><b>${a.length}</b><h3>${esc(t.t)}</h3><p>${esc(t.p)}</p><div class="sws">${t.sw.map(h=>`<span style="background:${h}"></span>`).join('')}</div></div></button>`}).join('');
+  tw.querySelectorAll('.trend').forEach(b=>b.onclick=()=>{trendF=TR[+b.dataset.t];st.r='';st.s.clear();st.c.clear();st.m.clear();st.p='';st.n=30;update();window.tjGo?tjGo('galerie'):$('galerie').scrollIntoView()});
+  const sec=document.getElementById('trendy');if(sec){const k=sec.querySelector('.kick');if(k)k.textContent='Trendy 2027';const pp=sec.querySelector('.sec-h p');if(pp)pp.textContent='Na co se chystají designéři a výrobci pro rok 2027. Klikněte a uvidíte interiéry z galerie, které do trendu sedí.';
+   const src=[...sec.querySelectorAll('p.small')].find(p=>/Zdroje/.test(p.textContent));if(src)src.innerHTML='Zdroje: <a href="https://www.homesandgardens.com/decor/paint/color-trends-2027" target="_blank" rel="noopener">Homes &amp; Gardens</a>, <a href="https://www.homebeautiful.com.au/home-ideas/dulux-colour-trends-2027/" target="_blank" rel="noopener">Dulux</a>, <a href="https://www.nordicnest.com/inspiration-tips/trends-and-styles/scandinavian-interior-design-trends-2027/" target="_blank" rel="noopener">Nordic Nest</a>'}}
+ // Formulář: hlavně telefon, e-mail je jen navíc
+ const tel=$('akTel'),ml=$('akMail'),er=$('akErr'),go=$('akGo');
+ if(tel){tel.placeholder='Telefon – zavoláme vám';tel.setAttribute('aria-label','Telefon')}
+ if(ml){ml.placeholder='E-mail (nepovinné)'}
+ if(er)er.textContent='Napište nám prosím telefon, ať vám můžeme zavolat.';
+ if(go&&!document.getElementById('akWa2')){const w=document.createElement('a');w.id='akWa2';w.target='_blank';w.rel='noopener';w.className='akwa';w.innerHTML='Radši píšete? <b>Napište nám na WhatsApp</b>';
+  w.href='https://wa.me/420774152624';w.onclick=()=>{const d=($('akDesc')||{}).value||'';w.href='https://wa.me/420774152624?text='+encodeURIComponent('Dobrý den, mám zájem o rozpočet. '+d+'\n'+location.href)};
+  go.insertAdjacentElement('afterend',w);
+  const s2=document.createElement('style');s2.textContent='.akwa{display:block;text-align:center;margin:10px 0 0;font-size:15px;color:#1d7a46;text-decoration:none}.akwa b{text-decoration:underline}';document.head.appendChild(s2)}
+ // Článek o stylu: vlastní adresa v liště + pole s odkazem
+ const T0=document.title,_oa=openArt;openArt=function(k){_oa(k);const s=S[k];if(!s)return;const url=baseUrl()+'#styl-'+s.slug;
+  if(!art.dataset.prev)art.dataset.prev=location.hash||' ';try{history.replaceState(history.state,'',url)}catch(e){}
+  const bd=$('arBody');if(!bd)return;let lr=bd.querySelector('.lnkrow');if(lr)lr.remove();
+  const html=`<div class="lnkrow" style="margin:16px auto;max-width:1100px"><span>🔗 Odkaz na tento článek</span><input readonly value="${esc(url)}" aria-label="Odkaz"><button class="btn" type="button">Kopírovat odkaz</button></div>`;
+  const hero=bd.firstElementChild;hero?hero.insertAdjacentHTML('afterend',html):bd.insertAdjacentHTML('afterbegin',html);
+  lr=bd.querySelector('.lnkrow');const li=lr.querySelector('input'),lb=lr.querySelector('button');li.onclick=()=>li.select();
+  lb.onclick=async()=>{try{await navigator.clipboard.writeText(url)}catch(e){li.select();document.execCommand&&document.execCommand('copy')}lb.textContent='✓ Zkopírováno';setTimeout(()=>lb.textContent='Kopírovat odkaz',2200)};
+  document.title=s.n+' styl – průvodce | TOJAKO stavba'};
+ art.addEventListener('close',()=>{const p=(art.dataset.prev||'').trim();delete art.dataset.prev;document.title=T0;
+  if(/^#styl-/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search+(p&&!/^#styl-/.test(p)&&$('dlg').open?p:''))}catch(e){}});
+}
+
 
 }

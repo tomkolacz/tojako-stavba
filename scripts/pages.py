@@ -157,8 +157,8 @@ def page(path, t, desc, body, og=None, ld=None, typ='website'):
 <div class="claim">📍 Stavební firma z Plzně · stavby a rekonstrukce na klíč v celém Plzeňském kraji · <a href="%(telh)s">☎ %(tel)s</a></div>
 <header class="top"><div class="w"><a class="lgo" href="/" aria-label="TOJAKO stavba – úvod">%(logo)s<span>stavba</span></a><a class="tel" href="%(telh)s">☎ %(tel)s</a></div></header>
 <main class="w">%(body)s</main>
-<footer><div class="w"><p><strong>TOJAKO stavba</strong> · stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji · <a href="%(telh)s">%(tel)s</a> · <a href="mailto:info@tojako.cz">info@tojako.cz</a></p>
-<p><a href="/">Galerie inspirací</a> · <a href="/inspirace/">Všechny inspirace</a> · <a href="/clanky/">Články</a> · <a href="/#poradna">Poradna</a> · <a href="https://tojako.cz/">Architektonický ateliér TOJAKO</a></p>
+<footer><div class="w"><p><strong>TOJAKO stavba</strong> · stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji · <a href="%(telh)s">%(tel)s</a></p>
+<p><a href="/">Galerie inspirací</a> · <a href="/inspirace/">Všechny inspirace</a> · <a href="/styly/">Průvodce styly</a> · <a href="/clanky/">Články</a> · <a href="/#poradna">Poradna</a> · <a href="https://tojako.cz/">Architektonický ateliér TOJAKO</a></p>
 <p>Fotografie z Unsplash a Pexels podle jejich licencí, autor je uveden u každé fotky. Ceny jsou orientační ukázkové výpočty, nejde o nabídku.</p></div></footer>
 </body></html>
 """ % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body)
@@ -321,8 +321,8 @@ for fn in sorted(os.listdir(cdir)) if os.path.isdir(cdir) else []:
     cov = meta.get('cover')
     arts.append(dict(slug=slugify(mm.group(2)), date=d, t=meta.get('title') or mm.group(2), desc=meta.get('description', ''),
                      cover=img(cov, 1200) if cov in P else (cov if cov and str(cov).startswith('http') else None), cid=cov if cov in P else None,
-                     tags=meta.get('tags') or [], html=md(text)))
-arts.sort(key=lambda a: a['date'], reverse=True)
+                     tags=meta.get('tags') or [], html=md(text), order=int(meta.get('poradi') or 50)))
+arts.sort(key=lambda a: (-a['date'].toordinal(), a['order'], a['slug']))
 
 
 def dcz(d):
@@ -331,7 +331,7 @@ def dcz(d):
 
 for a in arts:
     path = '/clanky/%s/' % a['slug']
-    cov = '<img src="%s" alt="%s" width="1200" height="675" style="width:100%%;aspect-ratio:16/9;object-fit:cover;border-radius:14px">%s' % (
+    cov = '<img src="%s" alt="%s" width="1200" height="675" style="width:100%%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px">%s' % (
         esc(a['cover']), esc(a['t']), ('<p style="font-size:12px;color:#6d6359">%s</p>' % credit(a['cid'])) if a['cid'] else '') if a['cover'] else ''
     more = ''.join(['<li><a href="/clanky/%s/">%s</a></li>' % (b['slug'], esc(b['t'])) for b in arts if b is not a][:5])
     body = """<article class="art"><p class="crumb"><a href="/">Galerie</a> › <a href="/clanky/">Články</a></p>
@@ -354,6 +354,44 @@ if True:
                            'Praktické články o stavbě domu a rekonstrukci bytu, koupelny a kuchyně v Plzeňském kraji: ceny, postup, materiály. TOJAKO stavba.',
                            '<p class="crumb"><a href="/">Galerie</a> › Články</p><h1>Články o stavbě a rekonstrukci</h1>%s' % ('<div class="grid">%s</div>' % lst if lst else '<p>První články připravujeme. Zatím se podívejte do <a href="/#poradna">poradny</a> nebo na <a href="/inspirace/">inspirace s cenou</a>.</p>'))
 
+# ------------------------------------------------------------------ průvodce styly
+ST = json.load(open('_styles.json', encoding='utf-8')) if os.path.exists('_styles.json') else {}
+ul = lambda xs: '<ul>%s</ul>' % ''.join('<li>%s</li>' % esc(x) for x in xs) if xs else ''
+cards_s = []
+for k, st in ST.items():
+    if not st.get('slug'):
+        continue
+    xs = [x for x in items if x['g'].get('s') == k]
+    xs.sort(key=lambda x: (x['g']['r'], x['p']))
+    pick = []
+    for r in R:  # z každé místnosti něco
+        pick += [x for x in xs if x['g']['r'] == r][:2]
+    pick = pick[:12]
+    cov = pick[0]['cover'] if pick else None
+    cols = ''.join('<span><i style="background:%s"></i>%s</span>' % (esc(c), esc(c)) for c in st.get('cols', []))
+    path = '/styly/%s/' % st['slug']
+    name = st.get('n', k)
+    body = """<article class="art"><p class="crumb"><a href="/">Galerie</a> › <a href="/styly/">Průvodce styly</a></p>
+<h1>%s styl v interiéru</h1><p class="meta">Průvodce styly · TOJAKO stavba, Plzeňský kraj</p>%s
+<p style="font-size:20px">%s</p>
+%s%s<h2>Barvy</h2><div class="pal" style="background:#f6f1ea;padding:10px;border-radius:12px">%s</div>%s%s
+<div class="cta"><h2 style="margin-top:0">Chcete interiér v tomhle stylu?</h2><p>Postavíme vám ho v Plzni a celém Plzeňském kraji. Rozpočet po položkách spočítáme zdarma do 48 hodin.</p>
+<a class="btn" href="/#styl-%s">Prohlédnout styl v galerii →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div></article>
+<h2>Inspirace ve stylu %s</h2><div class="grid">%s</div><p><a href="/styly/">← Všechny styly</a></p>""" % (
+        esc(name), ('<img src="%s" alt="%s" width="1200" height="675" style="width:100%%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px">' % (esc(img(cov, 1200) + '&h=675&fit=crop'), esc(name))) if cov else '',
+        esc(st.get('lead', '')), ('<h2>Jak ho poznáte</h2>' + ul(st.get('look'))) if st.get('look') else '',
+        ('<h2>Materiály</h2>' + ul(st.get('mats'))) if st.get('mats') else '', cols,
+        ('<h2>Na co si dát pozor</h2>' + ul(st.get('care'))) if st.get('care') else '',
+        ('<h2>Pro koho je</h2><p>%s</p>' % esc(st['who'])) if st.get('who') else '',
+        esc(st['slug']), TELH, TEL, esc(name.lower()), ''.join(card(x) for x in pick))
+    desc = '%s styl v interiéru: %s Barvy, materiály a inspirace s cenou pro Plzeňský kraj.' % (name, st.get('lead', ''))
+    out[path] = page(path, '%s styl v interiéru: barvy, materiály, inspirace | TOJAKO stavba' % name, desc[:300], body,
+                     (img(cov, 1200) + '&h=630&fit=crop&fm=jpg') if cov else None, None, 'article')
+    cards_s.append('<a class="card" href="%s">%s<b>%s</b><small>%s</small></a>' % (path, ('<img src="%s" alt="" loading="lazy" width="400" height="300">' % esc(img(cov, 500) + '&h=375&fit=crop')) if cov else '', esc(name), esc(st.get('lead', '')[:90])))
+if cards_s:
+    out['/styly/'] = page('/styly/', 'Průvodce interiérovými styly | TOJAKO stavba', 'Moderní, skandinávský, japandi, minimalistický, luxusní, klasický, rustikální a industriální styl: jak je poznat, barvy, materiály a inspirace s cenou.',
+                          '<p class="crumb"><a href="/">Galerie</a> › Průvodce styly</p><h1>Průvodce interiérovými styly</h1><div class="grid">%s</div>' % ''.join(cards_s))
+
 # ------------------------------------------------------------------ zápis, úklid, sitemap
 MAN = '_pages.json'
 man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
@@ -369,7 +407,7 @@ for path, h in out.items():
         open(fp, 'w', encoding='utf-8', newline='\n').write(h)
 
 # stránky, které zmizely (sloučené galerie): smazat a vyřadit ze sitemapy
-for base in ('inspirace', 'clanky'):
+for base in ('inspirace', 'clanky', 'styly'):
     bd = os.path.join(ROOT, base)
     if not os.path.isdir(bd):
         continue
