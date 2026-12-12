@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light only">
+<title>Administrace · TOJAKO stavba</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--z:#1f2a24;--a:#2f6b4f;--s:#f4f2ee;--l:#e2ded6;--t:#1b1b1b;--m:#6b6b6b;--r:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--s)}
+header{background:var(--z);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:17px}header .sp{flex:1}
+header a,header button{color:#fff;background:none;border:1px solid #ffffff55;border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer;text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--l);padding:0 8px;position:sticky;top:0;z-index:5}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 12px;font:inherit;font-weight:600;color:var(--m);cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--z);border-color:var(--a)}
+nav .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:10px;background:var(--r);color:#fff;font-size:12px;line-height:20px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.box{background:#fff;border:1px solid var(--l);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:18px}h3{margin:16px 0 8px;font-size:15px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi div{background:#fff;border:1px solid var(--l);border-radius:12px;padding:14px;cursor:pointer}
+.kpi b{display:block;font-size:28px;line-height:1.1}.kpi span{color:var(--m);font-size:13px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--l);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--m);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap}
+.muted{color:var(--m);font-size:13px}
+.bar{height:8px;background:#e8efe9;border-radius:4px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--a)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:#eef3ef;color:var(--a);font-size:12px;font-weight:600}
+.tag.nova{background:#fdecea;color:var(--r)}
+select,input,textarea{font:inherit;padding:7px 9px;border:1px solid var(--l);border-radius:8px;background:#fff;color:var(--t)}
+textarea{width:100%;min-height:70px}
+.btn{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--t);border:1px solid var(--l)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.err{color:var(--r)}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:var(--s);padding:8px;border-radius:8px;margin:6px 0 0;max-height:220px;overflow:auto}
+details summary{cursor:pointer}
+.pop{border:1px solid var(--l);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.pop.nova{border-color:#f0b4ae;background:#fffafa}
+.pop .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pop dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:8px 0}
+.pop dt{color:var(--m)}.pop dd{margin:0;white-space:pre-wrap;word-break:break-word}
+#login{max-width:420px;margin:60px auto;text-align:center}
+a{color:var(--a)}
+@media(max-width:600px){main{padding:10px}.hide-sm{display:none}.kpi b{font-size:24px}}
+</style>
+</head>
+<body>
+<header><b>TOJAKO stavba · administrace</b><span class="sp"></span><span id="kdo" class="muted" style="color:#ffffffcc"></span><a href="/" target="_blank">Web ↗</a><button id="odhlasit" hidden>Odhlásit</button></header>
+
+<div id="login" class="box">
+  <h2>Přihlášení</h2>
+  <p class="muted">Stejný Google účet jako do administrace Moje dispozice.</p>
+  <p><button class="btn" id="prihlasit">Přihlásit se přes Google</button></p>
+  <p id="hlaska" class="muted"></p>
+</div>
+
+<div id="app" hidden>
+<nav id="tabs">
+  <button data-t="prehled" class="on">Přehled</button>
+  <button data-t="poptavky">Poptávky<span class="n" id="nNove" hidden></span></button>
+  <button data-t="hledani">Co lidé hledají</button>
+  <button data-t="inspirace">Oblíbené inspirace</button>
+  <button data-t="chyby">Chyby<span class="n" id="nChyby" hidden></span></button>
+  <button data-t="stranky">Stránky webu</button>
+  <button data-t="nastaveni">Nastavení</button>
+</nav>
+<main>
+  <div class="row"><label class="muted">Období <select id="obdobi"><option value="1">24 hodin</option><option value="7" selected>7 dní</option><option value="30">30 dní</option><option value="90">90 dní</option></select></label><button class="btn sec" id="obnovit">Obnovit</button><span id="stav" class="muted"></span></div>
+
+  <section id="s-prehled" class="on">
+    <div class="kpi" id="kpi"></div>
+    <div class="box"><h2>Nejčastější hledání</h2><div id="pHled"></div></div>
+    <div class="box"><h2>Poslední poptávky</h2><div id="pPop"></div></div>
+    <div class="box"><h2>Odkazy</h2>
+      <p><a href="https://analytics.google.com/" target="_blank">Google Analytics</a> (návštěvnost) · <a href="https://search.google.com/search-console?resource_id=sc-domain%3Atojako.cz" target="_blank">Search Console</a> (jak vás najde Google) · <a href="https://www.seznam.cz/webmaster/" target="_blank">Seznam Webmaster</a> · <a href="https://business.google.com/" target="_blank">Firemní profil Google</a> · <a href="https://github.com/tomkolacz/tojako-stavba/actions" target="_blank">Robot (GitHub)</a></p>
+    </div>
+  </section>
+
+  <section id="s-poptavky">
+    <div class="row"><label class="muted">Stav <select id="fStav"><option value="">všechny</option><option value="nova">nové</option><option value="volano">voláno</option><option value="zamereni">zaměření</option><option value="nabidka">nabídka</option><option value="zakazka">zakázka</option><option value="odmitnuto">odmítnuto</option></select></label><span class="muted">Poptávky se ukazují všechny, bez ohledu na období.</span></div>
+    <div id="popList"></div>
+  </section>
+
+  <section id="s-hledani">
+    <div class="box"><h2>Hledání na webu</h2><p class="muted">Co lidé píšou do vyhledávání inspirací. Častá hledání, která nic nenajdou, jsou dobrý nápad na nové galerie nebo články.</p><div id="hHled"></div></div>
+    <div class="box"><h2>Dotazy na Tojíka</h2><div id="hTojik"></div></div>
+  </section>
+
+  <section id="s-inspirace">
+    <div class="box"><h2>Nejotevíranější inspirace</h2><p class="muted">Které galerie si lidé nejčastěji rozkliknou. Číslo je stejné jako v adrese (#i-číslo).</p><div id="iList"></div></div>
+    <div class="box"><h2>Zájem podle místnosti</h2><div id="iKat"></div></div>
+  </section>
+
+  <section id="s-chyby">
+    <div class="box"><h2>Chyby na webu</h2><p class="muted">Co lidem v prohlížeči spadlo. Jedna chyba se může opakovat u více lidí, proto jsou sloučené.</p>
+    <div class="row"><button class="btn sec" id="smazChyby">Smazat zobrazené chyby</button></div><div id="cList"></div></div>
+  </section>
+
+  <section id="s-stranky">
+    <div class="kpi" id="sKpi"></div>
+    <div class="box"><h2>Všechny stránky</h2><p class="muted">Stránky, které robot vygeneroval, s datem poslední změny. Robot běží každé 2 hodiny.</p>
+      <div class="row"><input id="sHled" placeholder="Hledat stránku…"><select id="sSek"></select></div><div id="sList"></div></div>
+  </section>
+
+  <section id="s-nastaveni">
+    <div class="box"><h2>Oznámení nad webem</h2><p class="muted">Pruh nahoře na všech stránkách, třeba „Do konce ledna máme plno, přijímáme zakázky od února“.</p>
+      <p><label><input type="checkbox" id="oZap"> Zobrazit oznámení</label></p>
+      <p><textarea id="oText" maxlength="200" placeholder="Text oznámení"></textarea></p>
+      <p><input id="oOdkaz" placeholder="Odkaz po kliknutí (nepovinné), např. /#poptavka" style="width:100%"></p>
+      <p><button class="btn" id="oUlozit">Uložit</button> <span id="oStav" class="muted"></span></p>
+    </div>
+    <div class="box"><h2>Úklid</h2><p class="muted">Smaže záznamy o hledání, inspiracích a chybách starší než 180 dní. Poptávky zůstávají.</p><button class="btn sec" id="uklid">Smazat staré záznamy</button> <span id="uStav" class="muted"></span></div>
+  </section>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const SB='https://hlmadxspcvczdplhnnrg.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhsbWFkeHNwY3ZjemRwbGhubnJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI4NDA1NjAsImV4cCI6MjEwODQxNjU2MH0.jq92cZQj9jm-wA7xmOW8D8xxuZOpXv4m03nAhOfnebw';
+const sb=supabase.createClient(SB,KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=s=>new Date(s).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const STAVY={nova:'nová',volano:'voláno',zamereni:'zaměření',nabidka:'nabídka',zakazka:'zakázka',odmitnuto:'odmítnuto'};
+const MIST={koupelna:'Koupelny',kuchyne:'Kuchyně',obyvak:'Obývací pokoje',loznice:'Ložnice',detsky:'Dětské pokoje',podkrovi:'Podkroví',dum:'Domy',drevostavba:'Dřevostavby',pracovna:'Pracovny',predsin:'Předsíně',jidelna:'Jídelny',ostatni:'Ostatní'};
+let U=[],P=[],G=null,chybyIds=[];
+
+function say(t,bad){$('hlaska').textContent=t;$('hlaska').className=bad?'err':'muted'}
+$('prihlasit').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/admin/',queryParams:{prompt:'select_account'}}});
+$('odhlasit').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+async function start(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$('login').hidden=false;return}
+  $('odhlasit').hidden=false;$('kdo').textContent=session.user.email||'';
+  const {data:prof}=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();
+  if(!prof||prof.role!=='admin'){$('login').hidden=false;say('Účet '+(session.user.email||'')+' nemá roli admin. Přihlas se jiným.',true);return}
+  $('login').hidden=true;$('app').hidden=false;nacti();nastaveni();
+}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&$('app').hidden)start()});
+
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));if(t==='stranky')stranky();history.replaceState(null,'','#'+t)}
+$('obdobi').onchange=nacti;$('obnovit').onclick=nacti;$('fStav').onchange=kreslPop;
+
+async function nacti(){
+  $('stav').textContent='Načítám…';
+  const od=new Date(Date.now()-(+$('obdobi').value)*864e5).toISOString();
+  let all=[],from=0;
+  for(;;){const {data,error}=await sb.from('stavba_udalosti').select('id,druh,text,detail,url,ua,navstevnik,created_at').gte('created_at',od).order('created_at',{ascending:false}).range(from,from+999);
+    if(error){$('stav').innerHTML='<span class="err">Chyba: '+esc(error.message)+(/does not exist|schema cache/.test(error.message)?' (je potřeba spustit SQL v Supabase)':'')+'</span>';return}
+    all=all.concat(data);if(data.length<1000||all.length>=20000)break;from+=1000}
+  U=all;
+  const r=await sb.from('stavba_poptavky').select('*').order('created_at',{ascending:false}).limit(500);
+  P=r.data||[];
+  $('stav').textContent='Aktualizováno '+new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'});
+  kresli();
+}
+const by=d=>U.filter(x=>x.druh===d);
+function skup(list,key){const m=new Map();list.forEach(x=>{const k=key(x);const o=m.get(k)||{k,n:0,lidi:new Set(),pos:x.created_at,x};o.n++;o.lidi.add(x.navstevnik);if(x.created_at>o.pos)o.pos=x.created_at;m.set(k,o)});return [...m.values()].sort((a,b)=>b.n-a.n)}
+function tabulka(rows,max,head){if(!rows.length)return '<p class="muted">Za zvolené období nic.</p>';const top=rows[0].n;return '<table><tr><th>'+head+'</th><th class="num">Kolikrát</th><th class="num hide-sm">Lidí</th><th class="hide-sm"></th><th class="num hide-sm">Naposledy</th></tr>'+rows.slice(0,max).map(o=>'<tr><td>'+esc(o.k)+'</td><td class="num">'+o.n+'</td><td class="num hide-sm">'+o.lidi.size+'</td><td class="hide-sm" style="width:25%"><div class="bar"><i style="width:'+Math.round(o.n/top*100)+'%"></i></div></td><td class="num hide-sm">'+dt(o.pos)+'</td></tr>').join('')+'</table>'}
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+
+function kresli(){
+  const hl=skup(by('hledani'),x=>norm(x.text)),tj=skup(by('tojik'),x=>norm(x.text)),ins=skup(by('inspirace'),x=>x.text);
+  const ch=skup(by('chyba'),x=>x.text);const nove=P.filter(p=>p.stav==='nova').length;
+  const lidi=new Set(U.map(x=>x.navstevnik).filter(Boolean)).size;
+  const od=Date.now()-(+$('obdobi').value)*864e5;const popO=P.filter(p=>new Date(p.created_at)>od).length;
+  $('kpi').innerHTML=[['poptavky',popO,'poptávek za období'],['poptavky',nove,'nevyřízených poptávek'],['hledani',by('hledani').length,'hledání'],['hledani',by('tojik').length,'dotazů na Tojíka'],['inspirace',by('inspirace').length,'otevřených inspirací'],['chyby',by('chyba').length,'chyb na webu'],['prehled',lidi,'aktivních návštěvníků']].map(a=>'<div data-go="'+a[0]+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></div>').join('');
+  $('kpi').querySelectorAll('[data-go]').forEach(d=>d.onclick=()=>tab(d.dataset.go));
+  $('nNove').hidden=!nove;$('nNove').textContent=nove;$('nChyby').hidden=!ch.length;$('nChyby').textContent=ch.length;
+  $('pHled').innerHTML=tabulka(hl,10,'Hledaný text');
+  $('pPop').innerHTML=P.slice(0,5).map(popRadek).join('')||'<p class="muted">Zatím žádné.</p>';
+  $('hHled').innerHTML=tabulka(hl,200,'Hledaný text');$('hTojik').innerHTML=tabulka(tj,200,'Dotaz');
+  $('iList').innerHTML=tabulka(ins,100,'Inspirace').replace(/>#(\d+)/g,(m,n)=>'><a href="/#i-'+n+'" target="_blank">#'+n+'</a>');
+  $('iKat').innerHTML=tabulka(skup(by('inspirace'),x=>{const m=/#\d+ (\w+)/.exec(x.text);return m?(MIST[m[1]]||m[1]):'statické stránky'}),30,'Místnost');
+  chybyIds=by('chyba').map(x=>x.id);
+  $('cList').innerHTML=ch.length?ch.map(o=>{const ex=by('chyba').filter(x=>x.text===o.k).slice(0,3);return '<details class="pop"><summary><b>'+esc(o.k)+'</b> <span class="muted">· '+o.n+'× · '+o.lidi.size+' lidí · naposledy '+dt(o.pos)+'</span></summary>'+ex.map(x=>'<pre>'+esc(dt(x.created_at)+'  '+x.url+'\n'+(x.ua||'')+'\n'+(x.detail||''))+'</pre>').join('')+'</details>'}).join(''):'<p class="muted">Žádné chyby. 👍</p>';
+  kreslPop();
+}
+function popRadek(p){return '<div class="pop '+(p.stav==='nova'?'nova':'')+'"><div class="h"><b>'+esc(p.jmeno&&p.jmeno!=='–'?p.jmeno:'Bez jména')+'</b> <a href="tel:'+esc((p.telefon||'').replace(/\s/g,''))+'">'+esc(p.telefon||'')+'</a> <span class="tag '+p.stav+'">'+STAVY[p.stav]+'</span> <span class="muted">'+dt(p.created_at)+'</span></div><div class="muted">'+esc(p.predmet||'')+'</div></div>'}
+function kreslPop(){
+  const f=$('fStav').value,list=P.filter(p=>!f||p.stav===f);
+  $('popList').innerHTML=list.length?list.map(p=>{const o=p.obsah||{};const dl=Object.keys(o).filter(k=>!['Jméno','Telefon'].includes(k)).map(k=>'<dt>'+esc(k)+'</dt><dd>'+(k==='Stránka'?'<a href="'+esc(o[k])+'" target="_blank">'+esc(o[k])+'</a>':esc(o[k]))+'</dd>').join('');
+    return '<div class="pop '+(p.stav==='nova'?'nova':'')+'" data-id="'+p.id+'"><div class="h"><b>'+esc(p.jmeno&&p.jmeno!=='–'?p.jmeno:'Bez jména')+'</b> <a href="tel:'+esc((p.telefon||'').replace(/\s/g,''))+'">'+esc(p.telefon||'')+'</a> <span class="muted">'+dt(p.created_at)+'</span></div><div class="muted">'+esc(p.predmet||'')+'</div><dl>'+dl+'</dl><div class="row"><select class="st">'+Object.keys(STAVY).map(k=>'<option value="'+k+'"'+(k===p.stav?' selected':'')+'>'+STAVY[k]+'</option>').join('')+'</select><input class="pz" placeholder="Poznámka (jen pro vás)" value="'+esc(p.poznamka||'')+'" style="flex:1;min-width:180px"><button class="btn sec ul">Uložit</button><span class="muted ok"></span></div></div>'}).join(''):'<p class="muted">Žádné poptávky'+(f?' v tomto stavu':'')+'.</p>';
+  $('popList').querySelectorAll('.pop').forEach(d=>{d.querySelector('.ul').onclick=async()=>{const id=+d.dataset.id,stav=d.querySelector('.st').value,poz=d.querySelector('.pz').value;const {error}=await sb.from('stavba_poptavky').update({stav,poznamka:poz,updated_at:new Date().toISOString()}).eq('id',id);d.querySelector('.ok').textContent=error?'Chyba: '+error.message:'Uloženo';if(!error){const p=P.find(x=>x.id===id);p.stav=stav;p.poznamka=poz;setTimeout(kresli,600)}}});
+}
+$('smazChyby').onclick=async()=>{if(!chybyIds.length)return;if(!confirm('Smazat '+chybyIds.length+' záznamů o chybách?'))return;for(let i=0;i<chybyIds.length;i+=200){await sb.from('stavba_udalosti').delete().in('id',chybyIds.slice(i,i+200))}nacti()};
+
+let PG=null;
+async function stranky(){
+  if(PG)return;
+  $('sList').innerHTML='<p class="muted">Načítám…</p>';
+  try{PG=await (await fetch('/_pages.json',{cache:'no-cache'})).json()}catch(e){$('sList').innerHTML='<p class="err">Seznam stránek se nepodařilo načíst.</p>';return}
+  try{G=G||await (await fetch('/data.json',{cache:'no-cache'})).json()}catch(e){}
+  const paths=Object.keys(PG);const sek=p=>(p.split('/')[1]||'hlavní');
+  const sc={};paths.forEach(p=>{const s=sek(p);sc[s]=(sc[s]||0)+1});
+  const posl=paths.map(p=>PG[p][1]).sort().pop();
+  const kp=[[paths.length,'stránek celkem'],[(sc.clanky||1)-1,'článků venku'],[sc.inspirace||0,'stránek inspirací'],[G&&G.G?G.G.length:'–','galerií v datech'],[posl?new Date(posl).toLocaleDateString('cs-CZ'):'–','poslední změna']];
+  $('sKpi').innerHTML=kp.map(a=>'<div><b>'+esc(a[0])+'</b><span>'+a[1]+'</span></div>').join('');
+  if(G&&G.G){const m={};G.G.forEach(g=>{m[g.r]=(m[g.r]||0)+1});$('sKpi').innerHTML+=Object.keys(m).sort((a,b)=>m[b]-m[a]).map(k=>'<div><b>'+m[k]+'</b><span>'+esc(MIST[k]||k)+'</span></div>').join('')}
+  $('sSek').innerHTML='<option value="">všechny sekce</option>'+Object.keys(sc).sort().map(s=>'<option value="'+s+'">/'+s+'/ ('+sc[s]+')</option>').join('');
+  const kr=()=>{const q=$('sHled').value.toLowerCase(),s=$('sSek').value;const l=paths.filter(p=>(!s||sek(p)===s)&&(!q||p.includes(q))).sort((a,b)=>PG[b][1].localeCompare(PG[a][1])||a.localeCompare(b));
+    $('sList').innerHTML='<p class="muted">'+l.length+' stránek</p><table><tr><th>Adresa</th><th class="num">Změněno</th></tr>'+l.slice(0,400).map(p=>'<tr><td><a href="'+esc(p)+'" target="_blank">'+esc(p)+'</a></td><td class="num">'+esc(PG[p][1])+'</td></tr>').join('')+'</table>'+(l.length>400?'<p class="muted">Zobrazeno prvních 400, upřesněte hledání.</p>':'')};
+  $('sHled').oninput=kr;$('sSek').onchange=kr;kr();
+}
+
+async function nastaveni(){
+  const {data}=await sb.from('stavba_nastaveni').select('hodnota').eq('klic','oznameni').maybeSingle();
+  const h=(data&&data.hodnota)||{};$('oZap').checked=!!h.zapnuto;$('oText').value=h.text||'';$('oOdkaz').value=h.odkaz||'';
+}
+$('oUlozit').onclick=async()=>{const hodnota={zapnuto:$('oZap').checked,text:$('oText').value.trim(),odkaz:$('oOdkaz').value.trim()};const {error}=await sb.from('stavba_nastaveni').upsert({klic:'oznameni',hodnota,updated_at:new Date().toISOString()});$('oStav').textContent=error?'Chyba: '+error.message:'Uloženo, na webu se projeví při dalším načtení stránky.'};
+$('uklid').onclick=async()=>{if(!confirm('Smazat záznamy starší než 180 dní?'))return;const {error}=await sb.from('stavba_udalosti').delete().lt('created_at',new Date(Date.now()-180*864e5).toISOString());$('uStav').textContent=error?'Chyba: '+error.message:'Hotovo.'};
+
+const t0=location.hash.slice(1);start().then(()=>{if(t0&&$('s-'+t0))tab(t0)});
+})();
+</script>
+</body>
+</html>
