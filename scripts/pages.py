@@ -131,6 +131,7 @@ main .btn.o{background:#fff;color:var(--ink);border:2px solid var(--ink);font-si
 .list{columns:3 260px;padding:0;list-style:none}.list li{margin:0 0 6px;break-inside:avoid}
 .art{max-width:760px}.art img{max-width:100%;border-radius:14px}.art p,.art li{font-size:18px}
 .cta{background:var(--sand);border-radius:16px;padding:24px;margin:34px 0}
+.cen{width:100%;border-collapse:collapse;margin:8px 0 10px}.cen td{padding:9px 6px;border-bottom:1px solid var(--line);font-size:17px;vertical-align:top}
 """
 
 
@@ -437,6 +438,22 @@ for k, st in ST.items():
 if cards_s:
     out['/styly/'] = page('/styly/', 'Průvodce interiérovými styly | TOJAKO stavba', 'Moderní, skandinávský, japandi, minimalistický, luxusní, klasický, rustikální a industriální styl: jak je poznat, barvy, materiály a inspirace s cenou.',
                           '<p class="crumb"><a href="/">Galerie</a> › Průvodce styly</p><h1>Průvodce interiérovými styly</h1><div class="grid">%s</div>' % ''.join(cards_s))
+
+# ------------------------------------------------------------------ orientační ceník /cenik/
+if os.path.exists('content/cenik.json'):
+    CEN = json.load(open('content/cenik.json', encoding='utf-8'))
+    secs = []
+    for g in CEN.get('groups', []):
+        rows = ''.join('<tr><td>%s</td><td style="text-align:right;white-space:nowrap;font-weight:700">%s</td></tr>' % (esc(a), esc(b)) for a, b in g.get('items', []))
+        secs.append('<h2 id="%s">%s</h2><p>%s</p><table class="cen">%s</table>' % (esc(g['id']), esc(g['n']), esc(g.get('d', '')), rows))
+    doj = ''.join('<li><b>%s</b> – zhruba %d minut</li>' % (esc(m), n) for m, n in CEN.get('dojezd', []))
+    body = """<article class="art"><p class="crumb"><a href="/">Galerie</a> › Ceník</p>
+<h1>Orientační ceník stavebních prací – Plzeňský kraj</h1><p style="font-size:19px">%s</p>%s
+<h2>Dojezd z Líní u Plzně</h2><p>Stavíme a rekonstruujeme jen v Plzni a Plzeňském kraji.</p><ul>%s</ul>
+<div class="cta"><h2 style="margin-top:0">Chcete přesnou cenu?</h2><p>Pošlete nám poptávku nebo zavolejte. Rozpočet po položkách spočítáme zdarma do 48 hodin.</p>
+<a class="btn" href="/#poptavka">Chci rozpočet zdarma →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div></article>""" % (esc(CEN.get('note', '')), ''.join(secs), doj, TELH, TEL)
+    out['/cenik/'] = page('/cenik/', 'Orientační ceník stavebních prací – Plzeňský kraj | TOJAKO stavba',
+                          'Orientační ceny bourání, zednických prací, obkladů, zateplení, sádrokartonu a podlah v Plzni a Plzeňském kraji.', body)
 
 # ------------------------------------------------------------------ zápis, úklid, sitemap
 MAN = '_pages.json'
