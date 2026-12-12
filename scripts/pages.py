@@ -116,27 +116,73 @@ GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=%s"><
 
 CSS = """:root{--or:#f25c19;--ord:#c9450b;--ink:#1b1714;--mut:#6d6359;--line:#ebe4db;--sand:#f6f1ea;--dark:#17120e}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
-a{color:var(--ord)}h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}h1{font-size:clamp(28px,4.4vw,46px);font-weight:900}h2{font-size:26px;font-weight:800;margin-top:1.6em}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}
-.top{background:var(--dark);color:#fff}.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.lgo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800}.lg{height:22px;width:auto}.lgo span{opacity:.8;font-weight:600}
-.tel{background:var(--or);color:#fff;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px;white-space:nowrap}
-.claim{background:var(--or);color:#fff;font-size:14px;font-weight:700;text-align:center;padding:6px 12px}.claim a{color:#fff}
+main a{color:var(--ord)}h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}h1{font-size:clamp(28px,4.4vw,46px);font-weight:900}h2{font-size:26px;font-weight:800;margin-top:1.6em}
+main.w{max-width:1120px;margin:0 auto 60px;padding:0 20px}
 .crumb{font-size:14px;color:var(--mut);margin:22px 0 10px}.crumb a{color:var(--mut)}
 .meta{color:var(--mut);margin-bottom:18px}
 .lay{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start}@media(max-width:860px){.lay{grid-template-columns:1fr}}
 .ph figure{margin:0 0 18px}.ph img{width:100%;height:auto;border-radius:14px;display:block;background:var(--sand)}.ph figcaption{font-size:12px;color:var(--mut);margin-top:4px}
 .box{position:sticky;top:16px;background:var(--sand);border-radius:16px;padding:22px}.box .p{font-family:Archivo,sans-serif;font-size:34px;font-weight:900}.box small{display:block;color:var(--mut);font-size:13px;margin-bottom:14px}
-.btn{display:block;text-align:center;background:var(--or);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:14px 18px;border-radius:12px;margin:10px 0}.btn:hover{background:var(--ord)}
-.btn.o{background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:16px}
+main .btn{display:block;text-align:center;background:var(--or);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:14px 18px;border-radius:12px;margin:10px 0}main .btn:hover{background:var(--ord)}
+main .btn.o{background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:16px}
 .pal{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pal span{font-size:13px;display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:3px 10px 3px 4px}.pal i{width:18px;height:18px;border-radius:50%;display:inline-block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:12px 0 30px}
 .card{text-decoration:none;color:var(--ink);display:block}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:var(--sand)}.card b{display:block;margin-top:8px;line-height:1.3}.card small{color:var(--mut)}
 .list{columns:3 260px;padding:0;list-style:none}.list li{margin:0 0 6px;break-inside:avoid}
 .art{max-width:760px}.art img{max-width:100%;border-radius:14px}.art p,.art li{font-size:18px}
 .cta{background:var(--sand);border-radius:16px;padding:24px;margin:34px 0}
-footer{background:var(--dark);color:#cfc6bb;font-size:14px;margin-top:50px;padding:26px 0}footer a{color:#fff}
 """
+
+
+# ------------------------------------------------------------------ jednotná hlavička a patička z index.html
+def _css_rules(css):
+    """Rozdělí CSS na (prelude, tělo) včetně @media bloků."""
+    out, i, n = [], 0, len(css)
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    n = len(css)
+    while i < n:
+        j = css.find('{', i)
+        if j < 0:
+            break
+        pre = css[i:j].strip()
+        d, k = 1, j + 1
+        while k < n and d:
+            d += {'{': 1, '}': -1}.get(css[k], 0)
+            k += 1
+        out.append((pre, css[j + 1:k - 1]))
+        i = k
+    return out
+
+
+_SH = re.compile(r'\.(top|logo|lg|lt|loc|claim|cl2|fl|fav|ftx[\w-]*|fmap)(?![\w-])')
+
+
+def _shell_css(css):
+    keep = []
+    for pre, body in _css_rules(css):
+        if pre.startswith('@media'):
+            inner = [(p, b) for p, b in _css_rules(body) if _SH.search(p)]
+            if inner:
+                keep.append('%s{%s}' % (pre, ''.join('%s{%s}' % x for x in inner)))
+        elif pre == ':root':
+            keep.append(':root{%s}' % re.sub(r'light-dark\(([^,]+),[^)]*\)', r'\1', body).replace('color-scheme:light dark', 'color-scheme:light'))
+        elif pre == '.btn':
+            keep.append('.top .btn{%s}' % body)
+        elif _SH.search(pre):
+            keep.append('%s{%s}' % (pre, body))
+    return '\n'.join(keep)
+
+
+_ST = re.search(r'<style>(.*?)</style>', INDEX, re.S).group(1)
+SHELL_CSS = _shell_css(_ST) + '\n.claim .w,.top .w,.ftx .w{max-width:2000px;margin:0 auto;padding:0 clamp(16px,2.4vw,40px)}.top a{color:inherit}.top{position:sticky;top:0;z-index:40}body{overflow-x:clip}'
+CLAIM = re.search(r'<div class="claim">.*?</div></div>', INDEX, re.S).group(0)
+HEADER = re.search(r'<header class="top">.*?</header>', INDEX, re.S).group(0)
+HEADER = re.sub(r'<button class="fav".*?</button>\s*', '', HEADER, flags=re.S)
+HEADER = HEADER.replace('class="logo" href="#"', 'class="logo" href="/"')
+HEADER = re.sub(r'href="#(\w+)"', r'href="/#\1"', HEADER)
+HEADER = HEADER.replace('<a href="/#styly">Průvodce styly</a>', '<a href="/#styly">Průvodce styly</a><a href="/clanky/">Články</a>')
+FOOTER = re.search(r'<footer class="ftx">.*?</footer>', INDEX, re.S).group(0)
+FOOTER_JS = """<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-cookies]');if(b){try{localStorage.removeItem('tj_cookies')}catch(x){}location.href='/'}})</script>"""
 
 
 def page(path, t, desc, body, og=None, ld=None, typ='website'):
@@ -144,24 +190,23 @@ def page(path, t, desc, body, og=None, ld=None, typ='website'):
     ogimg = og or 'https://images.unsplash.com/photo-1758565811522-86b7ba4d5300?auto=format&fit=crop&w=1200&h=630&q=75&fm=jpg'
     lds = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in (ld or []))
     return """<!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
 <title>%(t)s</title><meta name="description" content="%(d)s"><link rel="canonical" href="%(u)s">
 <meta property="og:type" content="%(typ)s"><meta property="og:site_name" content="TOJAKO stavba"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:url" content="%(u)s"><meta property="og:image" content="%(og)s">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(t)s"><meta name="twitter:description" content="%(d)s"><meta name="twitter:image" content="%(og)s">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#17120e">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>%(css)s</style>%(ld)s
+<style>%(css)s
+%(shcss)s</style>%(ld)s
 %(ga)s
 </head><body>
-<div class="claim">📍 Stavební firma z Plzně · stavby a rekonstrukce na klíč v celém Plzeňském kraji · <a href="%(telh)s">☎ %(tel)s</a></div>
-<header class="top"><div class="w"><a class="lgo" href="/" aria-label="TOJAKO stavba – úvod">%(logo)s<span>stavba</span></a><a class="tel" href="%(telh)s">☎ %(tel)s</a></div></header>
+%(claim)s
+%(header)s
 <main class="w">%(body)s</main>
-<footer><div class="w"><p><strong>TOJAKO stavba</strong> · stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji · <a href="%(telh)s">%(tel)s</a></p>
-<p><a href="/">Galerie inspirací</a> · <a href="/inspirace/">Všechny inspirace</a> · <a href="/styly/">Průvodce styly</a> · <a href="/clanky/">Články</a> · <a href="/#poradna">Poradna</a> · <a href="https://tojako.cz/">Architektonický ateliér TOJAKO</a></p>
-<p>Fotografie z Unsplash a Pexels podle jejich licencí, autor je uveden u každé fotky. Ceny jsou orientační ukázkové výpočty, nejde o nabídku.</p></div></footer>
+%(footer)s%(fjs)s
 </body></html>
-""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body)
+""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body, shcss=SHELL_CSS, claim=CLAIM, header=HEADER, footer=FOOTER, fjs=FOOTER_JS)
 
 
 # ------------------------------------------------------------------ inspirace
@@ -195,6 +240,7 @@ def card(x):
 
 
 out = {}  # cesta -> html
+SLUGS = {str(it['hi'] - 1): it['slug'] for it in items}  # app.js: tjSlug[g.g] → /inspirace/<slug>/
 for it in items:
     g, t = it['g'], it['t']
     room, style = R[g['r']], S.get(g['s'], {'n': '', 'lead': ''})
@@ -425,6 +471,7 @@ urls = [(SITE + '/', home_mod, '1.0')] + [(SITE + p, man[p][1], '0.8' if p.count
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     '<url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (esc(u), m, pr) for u, m, pr in urls) + '</urlset>\n'
 open('sitemap.xml', 'w', encoding='utf-8', newline='\n').write(sm)
+open('inspirace/slugs.json', 'w', encoding='utf-8', newline='\n').write(json.dumps(SLUGS, ensure_ascii=False, separators=(',', ':')))
 
 # blok Novinky v index.html (3 nejnovější články)
 nov = ''
