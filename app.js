@@ -1149,5 +1149,29 @@ body:not(.tj-ingal) .fab{opacity:0!important;pointer-events:none!important;trans
   show();if(!vd.open)vd.showModal();try{gtag('event','otevreno_video',{id:x.id})}catch(_){}}
  vd.addEventListener('click',e=>{if(e.target==vd)vd.close()});vd.addEventListener('close',()=>{const v=vd.querySelector('video');v&&(v.pause(),v.removeAttribute('src'),v.load())});
  let tx=0;vd.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});vd.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60){const b=vd.querySelector(d<0?'.vn':'.vp');b&&b.click()}},{passive:true})}
+// Nástěnky: odebrat, přesunout, přeřadit, nová nástěnka, bez cen; poptávka přes nový formulář
+{const s=document.createElement('style');s.textContent=`.minis .mi{position:relative}.minis .mi>button.mo{border:0;padding:0;background:none;cursor:pointer;text-align:left;font-size:13px;font-weight:700;width:100%}.minis .mt{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}.minis .mt button,.minis .mt select{border:1px solid #e3dbd0;background:#fff;border-radius:8px;font:inherit;font-size:12px;font-weight:700;padding:4px 7px;cursor:pointer;color:#1d1a17}.minis .mt .rm{color:#b4470f}.minis .mt select{max-width:100%}
+.bnew{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}.bnew input{flex:1 1 200px;border:2px solid #e3dbd0;border-radius:12px;padding:10px 12px;font:inherit}@media(max-width:560px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}`;document.head.appendChild(s);
+ const getB=n=>n=='Líbí se mi'?fav:boards[n];
+ const setB=(n,a)=>{if(n=='Líbí se mi'){fav=a;saveFav()}else{boards[n]=a;saveB()}};
+ const rerender=()=>{const y=$('brdBody').scrollTop;boardsUI();$('brdBody').scrollTop=y;favUI()};
+ boardCard=function(n,ids,own){const ds=ids.map(i=>G[i]).filter(Boolean);const others=allBoards().map(x=>x[0]).filter(x=>x!=n);const cnt=!ds.length?'prázdná':ds.length==1?'1 inspirace':ds.length<5?ds.length+' inspirace':ds.length+' inspirací';
+  return `<div class="bc">${coll(ids)}<div class="bcx"><h3>${esc(n)}</h3><span class="small">${cnt}${own&&ds.length?' · kliknutím otevřete detail':''}</span>
+  <div class="minis">${ds.map((x,i)=>`<div class="mi"><button class="mo" type="button" data-g="${x.g}"><img src="${u(x.cover)}" alt="" loading="lazy">${esc(cap(title(x)))}</button>${own?`<div class="mt" data-b="${esc(n)}" data-i="${x.g}">${i?'<button type="button" data-mv="-1" aria-label="Posunout dopředu">←</button>':''}${i<ds.length-1?'<button type="button" data-mv="1" aria-label="Posunout dozadu">→</button>':''}${others.length?`<select data-to aria-label="Přesunout na nástěnku"><option value="">Přesunout…</option>${others.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:''}<button type="button" class="rm" data-rm aria-label="Odebrat">× Odebrat</button></div>`:''}</div>`).join('')||'<span class="small">Zatím prázdná. V detailu interiéru klikněte na ♥ nebo 📌 Na nástěnku.</span>'}</div>
+  <div class="row">${ds.length?`<button class="btn" type="button" data-ask="${esc(n)}">Poptat celou nástěnku</button><button class="ghost" type="button" data-sh="${esc(n)}">↗ Sdílet nástěnku</button>`:''}${own&&n!='Líbí se mi'?`<button class="ghost" type="button" data-del="${esc(n)}">Smazat nástěnku</button>`:''}</div><div data-shb="${esc(n)}" hidden></div></div></div>`};
+ const _bui=boardsUI;boardsUI=function(){_bui();const b=$('brdBody');const p=b.querySelector('.arb>p');if(p&&!b.querySelector('.bnew'))p.insertAdjacentHTML('afterend',`<div class="bnew"><input id="bnN" placeholder="Název nové nástěnky, např. Koupelna nahoře" maxlength="40"><button class="ghost" type="button" id="bnGo">+ Nová nástěnka</button></div>`);
+  $('bnGo').onclick=()=>{const n=$('bnN').value.trim();if(!n||n=='Líbí se mi'||boards[n])return;boards[n]=[];saveB();rerender()};
+  b.querySelectorAll('.mt').forEach(t=>{const n=t.dataset.b,id=+t.dataset.i;
+   t.querySelectorAll('[data-mv]').forEach(x=>x.onclick=()=>{const a=[...getB(n)];const i=a.indexOf(id),j=i+(+x.dataset.mv);if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setB(n,a);rerender()});
+   const rm=t.querySelector('[data-rm]');rm.onclick=()=>{if(n=='Líbí se mi')toggleFav(id);else setB(n,getB(n).filter(x=>x!=id));rerender()};
+   const sel=t.querySelector('[data-to]');sel&&(sel.onchange=()=>{const to=sel.value;if(!to)return;const dst=[...getB(to)];if(!dst.includes(id))dst.push(id);setB(to,dst);if(n=='Líbí se mi')toggleFav(id);else setB(n,getB(n).filter(x=>x!=id));rerender()})});
+  b.querySelectorAll('[data-ask]').forEach(x=>x.onclick=()=>{const ids=getB(x.dataset.ask)||[];$('brd').close();openAsk();const d=$('akDesc');if(d){d.value=`Nástěnka „${x.dataset.ask}“: ${ids.map(i=>G[i]?cap(title(G[i]))+' (č. '+(i+1)+')':'').filter(Boolean).join(', ')}`}})}}
+// Odkazy /#sekce (patička, hlavička): spolehlivé posunutí na sekci
+window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="/#"],a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;if(!(location.pathname=='/'||/\/index\.html$/.test(location.pathname)))return;
+ const h=a.getAttribute('href').replace(/^\//,'').slice(1);if(!h||h=='poptavka')return;const el=document.getElementById(h);if(!el||el.tagName=='DIALOG'||el.closest('dialog'))return;
+ e.preventDefault();e.stopPropagation();const d=a.closest('dialog');d&&d.open&&d.close();
+ const go=b=>{const hd=document.querySelector('header');const off=(hd?hd.getBoundingClientRect().height:64)+8;const sk=getComputedStyle(el).position=='sticky';if(sk)el.style.position='static';const t=el.getBoundingClientRect().top+scrollY;if(sk)el.style.position='';window.scrollTo({top:t-(sk?0:off),behavior:b})};
+ go('smooth');setTimeout(()=>go('auto'),900);try{history.replaceState(null,'','#'+h)}catch(_){}},true);
+
 
 }
