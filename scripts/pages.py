@@ -181,7 +181,7 @@ HEADER = re.search(r'<header class="top">.*?</header>', INDEX, re.S).group(0)
 HEADER = re.sub(r'<button class="fav".*?</button>\s*', '', HEADER, flags=re.S)
 HEADER = HEADER.replace('class="logo" href="#"', 'class="logo" href="/"')
 HEADER = re.sub(r'href="#(\w+)"', r'href="/#\1"', HEADER)
-HEADER = HEADER.replace('<a href="/#styly">Průvodce styly</a>', '<a href="/#styly">Průvodce styly</a><a href="/clanky/">Články</a>')
+HEADER = HEADER.replace('<a href="/#styly">Styly</a>', '<a href="/#styly">Styly</a><a href="/clanky/">Články</a>')
 FOOTER = re.search(r'<footer class="ftx">.*?</footer>', INDEX, re.S).group(0)
 FOOTER_JS = """<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-cookies]');if(b){try{localStorage.removeItem('tj_cookies')}catch(x){}location.href='/'}})</script>"""
 
@@ -189,7 +189,7 @@ FOOTER_JS = """<script>document.addEventListener('click',function(e){var b=e.tar
 IMGS = {}  # cesta -> obrázky stránky pro image sitemap
 
 
-def page(path, t, desc, body, og=None, ld=None, typ='website', alt=None):
+def page(path, t, desc, body, og=None, ld=None, typ='website', alt=None, robots='index,follow,max-image-preview:large'):
     url = SITE + path
     ogimg = og or 'https://images.unsplash.com/photo-1758565811522-86b7ba4d5300?auto=format&fit=crop&w=1200&h=630&q=75&fm=jpg'
     alt = alt or re.sub(r'\s*\|\s*TOJAKO stavba$', '', t)
@@ -210,7 +210,7 @@ def page(path, t, desc, body, og=None, ld=None, typ='website', alt=None):
     lds = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in (ld or []))
     return """<!DOCTYPE html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
-<title>%(t)s</title><meta name="description" content="%(d)s"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="%(u)s">
+<title>%(t)s</title><meta name="description" content="%(d)s"><meta name="robots" content="%(robots)s"><link rel="canonical" href="%(u)s">
 <meta property="og:type" content="%(typ)s"><meta property="og:site_name" content="TOJAKO stavba"><meta property="og:locale" content="cs_CZ">
 <meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:url" content="%(u)s"><meta property="og:image" content="%(og)s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%(alt)s">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(t)s"><meta name="twitter:description" content="%(d)s"><meta name="twitter:image" content="%(og)s"><meta name="twitter:image:alt" content="%(alt)s">
@@ -225,7 +225,7 @@ def page(path, t, desc, body, og=None, ld=None, typ='website', alt=None):
 <main class="w">%(body)s</main>
 %(footer)s%(fjs)s
 </body></html>
-""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), alt=esc(alt), typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body, shcss=SHELL_CSS, claim=CLAIM, header=HEADER, footer=FOOTER, fjs=FOOTER_JS)
+""" % dict(t=esc(t), d=esc(desc), u=esc(url), og=esc(ogimg), alt=esc(alt), robots=robots, typ=typ, css=CSS, ld=lds, ga=GA_TAG, telh=TELH, tel=TEL, logo=LOGO, body=body, shcss=SHELL_CSS, claim=CLAIM, header=HEADER, footer=FOOTER, fjs=FOOTER_JS)
 
 
 # ------------------------------------------------------------------ inspirace
@@ -291,7 +291,7 @@ for it in items:
         {'@type': 'ListItem', 'position': 2, 'name': 'Inspirace', 'item': SITE + '/inspirace/'},
         {'@type': 'ListItem', 'position': 3, 'name': t}]}]
     path = '/inspirace/%s/' % it['slug']
-    out[path] = page(path, '%s – postavíme v Plzeňském kraji | TOJAKO stavba' % t, desc, body, img(it['cover'], 1200) + '&h=630&fit=crop&fm=jpg', ld, alt='%s – inspirace, Plzeňský kraj' % t)
+    out[path] = page(path, '%s – postavíme v Plzeňském kraji | TOJAKO stavba' % t, desc, body, img(it['cover'], 1200) + '&h=630&fit=crop&fm=jpg', ld, alt='%s – inspirace, Plzeňský kraj' % t, robots='noindex,follow')
 
 # přehled inspirací
 sec = []
@@ -304,7 +304,7 @@ for rk, r in R.items():
         r[3], esc(r[0]), len(xs), ''.join('<li><a href="/inspirace/%s/">%s</a></li>' % (x['slug'], esc(x['t'])) for x in xs)))
 out['/inspirace/'] = page('/inspirace/', 'Inspirace pro rekonstrukci a stavbu: koupelny, kuchyně, domy | TOJAKO stavba',
                           'Všech %d inspirací: koupelny, kuchyně, obýváky, ložnice, domy a dřevostavby. Postavíme vám to na klíč v Plzni a celém Plzeňském kraji. 15 let zkušeností, volné termíny.' % len(items),
-                          '<p class="crumb"><a href="/">Galerie</a> › Inspirace</p><h1>Inspirace pro rekonstrukci a stavbu</h1><p>%d inspirací z koupelen, kuchyní, obýváků i celých domů. Vyberte, co se vám líbí, a postavíme vám to v Plzni a celém Plzeňském kraji.</p>%s' % (len(items), ''.join(sec)))
+                          '<p class="crumb"><a href="/">Galerie</a> › Inspirace</p><h1>Inspirace pro rekonstrukci a stavbu</h1><p>%d inspirací z koupelen, kuchyní, obýváků i celých domů. Vyberte, co se vám líbí, a postavíme vám to v Plzni a celém Plzeňském kraji.</p>%s' % (len(items), ''.join(sec)), robots='noindex,follow')
 
 # ------------------------------------------------------------------ články
 
@@ -520,7 +520,8 @@ for p in list(man):
 json.dump(man, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 
 home_mod = max([v[1] for v in man.values()] + [today])
-urls = [(SITE + '/', home_mod, '1.0')] + [(SITE + p, man[p][1], '0.8' if p.count('/') == 2 else '0.6') for p in sorted(out)]
+# /inspirace/ jsou noindex (cizí fotky, podobné texty): do sitemapy nepatří
+urls = [(SITE + '/', home_mod, '1.0')] + [(SITE + p, man[p][1], '0.8' if p.count('/') == 2 else '0.6') for p in sorted(out) if not p.startswith('/inspirace/')]
 _hi = re.search(r'"image": \[([^\]]*)\]', open('index.html', encoding='utf-8').read())
 HOME_IMGS = re.findall(r'"(https://images[^"]+)"', _hi.group(1))[:3] if _hi else []
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(
