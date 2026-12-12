@@ -119,7 +119,7 @@ const med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[Mat
 const utm='?utm_source=tojako&utm_medium=referral';
 const $=id=>document.getElementById(id);
 const sAdj=g=>{const r=R[g.r];return r[2]=='f'?S[g.s].f:r[2]=='n'?S[g.s].m.replace(/ý$/,'é'):S[g.s].m};
-const title=g=>{const r=R[g.r][1];return sAdj(g)+' '+r+' '+MW[g.m]};
+const title=g=>{const tt=window.__TT&&g.ids&&window.__TT[g.ids[0]];if(tt)return tt;const r=R[g.r][1];return sAdj(g)+' '+r+' '+MW[g.m]};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const fotek=n=>n+(n==1?' fotka':n<5?' fotky':' fotek');
 const img=(id,alt,lazy=true)=>`<img src="${u(id)}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} width="1000" height="${Math.round(1000/P[id].ar)}">`;
@@ -1263,6 +1263,8 @@ const host=document.getElementById('fl2')||document.getElementById('feed');
 if(host)new MutationObserver(run).observe(host,{childList:true,subtree:false});
 const fd=document.getElementById('feed');fd&&new MutationObserver(run).observe(fd,{attributes:true,attributeFilter:['open']});
 run()})();
+
+;(function(){fetch('/titles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;window.__TT=j;try{update()}catch(_){}}).catch(()=>{})})();
 
 
 }
