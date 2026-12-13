@@ -278,7 +278,7 @@ $('form').onsubmit=e=>{e.preventDefault();const ds=fav.map(i=>G[i]).filter(Boole
  $('wa').href='https://wa.me/420774152624?text='+encodeURIComponent(msg);$('res').hidden=false;$('res').scrollIntoView({behavior:'smooth',block:'nearest'})};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copyT').textContent='Zkopírováno. Vložte do SMS nebo e-mailu, telefon 774 152 624.'}catch(e){$('copyT').textContent='Kopírování nešlo, napište nám prosím na 774 152 624.'}};
 // hash for rooms and style articles
-const fromHash=()=>{const h=location.hash.slice(1);let m;if((m=h.match(/^i-(\d+)$/))){openD(+m[1]-1);return}if(h.startsWith('n=')){openShared(h.slice(2));return}if(h=='kviz'){quiz();return}const r=Object.keys(R).find(k=>R[k][3]==h);if(r){st.r=r;st.n=30;update();$('galerie').scrollIntoView()}const s=Object.keys(S).find(k=>'styl-'+S[k].slug==h);if(s)openArt(s)};
+const fromHash=()=>{const h=location.hash.slice(1);let m;if((m=h.match(/^i-(\d+)$/))){if(window.__dlgClosed&&Date.now()-window.__dlgClosed<1500){try{history.replaceState(history.state,'',location.pathname+location.search)}catch(_){}return}openD(+m[1]-1);return}if(h.startsWith('n=')){openShared(h.slice(2));return}if(h=='kviz'){quiz();return}const r=Object.keys(R).find(k=>R[k][3]==h);if(r){st.r=r;st.n=30;update();$('galerie').scrollIntoView()}const s=Object.keys(S).find(k=>'styl-'+S[k].slug==h);if(s)openArt(s)};
 window.addEventListener('hashchange',fromHash);
 update();favUI();fromHash();
 
@@ -489,7 +489,7 @@ Otázka zákazníka: ${q||'Co byste udělali s tímhle prostorem a kolik by to s
 
 // back button / swipe-back closes popups instead of leaving the page
 (()=>{const P=HTMLDialogElement.prototype,sm=P.showModal;
-P.showModal=function(){sm.call(this);if(!this.dataset.h){this.dataset.h=1;this.addEventListener('close',()=>{const d=this;if(d._pop){d._pop=false;return}setTimeout(()=>{if(!document.querySelector('dialog[open]')&&history.state&&history.state.dlg)history.back()},0)})}
+P.showModal=function(){sm.call(this);if(!this.dataset.h){this.dataset.h=1;this.addEventListener('close',()=>{const d=this;if(d._pop){d._pop=false;return}setTimeout(()=>{if(d.id==='dlg'&&!document.querySelector('dialog[open]'))window.__dlgClosed=Date.now();if(!document.querySelector('dialog[open]')&&history.state&&history.state.dlg)history.back()},0)})}
  if(!(history.state&&history.state.dlg===this.id))history.pushState({dlg:this.id},'')};
 addEventListener('popstate',()=>{const keep=history.state&&history.state.dlg;document.querySelectorAll('dialog[open]').forEach(d=>{if(d.id!==keep){d._pop=true;d.close()}})})})();
 // lock page scroll under any open popup (one scroll only)
