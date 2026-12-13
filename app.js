@@ -1100,6 +1100,13 @@ function setBud(w){const box=document.querySelector('#akBud .akw');if(!box)retur
 const ps=setW;setW=function(w){ps(w);setBud(w)};
 try{setBud(askW)}catch(_){setBud('jine')}
 })();
+;(function(){
+// Pojistka: výběr souborů se smí otevřít jen klikem přímo na pole s fotkami
+let okUntil=0;
+document.addEventListener('pointerdown',e=>{okUntil=e.target.closest&&e.target.closest('.akph')?Date.now()+1500:0},true);
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&document.activeElement&&document.activeElement.id=='akPh')okUntil=Date.now()+1500},true);
+document.addEventListener('click',e=>{if(e.target&&e.target.id=='akPh'&&Date.now()>okUntil){e.preventDefault();e.stopPropagation()}},true);
+})();
 
 // Naše realizace: skutečné stavby z tojako.cz, data v /realizace/realizace.json (RC), sekce se ukáže, jen když data existují
 {const s=document.createElement('style');s.textContent=`.real{background:#fff;color:#1d1a17;padding:60px 0}.real h2{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:6px 0 10px}.real h2 em{font-style:normal;color:var(--or)}.real .rl-l{max-width:720px;margin:0 0 22px;font-size:17px}
