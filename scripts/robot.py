@@ -42,6 +42,10 @@ Q=[('koupelna','scandinavian bathroom'),('koupelna','modern bathroom apartment')
 ('podkrovi','attic bedroom skylight'),('podkrovi','loft bedroom skylight'),('podkrovi','modern attic living room'),('podkrovi','attic apartment interior'),('podkrovi','attic home office'),
 ('detsky','children bedroom'),('detsky','nursery interior'),('detsky','kids bedroom scandinavian'),('detsky','teen bedroom'),
 ('jidelna','dining table interior'),('jidelna','scandinavian dining room'),('jidelna','dining area kitchen'),
+('podkrovi','attic bathroom'),('podkrovi','attic kitchen'),('podkrovi','sloped ceiling bedroom'),('podkrovi','skylight living room'),('podkrovi','mansard bedroom'),('podkrovi','loft conversion interior'),('podkrovi','dormer bedroom'),('podkrovi','slanted ceiling interior'),('podkrovi','roof window bedroom'),('podkrovi','attic kids room'),
+('dum','minimalist house exterior'),('dum','modern house europe'),('dum','house gable roof modern'),('dum','white plaster house'),('dum','new build family house'),
+('drevostavba','prefab wooden house'),('drevostavba','modern wooden cabin'),('drevostavba','wooden house scandinavia'),('drevostavba','timber clad house'),
+('detsky','scandinavian kids room'),('detsky','girls bedroom interior'),('jidelna','modern dining room'),('jidelna','dining room pendant lamp'),('ostatni','modern hallway'),('ostatni','mudroom'),
 ('ostatni','entryway interior'),('ostatni','staircase interior'),('ostatni','walk-in closet'),('ostatni','laundry room')]
 MIN_PER_ROOM=100
 BAD=re.compile(r'\b(man|woman|person|people|girl|boy|dog|cat|hotel|restaurant|cafe|store|shop|church|cathedral|chapel|dome|basilica|mosque|temple|monastery|castle|palace|station|railway|train|museum|library|warehouse|factory|mall|airport|office building|skyscraper|tower|atrium|abandoned|derelict|ruin|ruins|decay|decaying|dilapidated|dusty|haunted|creepy|spooky|barn|shed|hut|treehouse|tree house|tent|camping|birdhouse|construction|scaffold|scaffolding|frame of|framing|close-up|closeup|book|laptop|toy|drawing|illustration|render|3d|palm|palms|beach|pool|villa|mansion|new york|texas|california|florida)\b',re.I)
@@ -87,10 +91,10 @@ for room,q in ((weak+rest)[:budget] if vcheck else []):
     except Exception as e:print('api',e);break
     for x in d['results']:
         k=x['id'];alt=x.get('alt_description') or ''
-        if k in P or k in KNOWN or k in BLOCK or k in REJ or BAD.search(alt) or x.get('likes',0)<10:continue
+        if k in P or k in KNOWN or k in BLOCK or k in REJ or BAD.search(alt) or x.get('likes',0)<3:continue
         if room in('dum','drevostavba'):
             if not HOUSEOK.search(alt) or OLD.search(alt):continue
-        elif not ROOMOK.search(alt):continue
+        elif not ROOMOK.search(alt) and cnt[room]>=MIN_PER_ROOM:continue  # slabé kategorie hlídá hlavně CLIP
         try:
             im=Image.open(get(x['urls']['raw']+'&w=360&h=260&fit=crop&fm=jpg&q=60',False)).convert('RGB');buf='/tmp/r.jpg';im.save(buf)
             from PIL import ImageStat
