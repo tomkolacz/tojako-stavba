@@ -94,7 +94,7 @@ for room,q in ((weak+rest)[:budget] if vcheck else []):
         if k in P or k in KNOWN or k in BLOCK or k in REJ or BAD.search(alt) or x.get('likes',0)<3:continue
         if room in('dum','drevostavba'):
             if not HOUSEOK.search(alt) or OLD.search(alt):continue
-        elif not ROOMOK.search(alt) and cnt[room]>=MIN_PER_ROOM:continue  # slabé kategorie hlídá hlavně CLIP
+        elif not ROOMOK.search(alt):continue
         try:
             im=Image.open(get(x['urls']['raw']+'&w=360&h=260&fit=crop&fm=jpg&q=60',False)).convert('RGB');buf='/tmp/r.jpg';im.save(buf)
             from PIL import ImageStat
