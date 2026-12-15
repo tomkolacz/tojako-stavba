@@ -46,13 +46,16 @@ def scores(img, room):
     pos = sum(d[p] for p in POS[room])
     neg = sum(d[p] for p in NEG)
     top = max(d, key=d.get)
-    return dict(pos=round(pos, 3), neg=round(neg, 3), top=top, topp=round(d[top], 3))
-POS_MIN = float(os.environ.get('CLIP_POS_MIN', '0.35'))
-NEG_MAX = float(os.environ.get('CLIP_NEG_MAX', '0.35'))
+    best = max(POS, key=lambda r: sum(d[p] for p in POS[r]))
+    return dict(pos=round(pos, 3), neg=round(neg, 3), top=top, topp=round(d[top], 3), best=best)
+NEG_MAX = float(os.environ.get('CLIP_NEG_MAX', '0.4'))
 def check(img, room):
     s = gray(img)
     if s < 3: return False, dict(why='cernobila', sat=round(s, 1))
     sc = scores(img, room); sc['sat'] = round(s, 1)
-    ok = sc['pos'] >= POS_MIN and sc['neg'] <= NEG_MAX and sc['top'] not in NEG
+    # junk (ruina, kresba, hracka, clovek, notebook, vila s palmami...) = vysoka suma negativnich popisku;
+    # interier vs. exterier se musi shodovat (mistnost uvnitr interieru se splest muze, kuchyne s jidelnou je OK)
+    ext = room in ('dum', 'drevostavba'); bext = sc['best'] in ('dum', 'drevostavba')
+    ok = sc['neg'] < NEG_MAX and ext == bext
     if not ok: sc['why'] = 'clip'
     return ok, sc

@@ -27,6 +27,10 @@ for g in G:g['ids']=[i for i in g['ids'] if i not in BLOCK]
 G[:]=[g for g in G if g['ids']]
 for k in list(P):
     if k in BLOCK or P[k].get('s') in BLOCK:P.pop(k)
+# rucne prerazene kategorie (napr. podkrovni loznice -> podkrovi), klic = prvni fotka galerie
+RR=json.load(open('content/reroom.json')) if os.path.exists('content/reroom.json') else {}
+for g in G:
+    if g['ids'][0] in RR:g['r']=RR[g['ids'][0]]
 Q=[('koupelna','scandinavian bathroom'),('koupelna','modern bathroom apartment'),('koupelna','small bathroom'),('koupelna','bathroom tiles wood'),('koupelna','walk-in shower'),
 ('kuchyne','scandinavian kitchen'),('kuchyne','small apartment kitchen'),('kuchyne','wood kitchen'),('kuchyne','white kitchen'),('kuchyne','green kitchen'),
 ('obyvak','scandinavian living room'),('obyvak','apartment living room'),('obyvak','japandi interior'),('obyvak','minimalist living room'),
@@ -95,7 +99,7 @@ for room,q in ((weak+rest)[:budget] if vcheck else []):
             if not ok:
                 REJ[k]=info.get('why','');print('vyrazeno',room,k,info);continue
             pal=palette(buf)
-        except Exception:continue
+        except Exception as e:print('chyba',k,e);continue
         t=(q+' '+alt).lower();s=next((v for a,v in SQ if a in t),'mod');m=next((v for a,v in KW if a in t),DEFM[room])
         h=int(hashlib.md5(k.encode()).hexdigest(),16);a0,a1=AREA[room];area=a0+h%(a1-a0+1)
         named=[];seen=set()
