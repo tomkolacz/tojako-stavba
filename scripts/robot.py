@@ -71,13 +71,19 @@ cnt=collections.Counter(g['r'] for g in G);weak=[x for x in Q if cnt[x[0]]<MIN_P
 random.shuffle(weak);random.shuffle(rest);weak.sort(key=lambda x:cnt[x[0]])
 print('weak rooms',{r:cnt[r] for r in sorted({x[0] for x in weak})})
 KNOWN={v.get('s') for v in P.values()}  # stejná fotka může být v P pod jiným klíčem (id fotky vs. slug)
-for room,q in (weak+rest)[:budget]:
+# kontrola obsahu fotky modelem CLIP (scripts/clipcheck.py); bez modelu robot nic nepřidá
+try:
+    import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from clipcheck import check as vcheck
+except Exception as e:
+    print('CLIP nedostupny, nove fotky se nepridaji:',e);vcheck=None
+REJ=st.setdefault('rej',{})
+for room,q in ((weak+rest)[:budget] if vcheck else []):
     pg=st['page'].get(q,0)+1;st['page'][q]=pg
     try:d=json.load(get('https://api.unsplash.com/search/photos?'+urllib.parse.urlencode(dict(query=q,per_page=30,page=pg,content_filter='high'))))
     except Exception as e:print('api',e);break
     for x in d['results']:
         k=x['id'];alt=x.get('alt_description') or ''
-        if k in P or k in KNOWN or k in BLOCK or BAD.search(alt) or x.get('likes',0)<10:continue
+        if k in P or k in KNOWN or k in BLOCK or k in REJ or BAD.search(alt) or x.get('likes',0)<10:continue
         if room in('dum','drevostavba'):
             if not HOUSEOK.search(alt) or OLD.search(alt):continue
         elif not ROOMOK.search(alt):continue
@@ -85,6 +91,9 @@ for room,q in (weak+rest)[:budget]:
             im=Image.open(get(x['urls']['raw']+'&w=360&h=260&fit=crop&fm=jpg&q=60',False)).convert('RGB');buf='/tmp/r.jpg';im.save(buf)
             from PIL import ImageStat
             if sum(ImageStat.Stat(im.convert('L')).mean)<85:continue  # tmave fotky (pudy, sklepy) nechceme
+            ok,info=vcheck(Image.open(get(x['urls']['raw']+'&w=400&fm=jpg&q=70',False)),room)
+            if not ok:
+                REJ[k]=info.get('why','');print('vyrazeno',room,k,info);continue
             pal=palette(buf)
         except Exception:continue
         t=(q+' '+alt).lower();s=next((v for a,v in SQ if a in t),'mod');m=next((v for a,v in KW if a in t),DEFM[room])

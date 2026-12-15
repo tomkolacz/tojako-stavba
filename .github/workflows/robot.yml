@@ -16,7 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install pillow
+      - uses: actions/cache@v4
+        with: {path: '~/.cache/huggingface', key: clip-vitb32-laion2b}
+      - run: pip install pillow open_clip_torch --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Nové fotky a kontrola odkazů
         if: github.event_name != 'push'
         continue-on-error: true
