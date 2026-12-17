@@ -31,6 +31,16 @@
   }
   window.tjLog = zapis;
 
+  // Návštěvy: každé zobrazení stránky (bez cookies, bez IP). Zdroj = jen doména, odkud člověk přišel.
+  try {
+    var ref = ''; try { var rh = document.referrer ? new URL(document.referrer).hostname : ''; if (rh && rh !== location.hostname) ref = rh.replace(/^www\./, ''); } catch (e) { }
+    var utm = /[?&]utm_source=([^&#]+)/.exec(location.search); if (utm) ref = decodeURIComponent(utm[1]);
+    if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) ref = 'google (reklama)';
+    var dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobil' : (/iPad|Tablet/i.test(navigator.userAgent) ? 'tablet' : 'počítač');
+    var first = ''; try { first = sessionStorage.getItem('tj_ref') === null ? '1' : ''; if (first) sessionStorage.setItem('tj_ref', ref); else ref = sessionStorage.getItem('tj_ref') || ''; } catch (e) { }
+    zapis('stranka', location.pathname, JSON.stringify({ z: ref || 'přímo', d: dev, n: first }));
+  } catch (e) { }
+
   // Chyby
   window.addEventListener('error', function (e) {
     if (!e || !e.message) return;

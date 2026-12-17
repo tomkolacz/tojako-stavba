@@ -76,6 +76,7 @@ a{color:var(--a)}
 
   <section id="s-prehled" class="on">
     <div class="kpi" id="kpi"></div>
+    <div class="box"><h2>Návštěvnost</h2><p class="muted">Vlastní měření bez cookies, bez tebe (prohlížeč s otevřenou administrací), testů a robotů. Návštěva = jedno otevření webu v prohlížeči.</p><div id="nDny"></div><div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px"><div><h3>Odkud přišli</h3><div id="nZdroj"></div></div><div><h3>Nejčtenější stránky</h3><div id="nStr"></div></div><div><h3>Zařízení</h3><div id="nDev"></div></div></div></div>
     <p class="muted" style="margin:-6px 0 16px">Počítají se jen skuteční lidé. Vaše vlastní návštěvy z tohoto prohlížeče, testy a roboti se nezapočítávají. Na telefonu se jednou přihlaste sem do administrace (nebo otevřete stavba.tojako.cz/?nolog) a ani odtamtud se počítat nebudete. Celkovou návštěvnost ukazuje Google Analytics.</p>
     <div class="box"><h2>Nejčastější hledání</h2><div id="pHled"></div></div>
     <div class="box"><h2>Poslední poptávky</h2><div id="pPop"></div></div>
@@ -176,7 +177,7 @@ const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
 function kresli(){
   const hl=skup(by('hledani'),x=>norm(x.text)),tj=skup(by('tojik'),x=>norm(x.text)),ins=skup(by('inspirace'),x=>x.text);
   const ch=skup(by('chyba'),x=>x.text);const nove=P.filter(p=>p.stav==='nova').length;
-  const lidi=new Set(U.map(x=>x.navstevnik).filter(Boolean)).size;
+  const lidi=new Set(U.filter(x=>x.druh!=='stranka').map(x=>x.navstevnik).filter(Boolean)).size;
   const od=Date.now()-(+$('obdobi').value)*864e5;const popO=P.filter(p=>new Date(p.created_at)>od).length;
   $('kpi').innerHTML=[['poptavky',popO,'poptávek za období'],['poptavky',nove,'nevyřízených poptávek'],['hledani',by('hledani').length,'hledání'],['hledani',by('tojik').length,'dotazů na Tojíka'],['inspirace',by('inspirace').length,'otevřených inspirací'],['chyby',by('chyba').length,'chyb na webu'],['prehled',lidi,'návštěvníků, kteří něco hledali nebo rozklikli']].map(a=>'<div data-go="'+a[0]+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></div>').join('');
   $('kpi').querySelectorAll('[data-go]').forEach(d=>d.onclick=()=>tab(d.dataset.go));
@@ -187,9 +188,23 @@ function kresli(){
   $('iList').innerHTML=tabulka(ins,100,'Inspirace').replace(/>#(\d+)/g,(m,n)=>'><a href="/#i-'+n+'" target="_blank">#'+n+'</a>');
   $('iKat').innerHTML=tabulka(skup(by('inspirace'),x=>{const m=/#\d+ (\w+)/.exec(x.text);return m?(MIST[m[1]]||m[1]):'statické stránky'}),30,'Místnost');
   hvezdy();
+  navst();
   chybyIds=by('chyba').map(x=>x.id);
   $('cList').innerHTML=ch.length?ch.map(o=>{const ex=by('chyba').filter(x=>x.text===o.k).slice(0,3);return '<details class="pop"><summary><b>'+esc(o.k)+'</b> <span class="muted">· '+o.n+'× · '+o.lidi.size+' lidí · naposledy '+dt(o.pos)+'</span></summary>'+ex.map(x=>'<pre>'+esc(dt(x.created_at)+'  '+x.url+'\n'+(x.ua||'')+'\n'+(x.detail||''))+'</pre>').join('')+'</details>'}).join(''):'<p class="muted">Žádné chyby. 👍</p>';
   kreslPop();
+}
+function navst(){
+  const S=by('stranka').map(x=>{let d={};try{d=JSON.parse(x.detail||'{}')}catch(e){};return Object.assign({},x,{z:d.z||'přímo',d:d.d||'?'})});
+  const nv=new Set(S.map(x=>x.navstevnik)).size;
+  const den=x=>new Date(x.created_at).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'});
+  const m=new Map();S.forEach(x=>{const k=x.created_at.slice(0,10);const o=m.get(k)||{k,l:den(x),v:new Set(),n:0};o.v.add(x.navstevnik);o.n++;m.set(k,o)});
+  const dny=[...m.values()].sort((a,b)=>a.k<b.k?1:-1);const mx=Math.max(1,...dny.map(o=>o.v.size));
+  $('nDny').innerHTML='<p><b style="font-size:28px">'+nv+'</b> návštěv · <b>'+S.length+'</b> zobrazených stránek za období</p>'+(dny.length?'<table><tr><th>Den</th><th class="num">Návštěvy</th><th class="num">Stránky</th><th></th></tr>'+dny.map(o=>'<tr><td>'+esc(o.l)+'</td><td class="num">'+o.v.size+'</td><td class="num">'+o.n+'</td><td style="width:45%"><div style="height:10px;border-radius:5px;background:#f25c19;width:'+Math.round(o.v.size/mx*100)+'%"></div></td></tr>').join('')+'</table>':'<p class="muted">Zatím žádná data, měření běží od 17. 12. 2026.</p>');
+  const prvni=new Map();S.slice().reverse().forEach(x=>{if(!prvni.has(x.navstevnik))prvni.set(x.navstevnik,x)});
+  const zdroj=z=>/google/.test(z)?(/reklama/.test(z)?'Google reklama':'Google'):/seznam/.test(z)?'Seznam':/facebook|fb\.|instagram/.test(z)?'Facebook / Instagram':/tojako\.cz/.test(z)?'tojako.cz':/firmy|mapy/.test(z)?'Firmy.cz / Mapy':z==='přímo'?'Přímo (odkaz, záložka, WhatsApp)':z;
+  $('nZdroj').innerHTML=tabulka(skup([...prvni.values()],x=>zdroj(x.z)),20,'Zdroj');
+  $('nStr').innerHTML=tabulka(skup(S,x=>x.text),15,'Stránka').replace(/<td>(\/[^<]*)<\/td>/g,(q,p)=>'<td><a href="'+p+'" target="_blank">'+p+'</a></td>');
+  $('nDev').innerHTML=tabulka(skup([...prvni.values()],x=>x.d),5,'Zařízení');
 }
 function popRadek(p){return '<div class="pop '+(p.stav==='nova'?'nova':'')+'"><div class="h"><b>'+esc(p.jmeno&&p.jmeno!=='–'?p.jmeno:'Bez jména')+'</b> <a href="tel:'+esc((p.telefon||'').replace(/\s/g,''))+'">'+esc(p.telefon||'')+'</a> <span class="tag '+p.stav+'">'+STAVY[p.stav]+'</span> <span class="muted">'+dt(p.created_at)+'</span></div><div class="muted">'+esc(p.predmet||'')+'</div></div>'}
 function kreslPop(){
