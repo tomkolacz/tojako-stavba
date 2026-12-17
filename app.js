@@ -1176,7 +1176,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id=='akPh'&&Date.now
  const SW=[['minimal','min'],['skandin','skan'],['japandi','prir'],['přírod','prir'],['modern','mod'],['luxus','lux'],['industri','ind'],['rustik','rust'],['klasick','klas']];
  const vs=document.createElement('style');vs.textContent='#dlg.isv #thumbs,#dlg.isv .tags,#dlg.isv .dpal,#dlg.isv .dpall,#dlg.isv .desc,#dlg.isv .bud,#dlg.isv .kpis,#dlg.isv .lnkrow,#dlg.isv #dfav,#dlg.isv .rate{display:none!important}#dlg.isv .car{align-items:center;justify-content:center;background:#0f0c09}#dlg.isv .car video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}#dlg.isv .vcr{color:#cfc6bb;font-size:12px;padding:6px 12px}#dlg.isv .vcr a{color:inherit}';document.head.appendChild(vs);
  const dlgE=document.getElementById('dlg');
- const _oD=openD;openD=function(){dlgE&&dlgE.classList.remove('isv');const ov=dlgE&&dlgE.querySelector('.car video');ov&&ov.pause();return _oD.apply(this,arguments)};
+ const _oD=openD;openD=function(){dlgE&&dlgE.classList.remove('isv');if(dlgE){dlgE.querySelectorAll('.vcr').forEach(e=>e.remove());['prev','next'].forEach((id,j)=>{const o=dlgE.querySelector('#'+id);if(o&&o.dataset.v){const n=o.cloneNode(true);delete n.dataset.v;n.onclick=()=>go(ci+(j?1:-1));o.replaceWith(n)}})}const ov=dlgE&&dlgE.querySelector('.car video');ov&&ov.pause();return _oD.apply(this,arguments)};
  try{window.__t.openD=openD}catch(_){}
  dlgE&&dlgE.addEventListener('close',()=>{const v=dlgE.querySelector('.car video');v&&(v.pause(),v.removeAttribute('src'),v.load())});
  function pickG(y){const t=(y.t||'').toLowerCase();const sc=(SW.find(([a])=>t.includes(a))||[])[1];let best=-1,bi=-1;
@@ -1187,7 +1187,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id=='akPh'&&Date.now
    const car=dlgE.querySelector('#car');car.innerHTML=`<video autoplay muted loop playsinline src="${y.src}"${y.poster?` poster="${y.poster}"`:''}></video>`;
    const v=car.querySelector('video');v.addEventListener('click',()=>{v.paused?v.play():v.pause()});
    const ph=dlgE.querySelector('.ph');ph.querySelectorAll('.vcr').forEach(e=>e.remove());ph.insertAdjacentHTML('beforeend',`<div class="vcr">Video: <a href="https://www.pexels.com/video/${y.id}/" target="_blank" rel="noopener">${esc(y.a||'')} / Pexels</a></div>`);
-   ['prev','next'].forEach((id,j)=>{const o=dlgE.querySelector('#'+id);if(!o)return;const n=o.cloneNode(true);n.hidden=list.length<2;n.style.display=list.length<2?'none':'';o.replaceWith(n);n.addEventListener('click',e=>{e.stopPropagation();k=j?(k+1)%list.length:(k-1+list.length)%list.length;show()})});
+   ['prev','next'].forEach((id,j)=>{const o=dlgE.querySelector('#'+id);if(!o)return;const n=o.cloneNode(true);n.hidden=list.length<2;n.style.display=list.length<2?'none':'';n.dataset.v='1';o.replaceWith(n);n.addEventListener('click',e=>{e.stopPropagation();k=j?(k+1)%list.length:(k-1+list.length)%list.length;show()})});
    const h=dlgE.querySelector('#dBd h2');h&&(h.textContent=y.t||h.textContent);
    const kc=dlgE.querySelector('#dBd .kick');kc&&kc.childNodes.forEach(n=>{if(n.nodeType==3)n.textContent=n.textContent.replace(/·\s*\d+\s*fot\S*/,'· video')});
    try{gtag('event','otevreno_video',{id:y.id,detail:1})}catch(_){}};
