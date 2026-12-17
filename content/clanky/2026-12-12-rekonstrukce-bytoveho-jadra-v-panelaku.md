@@ -1,6 +1,6 @@
 ---
-title: Rekonstrukce bytového jádra v paneláku: postup, cena a délka
-description: Jak probíhá výměna umakartového jádra za zděnou koupelnu, kolik to stojí v Plzeňském kraji a jak dlouho budete bez koupelny.
+title: Rekonstrukce bytového jádra v paneláku: cena 2027 a postup
+description: Kolik stojí výměna umakartového jádra za zděnou koupelnu (280–450 tis. Kč), jak dlouho budete bez koupelny a postup krok za krokem. Plzeň a kraj.
 cover: 7061407
 tags: [koupelna, panelák, rekonstrukce]
 date: 2026-12-12
@@ -26,4 +26,6 @@ Počítejte se **3 až 5 týdny** bez koupelny. Dobře připravená firma má ma
 
 ## Tip na závěr
 
-Zděné jádro dovolí jiný půdorys než původní umakart. Často se vejde pračka do koupelny nebo větší sprcha. Rozmyslete si to ještě před bouráním a podívejte se na [inspirace koupelen](/inspirace/#koupelny).
+Zděné jádro dovolí jiný půdorys než původní umakart. Často se vejde pračka do koupelny nebo větší sprcha. Rozmyslete si to ještě před bouráním a podívejte se na [inspirace koupelen](/galerie/koupelny/).
+
+Výměnu jádra v Plzni a celém Plzeňském kraji vám uděláme na klíč, viz [rekonstrukce bytového jádra Plzeň](/rekonstrukce-bytoveho-jadra-plzen/).

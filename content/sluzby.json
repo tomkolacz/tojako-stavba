@@ -1,56 +1,324 @@
 [
-{"slug":"kuchyne-plzen","r":"kuchyne","cen":["obklady","elektro","voda","podlahy","sadrokarton"],
-"title":"Kuchyně na míru Plzeň – rekonstrukce kuchyně na klíč | TOJAKO stavba",
-"desc":"Rekonstrukce kuchyně v Plzni a Plzeňském kraji: bourání, rozvody vody a elektra, obklad, podlaha a linka na míru. Zavoláme do 48 h, přesnou nabídku dáme po zaměření. ☎ 774 152 624",
-"h1":"Kuchyně na míru v Plzni a okolí",
-"lead":"Novou kuchyň neřešíte jen výběrem linky. Než přijde truhlář, musí být hotové rozvody, zásuvky na správných místech, rovná zeď pro zástěnu a podlaha. Tohle všechno uděláme my, jedna parta od bourání po úklid.",
-"body":["Pracujeme v Plzni a v celém Plzeňském kraji, od Rokycan po Klatovy a Domažlice. Sídlíme v Líních, takže jsme na stavbě rychle a máme ji pod dohledem.","Nejčastěji přestavujeme kuchyně v panelácích na Lochotíně, Slovanech nebo Borech, kde se ruší stará linka s umakartovým jádrem, a kuchyně v rodinných domech, které se propojují s obývákem."],
-"do":["Vybourání staré linky, obkladů a podlahy","Nové rozvody vody, odpadu a elektra pro spotřebiče","Vyrovnání stěn, sádrokarton, podhledy a osvětlení","Obklad nebo skleněná zástěna za linkou","Nová podlaha, napojení na zbytek bytu","Montáž linky na míru a spotřebičů, úklid"],
-"tips":["Zásuvky plánujte podle linky, ne naopak. Varná deska, trouba a myčka potřebují vlastní okruhy.","Ostrůvek s varnou deskou potřebuje odtah a přívod v podlaze. To se řeší před pokládkou podlahy.","U panelu se sporák často nesmí posunout bez úpravy stoupaček. Prověříme to při zaměření."],
-"faq":[["Jak dlouho trvá rekonstrukce kuchyně?","Stavební část obvykle 1 až 2 týdny. Linka na míru se vyrábí 4 až 8 týdnů, proto ji objednáváme hned po zaměření."],["Dodáte i kuchyňskou linku?","Ano, linku na míru zajistíme přes ověřené truhláře. Můžete mít i vlastního dodavatele, my připravíme stavbu."],["Kolik stojí zaměření?","1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."]]},
-{"slug":"koupelny-plzen","r":"koupelna","cen":["bourani","obklady","voda","elektro","sadrokarton"],
-"title":"Rekonstrukce koupelny Plzeň – koupelna na klíč | TOJAKO stavba",
-"desc":"Rekonstrukce koupelny v Plzni a Plzeňském kraji na klíč: bourání jádra, rozvody, hydroizolace, obklady, sprchový kout bez vaničky. Zavoláme do 48 h. ☎ 774 152 624",
-"h1":"Rekonstrukce koupelny v Plzni a okolí",
-"lead":"Koupelna je místnost, kde se nevyplácí šetřit na tom, co není vidět. Hydroizolace, spády a rozvody rozhodují, jestli bude za pět let suchá. Obklady a dlažby kladou naši vlastní obkladači.",
-"body":["Děláme koupelny v panelácích i v rodinných domech v Plzni a celém Plzeňském kraji. Umakartové jádro vybouráme, postavíme zděné příčky a uděláme nové rozvody.","Sídlíme v Líních u Plzně, takže na stavbu jezdíme denně a víme, co se na ní děje."],
-"do":["Vybourání umakartového jádra nebo starých obkladů","Zděné příčky a sádrokarton, instalační předstěny","Nové rozvody vody, odpadů a elektra","Hydroizolace a spády pro sprchu bez vaničky","Obklady a dlažby včetně velkých formátů","Sanita, nábytek, osvětlení a úklid"],
-"tips":["Sprcha bez vaničky potřebuje spád podlahy a liniový žlab. V paneláku se kvůli tomu někdy zvedá podlaha.","Velkoformátové obklady chtějí rovnou stěnu. Počítejte s vyrovnáním, které se do ceny často zapomíná.","Ventilátor s doběhem a dobře umístěné světlo nad zrcadlem stojí málo a koupelnu změní nejvíc."],
-"faq":[["Jak dlouho trvá rekonstrukce koupelny?","Obvykle 2 až 4 týdny podle rozsahu. Bez koupelny jste zhruba 2 týdny, WC se dá zprovoznit dřív."],["Musím mít povolení od SVJ?","Když se sahá na stoupačky nebo společné rozvody, je potřeba to se SVJ nebo družstvem domluvit. Pomůžeme s tím."],["Kolik stojí zaměření?","1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."]]},
-{"slug":"rekonstrukce-bytu-plzen","r":"obyvak","cen":["bourani","zdeni","elektro","voda","podlahy","sadrokarton"],
-"title":"Rekonstrukce bytu Plzeň – panelák i cihla na klíč | TOJAKO stavba",
-"desc":"Kompletní rekonstrukce bytu v Plzni a Plzeňském kraji: jádro, kuchyň, rozvody, podlahy, malby. Jedna firma od bourání po úklid. Zavoláme do 48 h. ☎ 774 152 624",
-"h1":"Rekonstrukce bytu v Plzni na klíč",
-"lead":"Kupujete starší byt nebo chcete předělat ten svůj? Uděláme celou rekonstrukci v jednom termínu a s jedním kontaktem. Nemusíte koordinovat elektrikáře, instalatéra, obkladače ani podlaháře.",
-"body":["Rekonstruujeme panelákové i cihlové byty v Plzni (Lochotín, Bory, Slovany, Doubravka, Skvrňany) a v dalších městech Plzeňského kraje.","Postup je vždy stejný: bourání, rozvody, příčky a omítky, koupelna a WC, kuchyň, podlahy, malby a úklid. Tak se nic nedělá dvakrát."],
-"do":["Bourání jádra, příček a starých povrchů","Kompletní nové elektro a rozvody vody","Zděné příčky, omítky, sádrokarton a podhledy","Koupelna, WC a kuchyň","Podlahy, dveře, malby","Úklid a předání bytu připraveného k nastěhování"],
-"tips":["Elektroinstalace v paneláku bývá hliníková. Při rekonstrukci ji měňte celou, později se to dělá mnohem dráž.","Kupujete byt? Pošlete nám odkaz na inzerát a řekneme vám, s čím počítat, ještě než podepíšete.","Rekonstrukci obydleného bytu jde udělat po etapách, ale celkově to trvá déle a stojí víc."],
-"faq":[["Jak dlouho trvá rekonstrukce bytu 3+1?","Kompletní rekonstrukce obvykle 6 až 10 týdnů podle rozsahu a dodání kuchyně."],["Pomůžete i s výběrem materiálů?","Ano. Jsme stavební firma při architektonickém ateliéru, takže umíme poradit s dispozicí i materiály. Na přání připravíme návrh ve 2 variantách."],["Kolik stojí zaměření?","1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."]]},
-{"slug":"podkrovi-plzen","r":"podkrovi","cen":["sadrokarton","zatepleni","elektro","podlahy"],
-"title":"Půdní vestavba a podkroví Plzeň | TOJAKO stavba",
-"desc":"Půdní vestavba a obytné podkroví v Plzni a Plzeňském kraji: zateplení, sádrokarton, okna, rozvody a podlahy. Začínáme prohlídkou krovu. ☎ 774 152 624",
-"h1":"Podkroví a půdní vestavby v Plzni a okolí",
-"lead":"Nevyužitá půda je často nejlevnější cesta k pokoji navíc. Rozhoduje stav krovu, výška pod hřebenem a zateplení. Proto vždy začínáme prohlídkou na místě.",
-"body":["Děláme vestavby v rodinných domech v Plzni a v obcích Plzeňského kraje. Zateplení, sádrokarton a podlahy dělá naše parta, okna a statiku řešíme s ověřenými odborníky.","Když se mění vzhled domu nebo nosné konstrukce, pomůže architektonický ateliér TOJAKO s projektem a povolením."],
-"do":["Prohlídka krovu a stropu, posouzení statiky","Zateplení střechy a parozábrana","Sádrokartonové podkroví, příčky a podhledy","Střešní okna nebo vikýře","Rozvody elektra a topení","Podlahy, schodiště a dokončení"],
-"tips":["Pro obytné podkroví je potřeba dost místa na výšku. Změříme ho hned při prohlídce.","Parozábrana musí být souvislá. Chyba v ní je nejčastější příčina plísní v podkroví.","Dřevěné trámové stropy starších domů často potřebují zesílení."],
-"faq":[["Potřebuji na půdní vestavbu povolení?","Záleží na rozsahu. Když se mění vzhled domu, přidávají vikýře nebo se zasahuje do nosných konstrukcí, je potřeba projekt. Ateliér TOJAKO ho připraví."],["Jak dlouho vestavba trvá?","U menšího podkroví obvykle 4 až 8 týdnů od začátku prací."],["Kolik stojí zaměření?","1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."]]},
-{"slug":"stavba-domu-plzen","r":"dum","cen":["zdeni","zatepleni","bourani"],
-"title":"Stavba a rekonstrukce rodinného domu Plzeň | TOJAKO stavba",
-"desc":"Stavba rodinného domu a rekonstrukce starého domu v Plzeňském kraji: od projektu z ateliéru TOJAKO po dokončení. Zavoláme do 48 h. ☎ 774 152 624",
-"h1":"Rodinné domy v Plzni a Plzeňském kraji",
-"lead":"Stavíme a rekonstruujeme rodinné domy v Plzeňském kraji. Výhoda je, že projekt i stavba jsou v jedněch rukách: architektonický ateliér TOJAKO navrhne, naše parta postaví.",
-"body":["U starších domů děláme zateplení, nové rozvody, koupelny, podkroví i změny dispozice. U novostaveb hrubou stavbu i dokončení.","Pracujeme jen v Plzeňském kraji. Ze sídla v Líních dojedeme do Plzně za 15 minut a do většiny kraje do hodiny, takže je stavba pod dohledem."],
-"do":["Projekt a povolení s ateliérem TOJAKO","Bourání a přestavby starých domů","Zdění, příčky a omítky","Zateplení fasády a střechy","Rozvody, koupelny, kuchyně a podlahy","Koordinace všech řemesel s jedním kontaktem"],
-"tips":["U starého domu začněte zaměřením a sondami. Ukážou, jestli je lepší rekonstrukce, nebo novostavba.","Zateplení se vyplatí řešit najednou s okny, jinak vznikají tepelné mosty.","Na zateplení a výměnu zdroje tepla lze získat dotace. Řekneme vám, na co si dát pozor."],
-"faq":[["Postavíte i dům podle cizího projektu?","Ano, stavíme i podle projektu jiného architekta. S ateliérem TOJAKO ale umíme projekt rovnou upravit tak, aby se dobře a levněji stavěl."],["Kde všude stavíte?","Jen v Plzeňském kraji: Plzeň, Rokycany, Klatovy, Domažlice, Tachov, Stříbro, Přeštice, Nepomuk, Horšovský Týn a okolí."],["Kolik stojí zaměření?","1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."]]},
-{"slug":"obklady-dlazby-plzen","r":"koupelna","cen":["obklady","bourani"],
-"title":"Obklady a dlažby Plzeň – obkladač, pokládka dlažby | TOJAKO stavba",
-"desc":"Obklady a dlažby v Plzni a Plzeňském kraji: koupelny, kuchyně, chodby i velké formáty. Vlastní obkladači, vyrovnání podkladu a hydroizolace. ☎ 774 152 624",
-"h1":"Obklady a dlažby v Plzni a okolí",
-"lead":"Obklady a dlažby kladou naši vlastní obkladači, nesháníme je po subdodavatelích. Umíme i velké formáty a dlažbu bez prahů mezi místnostmi.",
-"body":["Pokládáme v koupelnách, kuchyních, chodbách, na terasách i schodech. V Plzni a v celém Plzeňském kraji.","Dobrý obklad začíná u podkladu. Stěny i podlahy proto před pokládkou vyrovnáme a v mokrých místech uděláme hydroizolaci."],
-"do":["Odstranění starých obkladů a dlažeb","Vyrovnání stěn a podlah, samonivelační stěrky","Hydroizolace sprch a koupelen","Obklady a dlažby včetně velkoformátových","Lišty, ukončení a spárování","Dlažby na terasách a schodech"],
-"tips":["U formátů 60×120 cm a větších je rovina podkladu klíčová. Počítejte s vyrovnáním.","Rektifikované dlaždice umožní úzké spáry, ale jsou citlivější na nerovnosti.","Pro podlahové topení volte dlažbu a lepidlo, které na něj jsou určené."],
-"faq":[["Děláte jen obklady bez celé rekonstrukce?","Ano, obklady a dlažby děláme i samostatně, pokud je zakázka od 100 000 Kč."],["Dodáte i materiál?","Můžeme. Nebo si materiál vyberete sami a my ho položíme."],["Kolik stojí zaměření?","1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."]]}
+ {
+  "slug": "kuchyne-plzen",
+  "r": "kuchyne",
+  "cen": [
+   "obklady",
+   "elektro",
+   "voda",
+   "podlahy",
+   "sadrokarton"
+  ],
+  "title": "Kuchyně na míru Plzeň – rekonstrukce kuchyně na klíč | TOJAKO stavba",
+  "desc": "Rekonstrukce kuchyně v Plzni a Plzeňském kraji: bourání, rozvody vody a elektra, obklad, podlaha a linka na míru. Zavoláme do 48 h, přesnou nabídku dáme po zaměření. ☎ 774 152 624",
+  "h1": "Kuchyně na míru v Plzni a okolí",
+  "lead": "Novou kuchyň neřešíte jen výběrem linky. Než přijde truhlář, musí být hotové rozvody, zásuvky na správných místech, rovná zeď pro zástěnu a podlaha. Tohle všechno uděláme my, jedna parta od bourání po úklid.",
+  "body": [
+   "Pracujeme v Plzni a v celém Plzeňském kraji, od Rokycan po Klatovy a Domažlice. Sídlíme v Líních, takže jsme na stavbě rychle a máme ji pod dohledem.",
+   "Nejčastěji přestavujeme kuchyně v panelácích na Lochotíně, Slovanech nebo Borech, kde se ruší stará linka s umakartovým jádrem, a kuchyně v rodinných domech, které se propojují s obývákem."
+  ],
+  "do": [
+   "Vybourání staré linky, obkladů a podlahy",
+   "Nové rozvody vody, odpadu a elektra pro spotřebiče",
+   "Vyrovnání stěn, sádrokarton, podhledy a osvětlení",
+   "Obklad nebo skleněná zástěna za linkou",
+   "Nová podlaha, napojení na zbytek bytu",
+   "Montáž linky na míru a spotřebičů, úklid"
+  ],
+  "tips": [
+   "Zásuvky plánujte podle linky, ne naopak. Varná deska, trouba a myčka potřebují vlastní okruhy.",
+   "Ostrůvek s varnou deskou potřebuje odtah a přívod v podlaze. To se řeší před pokládkou podlahy.",
+   "U panelu se sporák často nesmí posunout bez úpravy stoupaček. Prověříme to při zaměření."
+  ],
+  "faq": [
+   [
+    "Jak dlouho trvá rekonstrukce kuchyně?",
+    "Stavební část obvykle 1 až 2 týdny. Linka na míru se vyrábí 4 až 8 týdnů, proto ji objednáváme hned po zaměření."
+   ],
+   [
+    "Dodáte i kuchyňskou linku?",
+    "Ano, linku na míru zajistíme přes ověřené truhláře. Můžete mít i vlastního dodavatele, my připravíme stavbu."
+   ],
+   [
+    "Kolik stojí zaměření?",
+    "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ]
+ },
+ {
+  "slug": "koupelny-plzen",
+  "r": "koupelna",
+  "cen": [
+   "bourani",
+   "obklady",
+   "voda",
+   "elektro",
+   "sadrokarton"
+  ],
+  "title": "Rekonstrukce koupelny Plzeň – koupelna na klíč | TOJAKO stavba",
+  "desc": "Rekonstrukce koupelny v Plzni a Plzeňském kraji na klíč: bourání jádra, rozvody, hydroizolace, obklady, sprchový kout bez vaničky. Zavoláme do 48 h. ☎ 774 152 624",
+  "h1": "Rekonstrukce koupelny v Plzni a okolí",
+  "lead": "Koupelna je místnost, kde se nevyplácí šetřit na tom, co není vidět. Hydroizolace, spády a rozvody rozhodují, jestli bude za pět let suchá. Obklady a dlažby kladou naši vlastní obkladači.",
+  "body": [
+   "Děláme koupelny v panelácích i v rodinných domech v Plzni a celém Plzeňském kraji. Umakartové jádro vybouráme, postavíme zděné příčky a uděláme nové rozvody.",
+   "Sídlíme v Líních u Plzně, takže na stavbu jezdíme denně a víme, co se na ní děje."
+  ],
+  "do": [
+   "Vybourání umakartového jádra nebo starých obkladů",
+   "Zděné příčky a sádrokarton, instalační předstěny",
+   "Nové rozvody vody, odpadů a elektra",
+   "Hydroizolace a spády pro sprchu bez vaničky",
+   "Obklady a dlažby včetně velkých formátů",
+   "Sanita, nábytek, osvětlení a úklid"
+  ],
+  "tips": [
+   "Sprcha bez vaničky potřebuje spád podlahy a liniový žlab. V paneláku se kvůli tomu někdy zvedá podlaha.",
+   "Velkoformátové obklady chtějí rovnou stěnu. Počítejte s vyrovnáním, které se do ceny často zapomíná.",
+   "Ventilátor s doběhem a dobře umístěné světlo nad zrcadlem stojí málo a koupelnu změní nejvíc."
+  ],
+  "faq": [
+   [
+    "Jak dlouho trvá rekonstrukce koupelny?",
+    "Obvykle 2 až 4 týdny podle rozsahu. Bez koupelny jste zhruba 2 týdny, WC se dá zprovoznit dřív."
+   ],
+   [
+    "Musím mít povolení od SVJ?",
+    "Když se sahá na stoupačky nebo společné rozvody, je potřeba to se SVJ nebo družstvem domluvit. Pomůžeme s tím."
+   ],
+   [
+    "Kolik stojí zaměření?",
+    "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ]
+ },
+ {
+  "slug": "rekonstrukce-bytoveho-jadra-plzen",
+  "r": "koupelna",
+  "cen": [
+   "bourani",
+   "zednicke",
+   "obklady",
+   "instalace",
+   "sadrokarton"
+  ],
+  "title": "Rekonstrukce bytového jádra Plzeň – cena a postup | TOJAKO stavba",
+  "desc": "Výměna umakartového jádra za zděnou koupelnu a WC v Plzni a Plzeňském kraji. Orientačně 280–450 tis. Kč, 3–5 týdnů. Zavoláme do 48 h. ☎ 774 152 624",
+  "h1": "Rekonstrukce bytového jádra v Plzni a okolí",
+  "lead": "Umakartové jádro vybouráme a postavíme místo něj zděnou koupelnu a WC. Nové stoupačky, rozvody, hydroizolace, obklady i sanita od jedné party, kterou máte celou dobu pod jedním telefonem.",
+  "body": [
+   "Bytová jádra měníme v panelácích po celé Plzni, na Lochotíně, Borech, Slovanech, Doubravce nebo Severním Předměstí, i v Rokycanech, Klatovech, Domažlicích a Tachově.",
+   "Kompletní výměna jádra včetně koupelny a WC vychází v Plzeňském kraji orientačně na 280 000 až 450 000 Kč s materiálem, prací, odvozem suti a DPH. Přesnou cenu dáme po zaměření, protože ji nejvíc mění stav stoupaček, velikost koupelny a vybrané obklady a sanita.",
+   "Bez koupelny počítejte se 3 až 5 týdny. Materiál objednáváme předem, aby práce navazovaly bez prostojů, a WC se dá zprovoznit dřív."
+  ],
+  "do": [
+   "Ohlášení správci domu nebo SVJ a ochrana společných prostor",
+   "Demontáž umakartového jádra, staré sanity a rozvodů, odvoz suti",
+   "Nové stoupačky a rozvody vody, odpadu a elektra (po dohodě se SVJ)",
+   "Zděné příčky z pórobetonu nebo sádrokartonu do vlhka",
+   "Hydroizolace, obklady a dlažby, sprcha bez vaničky",
+   "Sanita, dveře, osvětlení, větrání a úklid"
+  ],
+  "tips": [
+   "Stoupačky měňte spolu s jádrem. Za pár let je to dražší a znamená to bourat nový obklad.",
+   "Zděné jádro dovolí jiný půdorys. Často se vejde pračka do koupelny nebo větší sprcha, rozmyslete to před bouráním.",
+   "Hlučné práce mají v domě pravidla. Harmonogram domluvíme se SVJ předem, aby nebyly stížnosti."
+  ],
+  "faq": [
+   [
+    "Kolik stojí rekonstrukce bytového jádra?",
+    "Orientačně 280 000 až 450 000 Kč včetně materiálu, práce, odvozu suti a DPH. Přesnou cenu po položkách dostanete do 5 pracovních dnů po zaměření."
+   ],
+   [
+    "Jak dlouho budu bez koupelny?",
+    "Celá výměna trvá 3 až 5 týdnů. WC zprovozníme co nejdřív, obvykle po prvním týdnu."
+   ],
+   [
+    "Potřebuji povolení?",
+    "Výměna jádra se ohlašuje správci domu nebo SVJ, a když se mění stoupačky, je potřeba jejich souhlas. Pomůžeme s tím. Stavební povolení obvykle potřeba není."
+   ],
+   [
+    "Kolik stojí zaměření?",
+    "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ]
+ },
+ {
+  "slug": "rekonstrukce-bytu-plzen",
+  "r": "obyvak",
+  "cen": [
+   "bourani",
+   "zdeni",
+   "elektro",
+   "voda",
+   "podlahy",
+   "sadrokarton"
+  ],
+  "title": "Rekonstrukce bytu Plzeň – panelák i cihla na klíč | TOJAKO stavba",
+  "desc": "Kompletní rekonstrukce bytu v Plzni a Plzeňském kraji: jádro, kuchyň, rozvody, podlahy, malby. Jedna firma od bourání po úklid. Zavoláme do 48 h. ☎ 774 152 624",
+  "h1": "Rekonstrukce bytu v Plzni na klíč",
+  "lead": "Kupujete starší byt nebo chcete předělat ten svůj? Uděláme celou rekonstrukci v jednom termínu a s jedním kontaktem. Nemusíte koordinovat elektrikáře, instalatéra, obkladače ani podlaháře.",
+  "body": [
+   "Rekonstruujeme panelákové i cihlové byty v Plzni (Lochotín, Bory, Slovany, Doubravka, Skvrňany) a v dalších městech Plzeňského kraje.",
+   "Postup je vždy stejný: bourání, rozvody, příčky a omítky, koupelna a WC, kuchyň, podlahy, malby a úklid. Tak se nic nedělá dvakrát."
+  ],
+  "do": [
+   "Bourání jádra, příček a starých povrchů",
+   "Kompletní nové elektro a rozvody vody",
+   "Zděné příčky, omítky, sádrokarton a podhledy",
+   "Koupelna, WC a kuchyň",
+   "Podlahy, dveře, malby",
+   "Úklid a předání bytu připraveného k nastěhování"
+  ],
+  "tips": [
+   "Elektroinstalace v paneláku bývá hliníková. Při rekonstrukci ji měňte celou, později se to dělá mnohem dráž.",
+   "Kupujete byt? Pošlete nám odkaz na inzerát a řekneme vám, s čím počítat, ještě než podepíšete.",
+   "Rekonstrukci obydleného bytu jde udělat po etapách, ale celkově to trvá déle a stojí víc."
+  ],
+  "faq": [
+   [
+    "Jak dlouho trvá rekonstrukce bytu 3+1?",
+    "Kompletní rekonstrukce obvykle 6 až 10 týdnů podle rozsahu a dodání kuchyně."
+   ],
+   [
+    "Pomůžete i s výběrem materiálů?",
+    "Ano. Jsme stavební firma při architektonickém ateliéru, takže umíme poradit s dispozicí i materiály. Na přání připravíme návrh ve 2 variantách."
+   ],
+   [
+    "Kolik stojí zaměření?",
+    "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ]
+ },
+ {
+  "slug": "podkrovi-plzen",
+  "r": "podkrovi",
+  "cen": [
+   "sadrokarton",
+   "zatepleni",
+   "elektro",
+   "podlahy"
+  ],
+  "title": "Půdní vestavba a podkroví Plzeň | TOJAKO stavba",
+  "desc": "Půdní vestavba a obytné podkroví v Plzni a Plzeňském kraji: zateplení, sádrokarton, okna, rozvody a podlahy. Začínáme prohlídkou krovu. ☎ 774 152 624",
+  "h1": "Podkroví a půdní vestavby v Plzni a okolí",
+  "lead": "Nevyužitá půda je často nejlevnější cesta k pokoji navíc. Rozhoduje stav krovu, výška pod hřebenem a zateplení. Proto vždy začínáme prohlídkou na místě.",
+  "body": [
+   "Děláme vestavby v rodinných domech v Plzni a v obcích Plzeňského kraje. Zateplení, sádrokarton a podlahy dělá naše parta, okna a statiku řešíme s ověřenými odborníky.",
+   "Když se mění vzhled domu nebo nosné konstrukce, pomůže architektonický ateliér TOJAKO s projektem a povolením."
+  ],
+  "do": [
+   "Prohlídka krovu a stropu, posouzení statiky",
+   "Zateplení střechy a parozábrana",
+   "Sádrokartonové podkroví, příčky a podhledy",
+   "Střešní okna nebo vikýře",
+   "Rozvody elektra a topení",
+   "Podlahy, schodiště a dokončení"
+  ],
+  "tips": [
+   "Pro obytné podkroví je potřeba dost místa na výšku. Změříme ho hned při prohlídce.",
+   "Parozábrana musí být souvislá. Chyba v ní je nejčastější příčina plísní v podkroví.",
+   "Dřevěné trámové stropy starších domů často potřebují zesílení."
+  ],
+  "faq": [
+   [
+    "Potřebuji na půdní vestavbu povolení?",
+    "Záleží na rozsahu. Když se mění vzhled domu, přidávají vikýře nebo se zasahuje do nosných konstrukcí, je potřeba projekt. Ateliér TOJAKO ho připraví."
+   ],
+   [
+    "Jak dlouho vestavba trvá?",
+    "U menšího podkroví obvykle 4 až 8 týdnů od začátku prací."
+   ],
+   [
+    "Kolik stojí zaměření?",
+    "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ]
+ },
+ {
+  "slug": "stavba-domu-plzen",
+  "r": "dum",
+  "cen": [
+   "zdeni",
+   "zatepleni",
+   "bourani"
+  ],
+  "title": "Stavba a rekonstrukce rodinného domu Plzeň | TOJAKO stavba",
+  "desc": "Stavba rodinného domu a rekonstrukce starého domu v Plzeňském kraji: od projektu z ateliéru TOJAKO po dokončení. Zavoláme do 48 h. ☎ 774 152 624",
+  "h1": "Rodinné domy v Plzni a Plzeňském kraji",
+  "lead": "Stavíme a rekonstruujeme rodinné domy v Plzeňském kraji. Výhoda je, že projekt i stavba jsou v jedněch rukách: architektonický ateliér TOJAKO navrhne, naše parta postaví.",
+  "body": [
+   "U starších domů děláme zateplení, nové rozvody, koupelny, podkroví i změny dispozice. U novostaveb hrubou stavbu i dokončení.",
+   "Pracujeme jen v Plzeňském kraji. Ze sídla v Líních dojedeme do Plzně za 15 minut a do většiny kraje do hodiny, takže je stavba pod dohledem."
+  ],
+  "do": [
+   "Projekt a povolení s ateliérem TOJAKO",
+   "Bourání a přestavby starých domů",
+   "Zdění, příčky a omítky",
+   "Zateplení fasády a střechy",
+   "Rozvody, koupelny, kuchyně a podlahy",
+   "Koordinace všech řemesel s jedním kontaktem"
+  ],
+  "tips": [
+   "U starého domu začněte zaměřením a sondami. Ukážou, jestli je lepší rekonstrukce, nebo novostavba.",
+   "Zateplení se vyplatí řešit najednou s okny, jinak vznikají tepelné mosty.",
+   "Na zateplení a výměnu zdroje tepla lze získat dotace. Řekneme vám, na co si dát pozor."
+  ],
+  "faq": [
+   [
+    "Postavíte i dům podle cizího projektu?",
+    "Ano, stavíme i podle projektu jiného architekta. S ateliérem TOJAKO ale umíme projekt rovnou upravit tak, aby se dobře a levněji stavěl."
+   ],
+   [
+    "Kde všude stavíte?",
+    "Jen v Plzeňském kraji: Plzeň, Rokycany, Klatovy, Domažlice, Tachov, Stříbro, Přeštice, Nepomuk, Horšovský Týn a okolí."
+   ],
+   [
+    "Kolik stojí zaměření?",
+    "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ]
+ },
+ {
+  "slug": "obklady-dlazby-plzen",
+  "r": "koupelna",
+  "cen": [
+   "obklady",
+   "bourani"
+  ],
+  "title": "Obklady a dlažby Plzeň – obkladač, pokládka dlažby | TOJAKO stavba",
+  "desc": "Obklady a dlažby v Plzni a Plzeňském kraji: koupelny, kuchyně, chodby i velké formáty. Vlastní obkladači, vyrovnání podkladu a hydroizolace. ☎ 774 152 624",
+  "h1": "Obklady a dlažby v Plzni a okolí",
+  "lead": "Obklady a dlažby kladou naši vlastní obkladači, nesháníme je po subdodavatelích. Umíme i velké formáty a dlažbu bez prahů mezi místnostmi.",
+  "body": [
+   "Pokládáme v koupelnách, kuchyních, chodbách, na terasách i schodech. V Plzni a v celém Plzeňském kraji.",
+   "Dobrý obklad začíná u podkladu. Stěny i podlahy proto před pokládkou vyrovnáme a v mokrých místech uděláme hydroizolaci."
+  ],
+  "do": [
+   "Odstranění starých obkladů a dlažeb",
+   "Vyrovnání stěn a podlah, samonivelační stěrky",
+   "Hydroizolace sprch a koupelen",
+   "Obklady a dlažby včetně velkoformátových",
+   "Lišty, ukončení a spárování",
+   "Dlažby na terasách a schodech"
+  ],
+  "tips": [
+   "U formátů 60×120 cm a větších je rovina podkladu klíčová. Počítejte s vyrovnáním.",
+   "Rektifikované dlaždice umožní úzké spáry, ale jsou citlivější na nerovnosti.",
+   "Pro podlahové topení volte dlažbu a lepidlo, které na něj jsou určené."
+  ],
+  "faq": [
+   [
+    "Děláte jen obklady bez celé rekonstrukce?",
+    "Ano, obklady a dlažby děláme i samostatně, pokud je zakázka od 100 000 Kč."
+   ],
+   [
+    "Dodáte i materiál?",
+    "Můžeme. Nebo si materiál vyberete sami a my ho položíme."
+   ],
+   [
+    "Kolik stojí zaměření?",
+    "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ]
+ }
 ]

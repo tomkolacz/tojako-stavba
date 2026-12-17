@@ -1,5 +1,5 @@
 ---
-title: Kuchyňský ostrůvek: kolik místa potřebujete a kolik stojí
+title: Kuchyně s ostrůvkem: rozměry, průchody a cena
 description: Minimální rozměry kuchyně pro ostrůvek, průchody, přívody vody a elektřiny a orientační cena ostrůvku na míru.
 cover: 38310839
 tags: [kuchyně, rady]
