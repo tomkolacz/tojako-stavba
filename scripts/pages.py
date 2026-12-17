@@ -356,7 +356,7 @@ for it in items:
         for i, id in enumerate(g['ids']) if id in P)
     pal = ''.join('<span><i style="background:%s"></i>%s</span>' % (esc(h), esc(nm)) for nm, h in (g.get('pal') or [])[:5])
     area = ('cca %d m² · ' % it['a']) if it['a'] else ''
-    body = """<p class="crumb"><a href="/">Galerie</a> › <a href="/inspirace/">Inspirace</a> › <a href="/inspirace/#%(rs)s">%(rn)s</a></p>
+    body = """<p class="crumb"><a href="/">Galerie</a> › <a href="/inspirace/">Inspirace</a> › <a href="/galerie/%(rs)s/">%(rn)s</a></p>
 <h1>%(t)s</h1>%(svh)s<p class="meta">%(sn)s styl · %(rn)s · %(nf)s · stavíme v Plzni a celém Plzeňském kraji</p>
 <div class="lay"><div class="ph">%(figs)s</div>
 <aside class="box"><div class="p" style="font-size:26px;line-height:1.15">Postavíme vám to v Plzeňském kraji</div><small>Rekonstrukce i stavby na klíč, vlastní parta, 15 let zkušeností.</small>
@@ -614,7 +614,7 @@ for sv in SV:
 <div class="svc"><b>Orientační ceník</b><ul>%(cen)s</ul><a href="/cenik/">Celý ceník →</a></div>
 <h2>Jak to probíhá</h2><ol class="stp">%(steps)s</ol>
 </article>
-<h2>Inspirace: %(rn)s</h2><div class="grid">%(grid)s</div><p><a class="btn o" href="/#%(rf)s">Všechny inspirace →</a></p>
+<h2>Inspirace: %(rn)s</h2><div class="grid">%(grid)s</div><p><a class="btn o" href="/galerie/%(rf)s/">Všechny inspirace →</a></p>
 <article class="art sv"><h2>Časté otázky</h2><div class="faq">%(faq)s</div>
 <div class="cta"><h2 style="margin-top:0">Chcete nabídku?</h2><p>Ozveme se do 48 hodin, přesnou cenu dáme po zaměření. Stavíme v Plzni a celém Plzeňském kraji.</p>
 <a class="btn" href="/#poptavka">Chci nabídku →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a><a class="btn o" href="https://wa.me/420774152624" rel="noopener">WhatsApp</a></div></article>""" % dict(
@@ -635,6 +635,78 @@ for sv in SV:
               {'@type': 'ListItem', 'position': 1, 'name': 'Galerie', 'item': SITE + '/'},
               {'@type': 'ListItem', 'position': 2, 'name': sv['h1']}]}]
     out[path] = page(path, sv['title'], sv['desc'], body, (img(cov, 1200) + '&h=630&fit=crop&fm=jpg') if cov else None, ld, alt=sv['h1'])
+
+# ------------------------------------------------------------------ poradna /poradna/ a galerie podle místností /galerie/<místnost>/
+HEADER = HEADER.replace('href="/#poradna"', 'href="/poradna/"')
+FOOTER = FOOTER.replace('href="/#poradna"', 'href="/poradna/"').replace('<a href="/#galerie">Inspirace</a>', '<a href="/galerie/">Inspirace podle místností</a>')
+_qa = APP[APP.index('const QA=['):]
+_qa = _qa[:_qa.index('\nconst QC')]
+QA = re.findall(r"\['(\w+)','((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'(?:,'([^']*)')?\]", _qa)
+QC = js_obj('QC')
+if QA:
+    secs = []
+    for ck, cn in QC.items():
+        qs = [q for q in QA if q[0] == ck]
+        if qs:
+            secs.append('<h2 id="%s">%s</h2>%s' % (ck, esc(cn), ''.join('<details><summary>%s</summary><p>%s</p></details>' % (esc(q[1]), esc(q[2])) for q in qs)))
+    body = SV_CSS + """<article class="art sv"><p class="crumb"><a href="/">Galerie</a> › Poradna</p>
+<h1>Poradna: rekonstrukce a stavba v Plzeňském kraji</h1>
+<p style="font-size:20px">%d odpovědí na otázky, které nám lidé kladou nejčastěji: kolik co stojí, jak dlouho to trvá a na co si dát pozor. Odpovídáme z praxe ateliéru TOJAKO a naší party, která staví v Plzni a celém Plzeňském kraji.</p>
+<p>%s</p><div class="faq">%s</div>
+<div class="cta"><h2 style="margin-top:0">Nenašli jste odpověď?</h2><p>Zavolejte nebo pošlete poptávku. Ozveme se do 48 hodin.</p>
+<a class="btn" href="/#poptavka">Poslat dotaz →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div></article>""" % (
+        len(QA), ' · '.join('<a href="#%s">%s</a>' % (k, esc(v)) for k, v in QC.items() if any(q[0] == k for q in QA)), ''.join(secs), TELH, TEL)
+    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': html.unescape(q[1].replace("\\'", "'")), 'acceptedAnswer': {'@type': 'Answer', 'text': html.unescape(q[2].replace("\\'", "'"))}} for q in QA]},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Galerie', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Poradna'}]}]
+    out['/poradna/'] = page('/poradna/', 'Poradna: kolik stojí rekonstrukce a stavba v Plzni | TOJAKO stavba',
+                            'Odpovědi na %d nejčastějších otázek: ceny rekonstrukce koupelny, kuchyně a bytu, dřevostavby, půdní vestavby a jak to probíhá. Plzeň a Plzeňský kraj.' % len(QA), body, None, ld)
+
+HUB = {
+ 'koupelna': ('Koupelny: inspirace a fotky moderních koupelen', 'Moderní koupelny od malých koupelen v paneláku po velké koupelny v rodinných domech. Sprchy se žlabem, velkoformátové obklady, dřevo i beton. Vyberte styl, který se vám líbí, a rekonstrukci koupelny vám uděláme v Plzni a celém Plzeňském kraji.'),
+ 'kuchyne': ('Kuchyně: inspirace a fotky kuchyní na míru', 'Kuchyně na míru do bytu i domu: s ostrůvkem, do L, do U i na jednu stěnu. Dřevo, matné lakované dvířka, kámen i keramika. Najděte kuchyni, která se vám líbí, a postavíme vám ji v Plzni a celém Plzeňském kraji.'),
+ 'obyvak': ('Obývací pokoje: inspirace a fotky obýváků', 'Obývací pokoje v různých stylech: skandinávský, japandi, minimalistický i industriální. Inspirace pro rekonstrukci bytu nebo nový dům, od podlah a osvětlení po vestavěné skříně a krby.'),
+ 'loznice': ('Ložnice: inspirace a fotky moderních ložnic', 'Klidné ložnice se dřevem, látkami a tlumenými barvami. Vestavěné skříně, čela postelí na míru, nepřímé osvětlení. Inspirace pro rekonstrukci bytu v Plzni a Plzeňském kraji.'),
+ 'jidelna': ('Jídelny: inspirace a fotky jídelních koutů', 'Jídelní kouty propojené s kuchyní i samostatné jídelny. Velké stoly, závěsná svítidla, lavice a vestavby. Inspirace pro rekonstrukci bytu nebo domu v Plzeňském kraji.'),
+ 'detsky': ('Dětské pokoje: inspirace a fotky dětských pokojů', 'Dětské pokoje od pokojíčku pro miminko po pokoj pro teenagera. Patrové postele, úložné prostory, pracovní kout a barvy, které děti nepřerostou za rok.'),
+ 'podkrovi': ('Podkroví: inspirace a fotky půdních vestaveb', 'Ložnice, obýváky a pracovny pod střechou. Střešní okna, viditelné trámy, šikminy využité pro úložné prostory. Půdní vestavbu vám postavíme v Plzni a celém Plzeňském kraji.'),
+ 'ostatni': ('Předsíně a pracovny: inspirace a fotky', 'Předsíně s vestavěnými skříněmi, domácí pracovny, šatny a prádelny. Malé místnosti, na kterých záleží každý den.'),
+ 'dum': ('Rodinné domy: inspirace a fotky moderních domů', 'Moderní rodinné domy, jaké se dnes staví v Česku: bungalovy, domy se sedlovou střechou, omítka, dřevo i cihla. Dům na klíč vám postavíme v Plzni a celém Plzeňském kraji.'),
+ 'drevostavba': ('Dřevostavby: inspirace a fotky moderních dřevostaveb', 'Moderní dřevostavby s modřínovým i černým obkladem, sedlové střechy a velká okna do zahrady. Dřevostavbu na klíč vám postavíme v Plzni a celém Plzeňském kraji.'),
+}
+hubs = []
+for rk, (h1, lead) in HUB.items():
+    if rk not in R:
+        continue
+    xs = best(rk)
+    if not xs:
+        continue
+    slug = R[rk][3]
+    path = '/galerie/%s/' % slug
+    sc = SVCR.get(rk, _BYT)
+    qk = {'obyvak': 'byt', 'jidelna': 'byt', 'ostatni': 'byt'}.get(rk, rk)
+    qs = [q for q in QA if q[0] == qk][:4]
+    faq = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (esc(q[1]), esc(q[2])) for q in qs)
+    body = SV_CSS + """<p class="crumb"><a href="/">Galerie</a> › <a href="/galerie/">Podle místností</a> › %(rn)s</p>
+<h1>%(h1)s</h1><p style="font-size:19px;max-width:820px">%(lead)s</p>
+<p class="svl"><a href="/%(svp)s/" style="font-weight:800;color:var(--or)">%(svt)s →</a> · <a href="/#%(slug)s" style="font-weight:800;color:var(--or)">Všech %(n)d s filtry podle stylu a barvy →</a></p>
+<div class="grid">%(grid)s</div>
+<p><a class="btn" href="/#%(slug)s">Zobrazit všechny (%(n)d) →</a> <a class="btn o" href="/#poptavka">Chci to taky u sebe</a></p>
+%(faqb)s""" % dict(rn=esc(R[rk][0]), h1=esc(h1), lead=esc(lead), svp=sc[3], svt=esc(sc[4]), slug=slug, n=len(xs), grid=''.join(card(x) for x in xs[:48]),
+                   faqb=('<article class="art sv"><h2>Časté otázky</h2><div class="faq">%s</div><p><a href="/poradna/">Celá poradna →</a></p></article>' % faq) if faq else '')
+    ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': h1, 'url': SITE + path, 'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(xs[:48]),
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': '%s/inspirace/%s/' % (SITE, x['slug']), 'name': x['t']} for i, x in enumerate(xs[:48])]}},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+              {'@type': 'ListItem', 'position': 1, 'name': 'Galerie', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Podle místností', 'item': SITE + '/galerie/'},
+              {'@type': 'ListItem', 'position': 3, 'name': R[rk][0]}]}]
+    cov = xs[0]['cover']
+    out[path] = page(path, '%s – inspirace a fotky | Plzeň, TOJAKO stavba' % h1.split(':')[0], ('%s %d inspirací.' % (lead.split('.')[0] + '.', len(xs)))[:160], body,
+                     img(cov, 1200) + '&h=630&fit=crop&fm=jpg', ld, alt=h1)
+    hubs.append('<a class="card" href="%s"><img src="%s" alt="%s" loading="lazy" width="400" height="300"><b>%s (%d)</b></a>' % (path, esc(img(cov, 500) + '&h=375&fit=crop'), esc(R[rk][0]), esc(R[rk][0]), len(xs)))
+out['/galerie/'] = page('/galerie/', 'Inspirace podle místností: koupelny, kuchyně, domy | TOJAKO stavba',
+                        '%d inspirací pro rekonstrukci a stavbu podle místností: koupelny, kuchyně, obýváky, ložnice, podkroví, domy a dřevostavby. Plzeň a Plzeňský kraj.' % len(items),
+                        '<p class="crumb"><a href="/">Galerie</a> › Podle místností</p><h1>Inspirace podle místností</h1><p style="font-size:19px">%d fotek a galerií pro rekonstrukci bytu, domu i novostavbu. Vyberte místnost, najděte, co se vám líbí, a postavíme vám to v Plzni a celém Plzeňském kraji.</p><div class="grid">%s</div>' % (len(items), ''.join(hubs)))
 
 # ------------------------------------------------------------------ zápis, úklid, sitemap
 MAN = '_pages.json'

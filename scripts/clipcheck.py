@@ -21,7 +21,7 @@ NEG = ['a photo of an abandoned ruined house', 'a photo of a derelict decaying b
  'a photo of a tropical villa with palm trees', 'a photo of an american suburban house', 'a photo of a big modern mansion in india',
  'a photo of a construction site', 'a close-up photo of a wall texture', 'a photo of a church', 'a photo of a hotel lobby',
  'a photo of a shop or restaurant', 'a photo of an office building', 'a photo of a barn or shed', 'a photo of an empty white wall',
- 'a photo of a dark gloomy room', 'a close-up of a building facade detail', 'a photo of a mediterranean villa', 'a photo of a luxury villa on a hillside', 'a photo of an apartment block', 'a photo of a ceiling', 'an abstract architectural detail', 'a photo of skylights seen from below', 'a photo of an empty unfurnished room', 'a photo of a hunting lodge with animal trophies', 'a photo of an american log cabin interior', 'a photo of a landscape without a house', 'a photo of a castle or historic building']
+ 'a photo of a dark gloomy room', 'a close-up of a building facade detail', 'a photo of a mediterranean villa', 'a photo of a luxury villa on a hillside', 'a photo of an apartment block', 'a photo of a log cabin', 'a close-up of wooden cladding', 'a photo of a roof detail against the sky', 'a photo of a desert house with cactus', 'a close-up photo of children toys', 'a photo of clothes hanging on a wall', 'a photo of a ceiling', 'an abstract architectural detail', 'a photo of skylights seen from below', 'a photo of an empty unfurnished room', 'a photo of a hunting lodge with animal trophies', 'a photo of an american log cabin interior', 'a photo of a landscape without a house', 'a photo of a castle or historic building']
 _M = None
 def _load():
     global _M
@@ -57,5 +57,6 @@ def check(img, room):
     # interier vs. exterier se musi shodovat (mistnost uvnitr interieru se splest muze, kuchyne s jidelnou je OK)
     ext = room in ('dum', 'drevostavba'); bext = sc['best'] in ('dum', 'drevostavba')
     ok = sc['neg'] < NEG_MAX and ext == bext
+    if room == 'podkrovi' and sc['best'] != 'podkrovi': ok = False  # podkroví musí být opravdu pod střechou
     if not ok: sc['why'] = 'clip'
     return ok, sc
