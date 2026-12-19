@@ -100,7 +100,7 @@
 "2026-12-17"
 ],
 "/galerie/": [
-"856033d8720e9467",
+"d2c8064d1451e502",
 "2026-12-19"
 ],
 "/galerie/detske-pokoje/": [
@@ -116,8 +116,8 @@
 "2026-12-17"
 ],
 "/galerie/jidelny/": [
-"570d7a4f61106481",
-"2026-12-17"
+"5ead686edf28c1f2",
+"2026-12-19"
 ],
 "/galerie/koupelny/": [
 "effb86b3b53499c3",
@@ -136,7 +136,7 @@
 "2026-12-17"
 ],
 "/galerie/podkrovi/": [
-"b4711a005b2f9590",
+"09e16f9a3128ab29",
 "2026-12-19"
 ],
 "/galerie/predsine/": [
@@ -144,7 +144,7 @@
 "2026-12-17"
 ],
 "/inspirace/": [
-"86525434fdc31f8b",
+"2c05128c4b688d85",
 "2026-12-19"
 ],
 "/inspirace/industrialni-detsky-pokoj-s-cistymi-stenami-36777929/": [
@@ -355,21 +355,37 @@
 "f54d792527f1f432",
 "2026-12-17"
 ],
+"/inspirace/japandi-jidelna-se-drevem-hj2iezwh1v/": [
+"562e95e1356ecb95",
+"2026-12-19"
+],
 "/inspirace/japandi-jidelna-se-drevem-jggpif-rt4/": [
-"d97e981388bcdfa6",
-"2026-12-17"
+"d7ef8c9eb4ef926a",
+"2026-12-19"
+],
+"/inspirace/japandi-jidelna-se-drevem-kyeqxy4def/": [
+"45fb9520430d28e4",
+"2026-12-19"
 ],
 "/inspirace/japandi-jidelna-se-drevem-nzgv4yq5fi/": [
-"685dc1cbdc6f3247",
-"2026-12-17"
+"5a21e4ac1c12d075",
+"2026-12-19"
+],
+"/inspirace/japandi-jidelna-se-drevem-uj8dikorkp/": [
+"0c62a9bbfdb9068d",
+"2026-12-19"
 ],
 "/inspirace/japandi-jidelna-se-drevem-uxlni53ved/": [
-"b62073292bf3979b",
-"2026-12-17"
+"66c0fd2aed0ca549",
+"2026-12-19"
 ],
 "/inspirace/japandi-jidelna-se-drevem-vttbvqvtjo/": [
-"1577ba95271c1588",
-"2026-12-17"
+"1278d5d1b4ed0ce7",
+"2026-12-19"
+],
+"/inspirace/japandi-jidelna-se-drevem-z7qw7c1l7p/": [
+"4d712039e3c74a67",
+"2026-12-19"
 ],
 "/inspirace/japandi-koupelna-s-kamenem-1507652313/": [
 "8e9f592d13b9d01e",
@@ -884,32 +900,36 @@
 "2026-12-17"
 ],
 "/inspirace/japandi-podkrovi-s-cistymi-stenami-4jjzdlartf/": [
-"8e246e30cb1cf1fc",
-"2026-12-17"
+"a2bc41ab4948c03d",
+"2026-12-19"
 ],
 "/inspirace/japandi-podkrovi-s-cistymi-stenami-6mrtgfadik/": [
-"39b852efd2d2695a",
-"2026-12-17"
+"e4682a2ed0a77a6c",
+"2026-12-19"
 ],
 "/inspirace/japandi-podkrovi-s-cistymi-stenami-rp0otfdvaa/": [
-"118a506ed59cb240",
-"2026-12-17"
+"cf3d2788a9a87ba6",
+"2026-12-19"
 ],
 "/inspirace/japandi-podkrovi-se-drevem-awp4lpvy6w/": [
-"0f5904bd95e0edbd",
-"2026-12-17"
+"cd538c4a89cfcdcf",
+"2026-12-19"
+],
+"/inspirace/japandi-podkrovi-se-drevem-k8wl83m48x/": [
+"352bb9871ea5999c",
+"2026-12-19"
 ],
 "/inspirace/japandi-podkrovi-se-drevem-qphpk6g9ni/": [
-"632043064ef476bb",
-"2026-12-17"
+"5b983cbba9b506ab",
+"2026-12-19"
 ],
 "/inspirace/japandi-podkrovi-se-drevem-te4ydsyztk/": [
-"6c6065358676c5c7",
-"2026-12-17"
+"ff695ec79feb5b16",
+"2026-12-19"
 ],
 "/inspirace/japandi-podkrovi-se-drevem-xidjyiib5z/": [
-"d95af7afcbbceff7",
-"2026-12-17"
+"d443fb5ad4c8bcc5",
+"2026-12-19"
 ],
 "/inspirace/japandi-predsin-a-pracovna-se-drevem-2ulnknihz0/": [
 "5e588163dce9131e",
@@ -2167,9 +2187,21 @@
 "d3807f9de0ea19cc",
 "2026-12-17"
 ],
+"/inspirace/moderni-jidelna-s-velkymi-okny-bpf47c1kt7/": [
+"7e1881cdd1e9bdd9",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-s-velkymi-okny-y8z3xx-iad/": [
+"2c45de43a8a865fb",
+"2026-12-19"
+],
 "/inspirace/moderni-jidelna-se-drevem-24461264/": [
 "a3c60989a37fd681",
 "2026-12-17"
+],
+"/inspirace/moderni-jidelna-se-drevem-4tycktvrjz/": [
+"56837235a61e52dc",
+"2026-12-19"
 ],
 "/inspirace/moderni-jidelna-se-drevem-57ygqzlnw0/": [
 "c588af4a86a40310",
@@ -2179,21 +2211,57 @@
 "90d3f05957f5c95f",
 "2026-12-17"
 ],
+"/inspirace/moderni-jidelna-se-drevem-aeydrloawx/": [
+"6a98a0f9664696d9",
+"2026-12-19"
+],
 "/inspirace/moderni-jidelna-se-drevem-b6kawr1i0i/": [
 "17d980339a4bc581",
 "2026-12-17"
+],
+"/inspirace/moderni-jidelna-se-drevem-bbd1vy3ecn/": [
+"d8ca29ae276ba756",
+"2026-12-19"
 ],
 "/inspirace/moderni-jidelna-se-drevem-bexwze4oky/": [
 "e722e9c0c2c4c49f",
 "2026-12-17"
 ],
+"/inspirace/moderni-jidelna-se-drevem-bvqldcmvsz/": [
+"1b854224e9ee89ee",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-dc8nc2qbfy/": [
+"8a3fafaa39206038",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-es8cz7rmbv/": [
+"1716c6604adcb9b4",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-f9gunon7nf/": [
+"30651d1e3de5458f",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-fe3kcmhb1o/": [
+"7d2876dd24b16bd7",
+"2026-12-19"
+],
 "/inspirace/moderni-jidelna-se-drevem-fkvny7l33s/": [
 "d1895ddc65a2336c",
 "2026-12-17"
 ],
+"/inspirace/moderni-jidelna-se-drevem-g57xgoic-e/": [
+"ad758dce8590114b",
+"2026-12-19"
+],
 "/inspirace/moderni-jidelna-se-drevem-ijrase4s-9/": [
 "e940f1818ff3f7f6",
 "2026-12-17"
+],
+"/inspirace/moderni-jidelna-se-drevem-ja24eu9rko/": [
+"15a129a57f8703c9",
+"2026-12-19"
 ],
 "/inspirace/moderni-jidelna-se-drevem-mf3bjqfzss/": [
 "c2b3ac0926dcd9c9",
@@ -2202,6 +2270,34 @@
 "/inspirace/moderni-jidelna-se-drevem-owkzazaxvw/": [
 "a915bbdd2a5dd03d",
 "2026-12-17"
+],
+"/inspirace/moderni-jidelna-se-drevem-rloffp9uhi/": [
+"6547cf8b8fb491b2",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-sbyfd-e-s2/": [
+"6c8964906efdacdc",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-sjm99iajww/": [
+"902caabc884bfefd",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-soi7fvfook/": [
+"4e96f92a48343f3d",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-tjbvwtw0kq/": [
+"139d2570b877784e",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-wmzpa3wsdk/": [
+"323a586e218064a1",
+"2026-12-19"
+],
+"/inspirace/moderni-jidelna-se-drevem-yitjwm777f/": [
+"47a82efba4b69236",
+"2026-12-19"
 ],
 "/inspirace/moderni-koupelna-s-kamenem-1696987007/": [
 "606b9bdb1d7a76c2",
@@ -3491,6 +3587,10 @@
 "d926f90a7b27e346",
 "2026-12-17"
 ],
+"/inspirace/rustikalni-jidelna-se-drevem-dclu7hswek/": [
+"2ddaa3d92f3cac58",
+"2026-12-19"
+],
 "/inspirace/rustikalni-koupelna-s-mramorem-39135391/": [
 "29f6a59a877d647c",
 "2026-12-17"
@@ -4664,8 +4764,8 @@
 "2026-12-17"
 ],
 "/styly/rustikalni/": [
-"d631cd0f4f0860f5",
-"2026-12-17"
+"25dbdd601563954f",
+"2026-12-19"
 ],
 "/styly/skandinavsky/": [
 "cca2d07e2d4d615b",
