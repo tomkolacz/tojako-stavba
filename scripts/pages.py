@@ -123,7 +123,7 @@ def price(g):
 
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var tjS=null;try{tjS=localStorage.getItem('tj_cookies')}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:tjS==='ano'?'granted':'denied'});gtag('js',new Date());gtag('config','%s');</script>
-<script src="/stavba-log.js?v=3" defer></script>""" % (GA, GA)
+<script src="/stavba-log.js?v=4" defer></script>""" % (GA, GA)
 
 CSS = """:root{--or:#f25c19;--ord:#c9450b;--ink:#1b1714;--mut:#6d6359;--line:#ebe4db;--sand:#f6f1ea;--dark:#17120e}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}
@@ -324,6 +324,9 @@ CAP = {'kuchyne': 15, 'koupelna': 15, 'dum': 8, 'drevostavba': 6, 'podkrovi': 4,
 INDEXED = set()
 for rk, n in CAP.items():
     INDEXED |= {x['slug'] for x in best(rk)[:n]}
+# 24. 12. 2026: Google po 17. 12. vyřadil většinu webu (Procházeno – neindexováno). Detaily inspirací jsou
+# stock fotky se šablonovým textem, proto všechny noindex; indexují se služby, galerie podle místností, poradna, ceník, články.
+INDEXED = set()
 TAK = {'f': 'Takovou', 'm': 'Takový', 'n': 'Takové'}
 # služba podle místnosti: (titulek, 4. pád do popisku, sloveso, stránka, text odkazu)
 _BYT = ('Rekonstrukce bytu Plzeň', 'Rekonstrukci bytu', 'uděláme', 'rekonstrukce-bytu-plzen', 'Rekonstrukce bytu v Plzni')

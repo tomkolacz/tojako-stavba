@@ -38,7 +38,11 @@
     if (/[?&](gclid|gbraid|wbraid)=/.test(location.search)) ref = 'google (reklama)';
     var dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobil' : (/iPad|Tablet/i.test(navigator.userAgent) ? 'tablet' : 'počítač');
     var first = ''; try { first = sessionStorage.getItem('tj_ref') === null ? '1' : ''; if (first) sessionStorage.setItem('tj_ref', ref); else ref = sessionStorage.getItem('tj_ref') || ''; } catch (e) { }
-    zapis('stranka', location.pathname, JSON.stringify({ z: ref || 'přímo', d: dev, n: first }));
+    // počítat jen skutečné lidi: až po interakci (scroll, klik, klávesa, dotyk) nebo po 5 s viditelné stránky
+    var det = JSON.stringify({ z: ref || 'přímo', d: dev, n: first }), hot = false, vis = 0, tmr;
+    var fire = function () { if (hot) return; hot = true; zapis('stranka', location.pathname, det); ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.removeEventListener(ev, fire, true); }); clearInterval(tmr); };
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, fire, { capture: true, passive: true }); });
+    tmr = setInterval(function () { if (document.visibilityState === 'visible') { vis++; if (vis >= 5) fire(); } }, 1000);
   } catch (e) { }
 
   // Chyby

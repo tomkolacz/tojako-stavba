@@ -197,7 +197,7 @@ function navst(){
   const S=by('stranka').map(x=>{let d={};try{d=JSON.parse(x.detail||'{}')}catch(e){};return Object.assign({},x,{z:d.z||'přímo',d:d.d||'?'})});
   const nv=new Set(S.map(x=>x.navstevnik)).size;
   const den=x=>new Date(x.created_at).toLocaleDateString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric'});
-  const m=new Map();S.forEach(x=>{const k=x.created_at.slice(0,10);const o=m.get(k)||{k,l:den(x),v:new Set(),n:0};o.v.add(x.navstevnik);o.n++;m.set(k,o)});
+  const m=new Map();S.forEach(x=>{const k=new Date(x.created_at).toLocaleDateString('sv-SE');const o=m.get(k)||{k,l:den(x),v:new Set(),n:0};o.v.add(x.navstevnik);o.n++;m.set(k,o)});
   const dny=[...m.values()].sort((a,b)=>a.k<b.k?1:-1);const mx=Math.max(1,...dny.map(o=>o.v.size));
   $('nDny').innerHTML='<p><b style="font-size:28px">'+nv+'</b> návštěv · <b>'+S.length+'</b> zobrazených stránek za období</p>'+(dny.length?'<table><tr><th>Den</th><th class="num">Návštěvy</th><th class="num">Stránky</th><th></th></tr>'+dny.map(o=>'<tr><td>'+esc(o.l)+'</td><td class="num">'+o.v.size+'</td><td class="num">'+o.n+'</td><td style="width:45%"><div style="height:10px;border-radius:5px;background:#f25c19;width:'+Math.round(o.v.size/mx*100)+'%"></div></td></tr>').join('')+'</table>':'<p class="muted">Zatím žádná data, měření běží od 17. 12. 2026.</p>');
   const prvni=new Map();S.slice().reverse().forEach(x=>{if(!prvni.has(x.navstevnik))prvni.set(x.navstevnik,x)});
