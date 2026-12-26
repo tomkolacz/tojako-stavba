@@ -459,6 +459,9 @@ def front(txt):
     return meta, m.group(2)
 
 
+# 26. 12. 2026 (Tom): automatické vydávání pozastaveno, dokud se web nevrátí do Googlu. Články s pozdějším datem čekají.
+# Obnovit: CLANKY_DO = None
+CLANKY_DO = dt.date(2026, 12, 26)
 arts = []
 cdir = os.path.join('content', 'clanky')
 for fn in sorted(os.listdir(cdir)) if os.path.isdir(cdir) else []:
@@ -470,7 +473,7 @@ for fn in sorted(os.listdir(cdir)) if os.path.isdir(cdir) else []:
         d = dt.date.fromisoformat(str(meta.get('date') or mm.group(1))[:10])
     except ValueError:
         continue
-    if d > TODAY:
+    if d > TODAY or (CLANKY_DO and d > CLANKY_DO):
         continue
     cov = meta.get('cover')
     arts.append(dict(slug=slugify(mm.group(2)), date=d, t=meta.get('title') or mm.group(2), desc=meta.get('description', ''),
@@ -567,14 +570,15 @@ if os.path.exists('realizace/realizace.json'):
     RL = json.load(open('realizace/realizace.json', encoding='utf-8'))
     blk = []
     for p in RL:
-        figs = ''.join('<figure><img src="/%s" alt="%s – %s, fotka %d" %s width="1600" height="1200"></figure>' % (
-            esc(f.lstrip('/')), esc(p['n']), esc(p.get('m', '')), i + 1, 'loading="lazy"' if (i or blk) else 'fetchpriority="high"') for i, f in enumerate(p['f']))
+        cap = p.get('c') or []
+        figs = ''.join('<figure><img src="/%s" alt="%s" %s width="1600" height="1200">%s</figure>' % (
+            esc(f.lstrip('/')), esc('%s – %s' % (p['n'], cap[i] if i < len(cap) else 'fotka %d' % (i + 1))), 'loading="lazy"' if (i or blk) else 'fetchpriority="high"', ('<figcaption>%s</figcaption>' % esc(cap[i])) if i < len(cap) else '') for i, f in enumerate(p['f']))
         blk.append('<h2>%s</h2><p class="meta">%s · %s</p>%s<div class="rlg">%s</div>' % (
             esc(p['n']), esc(p.get('t', '')), esc(p.get('m', '')), ('<p>%s</p>' % esc(p['d'])) if p.get('d') else '', figs))
     first = SITE + '/' + RL[0]['f'][0].lstrip('/')
     out['/realizace/'] = page('/realizace/', 'Stavby podle našich projektů: rodinné domy | TOJAKO stavba',
                               'Stavby podle našich projektů, jen skutečné fotky přímo ze stavby: %s. Stavby a rekonstrukce na klíč v Plzni a celém Plzeňském kraji. ☎ %s' % (', '.join(p['n'].replace('Rodinný dům ', '') for p in RL), TEL),
-                              '<style>.rlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0 34px}.rlg figure{margin:0}.rlg img{width:100%%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}</style>'
+                              '<style>.rlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0 34px}.rlg figure{margin:0}.rlg img{width:100%%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.rlg figcaption{font-size:14px;color:var(--mut);margin-top:6px}</style>'
                               '<p class="crumb"><a href="/">Galerie</a> › Stavby podle našich projektů</p><h1>Stavby podle našich projektů</h1><p>Rodinné domy podle projektů ateliéru TOJAKO, jen skutečné fotky přímo ze stavby. Žádné vizualizace.</p>%s'
                               '<p><a class="btn" href="/#poptavka">Chci podobný dům →</a> <a class="btn o" href="%s">☎ Zavolat %s</a></p>' % (''.join(blk), TELH, TEL),
                               first, None, 'website', 'Stavby podle našich projektů – %s' % RL[0]['n'])
@@ -593,6 +597,7 @@ SV_CSS = ('<style>.sv h2{margin-top:38px}.chk{list-style:none;padding:0}.chk li{
           '.stp{counter-reset:s;list-style:none;padding:0}.stp li{counter-increment:s;position:relative;padding:0 0 14px 46px}'
           '.stp li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}'
           '.stp em{display:block;color:var(--mut);font-style:normal;font-size:15px}'
+          '.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0}.own figure{margin:0}.own img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.own figcaption{font-size:14px;color:var(--mut);margin-top:6px}'
           '.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:800;font-size:18px}.faq details p{margin:8px 0 0}</style>')
 _used = {}
 for sv in SV:
@@ -614,7 +619,7 @@ for sv in SV:
 <h1>%(h1)s</h1>%(cov)s<p style="font-size:20px">%(lead)s</p>%(body)s
 <h2>Co pro vás uděláme</h2><ul class="chk">%(do)s</ul>
 <h2>Na co si dát pozor</h2><ul>%(tips)s</ul>
-<div class="svc"><b>Orientační ceník</b><ul>%(cen)s</ul><a href="/cenik/">Celý ceník →</a></div>
+%(sek)s%(foto)s<div class="svc"><b>Orientační ceník</b><ul>%(cen)s</ul><a href="/cenik/">Celý ceník →</a></div>
 <h2>Jak to probíhá</h2><ol class="stp">%(steps)s</ol>
 </article>
 <h2>Inspirace: %(rn)s</h2><div class="grid">%(grid)s</div><p><a class="btn o" href="/galerie/%(rf)s/">Všechny inspirace →</a></p>
@@ -623,9 +628,12 @@ for sv in SV:
 <a class="btn" href="/#poptavka">Chci nabídku →</a><a class="btn o" href="%(telh)s">☎ Zavolat %(tel)s</a><a class="btn o" href="https://wa.me/420774152624" rel="noopener">WhatsApp</a></div></article>""" % dict(
         h1=esc(sv['h1']), lead=esc(sv.get('lead', '')), body=''.join('<p>%s</p>' % esc(x) for x in sv.get('body', [])),
         cov=('<img src="%s" alt="%s" width="1200" height="675" fetchpriority="high" style="width:100%%;height:auto;aspect-ratio:16/9;object-fit:cover">' % (esc(img(cov, 1200) + '&h=675&fit=crop'), esc(sv['h1']))) if cov else '',
+        sek=''.join('<h2>%s</h2>%s' % (esc(a), ''.join('<p>%s</p>' % esc(x) for x in b)) for a, b in sv.get('sekce', [])),
+        foto=('<h2>Ze staveb podle našich projektů</h2><p>Skutečné fotky ze stavby domů, které navrhl ateliér TOJAKO.</p><div class="own">%s</div><p><a href="/realizace/">Všechny čtyři domy →</a></p>' % ''.join(
+            '<figure><img src="/%s" alt="%s" loading="lazy" width="1600" height="1200"><figcaption>%s</figcaption></figure>' % (esc(f), esc(c), esc(c)) for f, c in sv['foto'])) if sv.get('foto') else '',
         do=''.join('<li>%s</li>' % esc(x) for x in sv.get('do', [])), tips=''.join('<li>%s</li>' % esc(x) for x in sv.get('tips', [])),
         cen=''.join(cens), steps=''.join('<li><b>%s</b><br>%s<em>%s</em></li>' % (esc(a), esc(b), esc(c)) for a, b, c in STEPS),
-        rn=esc(R[r][0]), rf=R[r][3], grid=''.join(card(x) for x in pick),
+        rn=esc(R[r][0]), rf=R[r][3], grid=''.join(card(x) for x in pick[:6]),
         faq=''.join('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in faq), telh=TELH, tel=TEL)
     ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
               {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},

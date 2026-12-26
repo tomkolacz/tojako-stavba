@@ -15,7 +15,7 @@
   "lead": "Novou kuchyň neřešíte jen výběrem linky. Než přijde truhlář, musí být hotové rozvody, zásuvky na správných místech, rovná zeď pro zástěnu a podlaha. Tohle všechno uděláme my, jedna parta od bourání po úklid.",
   "body": [
    "Pracujeme v Plzni a v celém Plzeňském kraji, od Rokycan po Klatovy a Domažlice. Sídlíme v Líních, takže jsme na stavbě rychle a máme ji pod dohledem.",
-   "Nejčastěji přestavujeme kuchyně v panelácích na Lochotíně, Slovanech nebo Borech, kde se ruší stará linka s umakartovým jádrem, a kuchyně v rodinných domech, které se propojují s obývákem."
+   "Přestavujeme kuchyně v panelácích, kde se s linkou často ruší i umakartové jádro, i kuchyně v rodinných domech, které se propojují s obývákem."
   ],
   "do": [
    "Vybourání staré linky, obkladů a podlahy",
@@ -42,6 +42,28 @@
    [
     "Kolik stojí zaměření?",
     "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ],
+  "sekce": [
+   [
+    "V jakém pořadí kuchyň vzniká",
+    [
+     "Nejdřív musí být hotový výkres linky, teprve potom se seká do zdí. Podle výkresu se určí výška a poloha zásuvek, přívod vody a odpad pro dřez a myčku, přívod pro varnou desku a místo pro odtah digestoře. Když se to udělá obráceně, zásuvka skončí za troubou a myčka nejde dorazit ke zdi.",
+     "Po rozvodech přijdou omítky a vyrovnání stěn, potom podlaha a malba. Linka se montuje až do hotové místnosti a obklad za ní se dělá podle skutečné výšky pracovní desky. Truhlář proto měří dvakrát: poprvé kvůli návrhu, podruhé po omítkách, kdy už se rozměry nezmění."
+    ]
+   ],
+   [
+    "Kuchyň v paneláku a kuchyň v domě",
+    [
+     "V paneláku rozhodují stoupačky a nosné stěny. Dřez se dá posunout jen tak daleko, aby měl odpad dostatečný spád, a do nosného panelu se nesmí sekat drážky bez posouzení statikem. Digestoř navíc většinou nejde připojit na společné větrání domu, proto se často volí recirkulace s uhlíkovým filtrem.",
+     "V rodinném domě je volnost větší. Odtah může vést přes fasádu, odpad podlahou a příčka do obýváku se často dá odstranit. Předtím je ale potřeba zjistit, jestli nenese strop. U starších domů počítejte i s tím, že podlaha a stěny nebudou v rovině."
+    ]
+   ],
+   [
+    "Co si připravit před zaměřením",
+    [
+     "Pomůže fotka dnešní kuchyně ze všech stran, přibližné rozměry a seznam spotřebičů, které chcete. Důležité je vědět, jestli bude varná deska indukční a kolik fází máte v bytě, protože silnější deska může znamenat úpravu jističe a nový přívod. Zbytek změříme a prověříme na místě."
+    ]
    ]
   ]
  },
@@ -88,6 +110,39 @@
    [
     "Kolik stojí zaměření?",
     "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ],
+  "sekce": [
+   [
+    "Co je pod obkladem",
+    [
+     "Obklad ani spára samy vodu nezadrží. Těsnost dělá hydroizolační stěrka pod nimi, vytažená na stěny kolem sprchy a vany, s páskou v rozích a manžetami kolem trubek. Nanáší se ve dvou vrstvách a každá musí vyschnout. Tohle je krok, na který se u rychlých rekonstrukcí nejčastěji spěchá a který se pak nejhůř opravuje, protože se musí vybourat hotový obklad.",
+     "Stejně důležitý je podklad. Stěna se před velkým formátem rovná, stará malba a prach musí pryč a savý povrch se penetruje. Teprve potom přijde lepidlo."
+    ]
+   ],
+   [
+    "Malá koupelna v paneláku",
+    [
+     "Jádro v paneláku mívá jen několik metrů čtverečních, takže rozhodují centimetry. Místo přinese závěsné WC s nádržkou v předstěně, sprcha místo vany, posuvné dveře nebo dveře otočené ven a zrcadlo přes celou šířku umyvadla. Pračka se vejde do výklenku na výšku pod skříňku.",
+     "Sprcha úplně bez prahu jde v paneláku udělat jen tam, kde je pod podlahou místo na odpad a spád. Když není, použije se nízká vanička nebo mírně zvýšená podlaha. Řekneme vám to při zaměření, ne až po vybourání."
+    ]
+   ],
+   [
+    "Koupelna v rodinném domě",
+    [
+     "V domě bývá víc místa i možností, kudy vést odpad. Vyplatí se myslet na podlahové topení, okno nebo řízené větrání a na to, kdo bude koupelnu používat za dvacet let. Výztuha ve stěně pro pozdější madlo a sprcha bez prahu stojí při stavbě málo, dodatečně hodně.",
+     "V patře staršího domu je potřeba prověřit strop. Dřevěný trámový strop se pod dlažbou nesmí prohýbat, jinak popraskají spáry, a někdy se proto nejdřív zpevňuje."
+    ]
+   ]
+  ],
+  "foto": [
+   [
+    "realizace/img/vodnany-6.webp",
+    "Vodňany: smyčky podlahového topení před zalitím potěrem"
+   ],
+   [
+    "realizace/img/vodnany-5.webp",
+    "Vodňany: koupelna těsně před dokončením"
    ]
   ]
  },
@@ -140,6 +195,29 @@
     "Kolik stojí zaměření?",
     "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
    ]
+  ],
+  "sekce": [
+   [
+    "Proč se umakartové jádro mění celé",
+    [
+     "Původní jádra jsou lehké panely s umakartovým povrchem. Obklad se na ně lepí špatně, zvuk projde bez odporu a vlhkost se drží v dutinách. Přelepit je novým povrchem jde, ale rozvody za nimi zůstanou staré. Proto dává smysl jádro odstranit celé a začít od holé podlahy a stropu.",
+     "Nové příčky se staví z lehkých tvárnic nebo ze sádrokartonu do vlhka. Tvárnice dobře nesou obklad a skříňky, sádrokarton je tenčí a lehčí a rozvody se v něm vedou bez sekání. Podle domu a dispozice vám řekneme, co se hodí víc."
+    ]
+   ],
+   [
+    "Stoupačky a domluva s domem",
+    [
+     "Stoupací potrubí je obvykle společná část domu, takže o jeho výměně nerozhodujete sami. Před začátkem se proto zeptejte SVJ nebo družstva, jestli výměnu neplánuje, kdo ji platí a jak se odstavuje voda. Když má dům stoupačky vyměnit za rok, vyplatí se termíny spojit.",
+     "Dům bude chtít vědět i termín, hlučné dny a kudy se povezou sutiny. Výtah a chodby se zakrývají a suť se odváží průběžně, aby nezůstávala před domem."
+    ]
+   ],
+   [
+    "Co se dá změnit na dispozici",
+    [
+     "Nové příčky nemusí stát tam, kde stály staré. Časté úpravy jsou spojení koupelny s WC, větší sprcha místo vany, výklenek pro pračku nebo posunuté dveře do kuchyně. Hranicí je poloha stoupaček a spád odpadu: WC má zůstat co nejblíž u šachty, umyvadlo a sprcha se posouvají snáz.",
+     "Myslete i na revizní dvířka k uzávěrům a vodoměrům. Musí zůstat přístupná, dají se ale schovat za obklad na magnetech."
+    ]
+   ]
   ]
  },
  {
@@ -187,6 +265,29 @@
     "Kolik stojí zaměření?",
     "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
    ]
+  ],
+  "sekce": [
+   [
+    "Co zjistit, než se začne bourat",
+    [
+     "U bytu nejdřív prověříme, které stěny jsou nosné, v jakém stavu je elektroinstalace, kudy vedou stoupačky a co je pod podlahou. V panelovém domě je nosných stěn hodně a otvor v nich vyžaduje statika a souhlas domu. V cihlovém domě se častěji řeší nerovné stropy, staré omítky a dřevěné podlahy na násypu.",
+     "Tyhle věci rozhodují o ceně víc než výběr podlahy. Proto dáváme přesnou nabídku až po zaměření, ne podle počtu metrů."
+    ]
+   ],
+   [
+    "Proč záleží na pořadí prací",
+    [
+     "Nejdřív jde všechno prašné a mokré: bourání, drážky pro rozvody, příčky, omítky a potěry. Potěr a omítka musí vyschnout, než přijde podlaha, a spěch se tu nevyplácí, protože vlhkost uzavřená pod vinylem nebo dřevem podlahu zničí. Potom následuje koupelna, malby, podlahy, dveře a nakonec kuchyňská linka.",
+     "Věci s dlouhou dodací lhůtou se objednávají hned na začátku. Typicky jsou to dveře se zárubněmi, linka na míru a některé obklady. Když se to nestihne, hotový byt čeká na jedny dveře."
+    ]
+   ],
+   [
+    "Bydlet v bytě, nebo se vystěhovat",
+    [
+     "Když se dělá celý byt najednou, je lepší v něm nebydlet. Několik týdnů nebude voda, koupelna ani kuchyň a prach se dostane všude. Po částech to jde, například nejdřív koupelna s jádrem a za rok kuchyň s podlahami. Rozvody je ale rozumné naplánovat hned pro celý byt, aby se do hotového znovu nesekalo.",
+     "Do rozpočtu si nechte rezervu. Ve starším bytě se po odkrytí stěn a podlah téměř vždy něco objeví a je klidnější s tím počítat předem."
+    ]
+   ]
   ]
  },
  {
@@ -232,6 +333,39 @@
     "Kolik stojí zaměření?",
     "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
    ]
+  ],
+  "sekce": [
+   [
+    "Čím začít: krov, výška a strop",
+    [
+     "První otázka je, jestli se pod střechou dá pohodlně stát. Místo ubere zateplení, záklop i nová podlaha, takže výška naměřená na holé půdě není výška hotového pokoje. Druhá otázka je krov: jestli je suchý, bez škůdců a jestli některé vzpěry nestojí uprostřed budoucí místnosti.",
+     "Třetí je strop pod půdou. U starších domů byl navržený jen na odložené věci, ne na obytnou místnost s příčkami a koupelnou. Únosnost posoudí statik a teprve podle něj se navrhne podlaha."
+    ]
+   ],
+   [
+    "Zateplení a letní horko",
+    [
+     "V podkroví se řeší dvě věci najednou, zima a léto. Izolace mezi krokvemi sama nestačí, protože dřevo vede teplo víc než izolace, a proto se přidává druhá vrstva pod krokvemi. Z vnitřní strany přijde parozábrana s přelepenými spoji a utěsněnými prostupy.",
+     "Proti přehřívání pomáhá těžší izolace, větraná mezera pod krytinou a hlavně stínění střešních oken zvenku. Vnitřní roleta zastaví světlo, ale teplo už je v místnosti."
+    ]
+   ],
+   [
+    "Světlo, schody a koupelna",
+    [
+     "Střešní okno dá víc světla a nemění tvar střechy. Vikýř přidá i místo, kde se dá stát, je ale dražší a mění vzhled domu, takže se povoluje. Schody zaberou místo dole i nahoře a vyplatí se je navrhnout jako první, ne až zbyde kout.",
+     "Koupelna má být pokud možno nad koupelnou v přízemí, aby odpad vedl rovně dolů. Šikmina se hodí nad vanu nebo za WC, sprcha potřebuje plnou výšku."
+    ]
+   ]
+  ],
+  "foto": [
+   [
+    "realizace/img/vodnany-3.webp",
+    "Vodňany: vikýř s velkým oknem dal podkroví světlo i výšku"
+   ],
+   [
+    "realizace/img/vodnany-4.webp",
+    "Vodňany: pokoj pod střechou po omítkách a malbě"
+   ]
   ]
  },
  {
@@ -276,6 +410,46 @@
     "Kolik stojí zaměření?",
     "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
    ]
+  ],
+  "sekce": [
+   [
+    "Rekonstrukce, nebo nový dům",
+    [
+     "U starého domu rozhodují základy, vlhkost, stropy a krov. Když jsou v pořádku, rekonstrukce má smysl a dům si nechá svůj charakter i místo v ulici. Když je potřeba podchytit základy, vyměnit stropy i střechu, bývá nový dům levnější a předvídatelnější. Poznat se to dá sondami ještě předtím, než utratíte peníze za projekt.",
+     "Ateliér TOJAKO umí obojí porovnat na jednom pozemku: co jde udělat se stávajícím domem, co dovolí územní plán a kolik zhruba stojí každá cesta."
+    ]
+   ],
+   [
+    "Jak jde stavba za sebou",
+    [
+     "Začíná se zemními pracemi, základy a ležatou kanalizací. Prostupy pro vodu, elektřinu a odpad musí být v základové desce na správném místě, protože později se posunují těžko. Potom rostou stěny, strop, krov a střecha. Jakmile je dům zavřený okny, začnou rozvody, omítky, potěry a zateplení.",
+     "Nejvíc chyb vzniká na přechodech mezi řemesly: kde se okno potkává se zateplením, parozábrana se stěnou nebo terasa s prahem. Proto dává smysl, když má projekt i stavbu na starosti jeden tým a architekt na stavbu jezdí."
+    ]
+   ],
+   [
+    "Zděný dům, nebo dřevostavba",
+    [
+     "Zděný dům akumuluje teplo a snáz odpustí pozdější zásahy. Dřevostavba je rychlejší, má tenčí stěny při stejném zateplení a méně mokrých procesů, ale vyžaduje přesnost a dobře utěsněnou obálku. Obojí se dá postavit úsporně. Rozhoduje spíš pozemek, termín a to, jak chcete v domě žít."
+    ]
+   ]
+  ],
+  "foto": [
+   [
+    "realizace/img/chlum-6.webp",
+    "Plzeň, Chlum: základy z betonových tvárnic a rozvody pod budoucí deskou"
+   ],
+   [
+    "realizace/img/dobrany-1.webp",
+    "Dobřany: hotová hrubá stavba z pórobetonu s pultovou střechou"
+   ],
+   [
+    "realizace/img/hradek-5.webp",
+    "Hrádek u Rokycan: dřevěný krov z vazníků před položením krytiny"
+   ],
+   [
+    "realizace/img/hradek-3.webp",
+    "Hrádek u Rokycan: krbová vložka v domě před dokončením"
+   ]
   ]
  },
  {
@@ -318,6 +492,35 @@
    [
     "Kolik stojí zaměření?",
     "1 990 Kč do 30 minut od Líní, dál 2 490 Kč. Při podpisu smlouvy ho odečteme z ceny."
+   ]
+  ],
+  "sekce": [
+   [
+    "Podklad rozhoduje víc než dlaždice",
+    [
+     "Dlaždice kopíruje to, co je pod ní. Na křivé stěně vzniknou schůdky mezi obklady a na měkké podlaze popraskají spáry. Před lepením proto kontrolujeme rovinu latí, vlhkost potěru a soudržnost starých omítek. Na starý obklad se někdy dá lepit přímo, jen když pevně drží a unese další vrstvu.",
+     "Dilatační spáry z potěru se musí propsat i do dlažby. U podlahového topení a velkých ploch to platí dvojnásob, protože se podlaha teplem hýbe."
+    ]
+   ],
+   [
+    "Kladečský plán: kde začít a kde řezat",
+    [
+     "Před prvním obkladem se rozmyslí, kam vyjdou řezy. Celý kus patří tam, kam se díváte ode dveří, úzké proužky do rohu nejsou hezké a špatně drží. Baterie a zásuvky vypadají nejlíp na středu dlaždice nebo přesně na spáře, a to se musí vědět už při rozvodech.",
+     "Z plánu vychází i množství materiálu. Na prořez se obvykle přidává zhruba desetina, u velkých formátů a šikmého kladení víc. Pár kusů si nechte doma na pozdější opravu, stejný odstín už za několik let nemusí být."
+    ]
+   ],
+   [
+    "Spáry, rohy a venkovní dlažba",
+    [
+     "V rozích a kolem vany se nespáruje cementem, ale pružným tmelem, protože se tam stěny a vana hýbou. Tmel je potřeba po letech obnovit, je to běžná údržba. Rohy obkladu se řeší lištou, nebo zabroušením hran na pokos, které je hezčí, ale náchylnější na odštípnutí.",
+     "Na terase rozhoduje mráz a voda. Dlažba musí být mrazuvzdorná a neklouzavá, podklad ve spádu od domu a voda musí mít kam odtéct. Kde to jde, je klidnějším řešením dlažba na terčích, pod kterou voda volně odteče."
+    ]
+   ]
+  ],
+  "foto": [
+   [
+    "realizace/img/vodnany-5.webp",
+    "Vodňany: obklad kolem vany a umyvadla"
    ]
   ]
  }
