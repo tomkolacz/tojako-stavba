@@ -697,10 +697,10 @@ for fn in sorted(os.listdir(_TD)) if os.path.isdir(_TD) else []:
         continue
     for k in ('title', 'desc', 'lead', 'hfot'):
         t[k] = t[k].replace('{N1}', str(len(t['fotky']) - 1)).replace('{N}', str(len(t['fotky'])))
-    path = '/galerie/koupelny/%s/' % t['slug']
+    path = '/galerie/%s/%s/' % (t.get('mistnost', 'koupelny'), t['slug'])
     TEMATA.append((path, t))
-    cta = """<div class="cta"><h2 style="margin-top:0">Chcete to pro svůj byt?</h2><p>Pošlete nám pár fotek dnešního jádra. Do 48 hodin zavoláme, přesnou cenu dáme po zaměření. Pracujeme v Plzni a celém Plzeňském kraji.</p>
-<a class="btn" href="/#poptavka">Poslat fotky →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div>""" % (TELH, TEL)
+    cta = """<div class="cta"><h2 style="margin-top:0">Chcete to u sebe?</h2><p>%s Do 48 hodin zavoláme, přesnou cenu dáme po zaměření. Pracujeme v Plzni a celém Plzeňském kraji.</p>
+<a class="btn" href="/#poptavka">Poslat fotky →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div>""" % (t.get('vyzva', 'Pošlete nám pár fotek dnešního jádra.'), TELH, TEL)
     og = t['fotky'][0]['id']
     out[path] = page(path, t['title'], t['desc'], SV_CSS + temata.stranka(t, _foto, cta, bool(os.environ.get('NAHLED'))), img(og, 1200) + '&h=630&fit=crop&fm=jpg',
                      [{'@context': 'https://schema.org', '@type': 'Article', 'headline': t['h1'], 'description': t['desc'], 'inLanguage': 'cs', 'mainEntityOfPage': SITE + path, 'image': img(og, 1200),

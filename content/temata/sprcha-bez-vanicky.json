@@ -1,0 +1,459 @@
+{
+ "odkaz_z": [
+  "/koupelny-plzen/",
+  "/obklady-dlazby-plzen/"
+ ],
+ "mistnost": "koupelny",
+ "slug": "sprcha-bez-vanicky",
+ "kratce": "Sprcha bez vaničky",
+ "title": "Sprcha bez vaničky: rozměry, 2 půdorysy a rozpočet | TOJAKO stavba",
+ "desc": "Kolik místa potřebuje sprcha bez vaničky, kam se žlabem a jak vysoká musí být podlaha. Dva půdorysy koupelny 2,00 × 2,60 m, {N} fotek a rozpočet.",
+ "h1": "Sprcha bez vaničky: kolik místa a jakou podlahu potřebuje",
+ "lead": "Vypadá jednoduše, ale rozhoduje o ní to, co je pod dlažbou. Ukážeme vám dvě koupelny s rozměry, řez podlahou po centimetrech a {N} fotek, na kterých je vidět, co funguje.",
+ "hvar": "Stejná koupelna, dvě sprchy",
+ "uvar": [
+  "Místnost má 2,00 × 2,60 m, tedy běžnou koupelnu v rodinném domě nebo v cihlovém bytě. V obou variantách jde dlažba do sprchy bez schodu."
+ ],
+ "varianty": [
+  {
+   "n": "Varianta A: sprcha přes celou šířku",
+   "pro": "Když chcete sprchu co největší a pračka může být jinde.",
+   "alt": "Půdorys koupelny 2,00 × 2,60 m se sprchou bez vaničky přes celou šířku místnosti",
+   "a": 2.0,
+   "b": 2.6,
+   "vybaveni": [
+    {
+     "k": "sprcha",
+     "x": 0,
+     "y": 0,
+     "w": 2.0,
+     "h": 0.95,
+     "t": "sprcha 200 × 95",
+     "zlab": "h",
+     "sklo": [
+      [
+       0,
+       0.95,
+       1.2,
+       "v"
+      ]
+     ]
+    },
+    {
+     "k": "umyvadlo",
+     "x": 0,
+     "y": 1.35,
+     "w": 0.46,
+     "h": 1.0,
+     "t": "umyv.|100"
+    },
+    {
+     "k": "wc",
+     "x": 1.47,
+     "y": 1.55,
+     "w": 0.53,
+     "h": 0.36,
+     "r": "p",
+     "t": "WC"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 0.65,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     1.2,
+     -0.26
+    ],
+    [
+     1.2,
+     2.0,
+     -0.26
+    ],
+    [
+     0.46,
+     1.47,
+     2.12
+    ]
+   ],
+   "text": [
+    "Celý konec místnosti je sprcha. Stačí jedno pevné sklo široké 120 cm a vedle něj zůstane 80 cm na vstup. Nejsou tu dvířka, těsnění ani kolejničky, které by se musely čistit.",
+    "Žlab je u zadní stěny, takže voda teče od vstupu pryč. Umyvadlo a WC stojí proti sobě a mezi nimi je metr volného místa."
+   ],
+   "polozky": [
+    [
+     "Vybourání staré koupelny",
+     null,
+     "komplet",
+     22000,
+     38000
+    ],
+    [
+     "Odvoz suti",
+     null,
+     "kontejner",
+     6000,
+     9000
+    ],
+    [
+     "Rozvody vody a odpadů",
+     null,
+     "komplet",
+     35000,
+     45000
+    ],
+    [
+     "Elektro, světla, ventilátor",
+     null,
+     "komplet",
+     14000,
+     24000
+    ],
+    [
+     "Hydroizolace",
+     13.4,
+     "m²",
+     650,
+     950
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     27.5,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Podlahové topení",
+     4.0,
+     "m²",
+     1400,
+     1900
+    ],
+    [
+     "Sprchové sklo, žlab, baterie",
+     null,
+     "komplet",
+     26000,
+     46000
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umyvadlo 100, skříňka, zrcadlo",
+     null,
+     "sada",
+     18000,
+     38000
+    ],
+    [
+     "Montáž sanity",
+     null,
+     "komplet",
+     12000,
+     18000
+    ],
+    [
+     "Malba, silikony, úklid",
+     null,
+     "komplet",
+     5000,
+     9000
+    ]
+   ]
+  },
+  {
+   "n": "Varianta B: sprchový kout v rohu",
+   "pro": "Když chcete v koupelně ještě skříň nebo pračku.",
+   "alt": "Půdorys koupelny 2,00 × 2,60 m se sprchou bez vaničky v rohu a skříní na pračku",
+   "a": 2.0,
+   "b": 2.6,
+   "vybaveni": [
+    {
+     "k": "sprcha",
+     "x": 0,
+     "y": 0,
+     "w": 0.9,
+     "h": 1.2,
+     "t": "sprcha|90 × 120",
+     "zlab": "h",
+     "sklo": [
+      "p"
+     ]
+    },
+    {
+     "k": "umyvadlo",
+     "x": 1.05,
+     "y": 0,
+     "w": 0.8,
+     "h": 0.46,
+     "t": "umyv. 80"
+    },
+    {
+     "k": "wc",
+     "x": 1.47,
+     "y": 1.3,
+     "w": 0.53,
+     "h": 0.36,
+     "r": "p",
+     "t": "WC"
+    },
+    {
+     "k": "pracka",
+     "x": 0,
+     "y": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "t": "pračka|60"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 0.9,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     2.0,
+     -0.26
+    ]
+   ],
+   "kotyv": [
+    [
+     1.2,
+     2.0,
+     0.25
+    ]
+   ],
+   "text": [
+    "Sprcha se zmenší na 90 × 120 cm a vchází se do ní zboku, z volného prostoru za sklem. Do rohu u dveří se vejde pračka se skříní nahoře.",
+    "Kout má jen jedno sklo. Vstup je široký 80 cm, takže projdete i s dítětem v náručí."
+   ],
+   "polozky": [
+    [
+     "Vybourání staré koupelny",
+     null,
+     "komplet",
+     22000,
+     38000
+    ],
+    [
+     "Odvoz suti",
+     null,
+     "kontejner",
+     6000,
+     9000
+    ],
+    [
+     "Rozvody vody a odpadů",
+     null,
+     "komplet",
+     35000,
+     45000
+    ],
+    [
+     "Elektro, světla, ventilátor",
+     null,
+     "komplet",
+     14000,
+     24000
+    ],
+    [
+     "Hydroizolace",
+     9.6,
+     "m²",
+     650,
+     950
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     27.5,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Podlahové topení",
+     4.0,
+     "m²",
+     1400,
+     1900
+    ],
+    [
+     "Sprchové sklo, žlab, baterie",
+     null,
+     "komplet",
+     22000,
+     40000
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umyvadlo 80, skříňka, zrcadlo",
+     null,
+     "sada",
+     14000,
+     32000
+    ],
+    [
+     "Montáž sanity",
+     null,
+     "komplet",
+     12000,
+     18000
+    ],
+    [
+     "Malba, silikony, úklid",
+     null,
+     "komplet",
+     5000,
+     9000
+    ]
+   ]
+  }
+ ],
+ "porovnani": [
+  [
+   "",
+   "Varianta A",
+   "Varianta B"
+  ],
+  [
+   "Plocha sprchy",
+   "1,9 m²",
+   "1,1 m²"
+  ],
+  [
+   "Délka skla",
+   "120 cm",
+   "120 cm"
+  ],
+  [
+   "Vstup",
+   "80 cm, bez dveří",
+   "80 cm, bez dveří"
+  ],
+  [
+   "Místo na pračku",
+   "ne",
+   "ano, se skříní nahoře"
+  ],
+  [
+   "Kam stříká voda",
+   "zůstane za sklem",
+   "občas i na podlahu za vstupem"
+  ]
+ ],
+ "hfot": "Dalších {N1} fotek a čeho si na nich všimnout",
+ "ufot": [
+  "Nejsou to naše realizace, ale inspirace od fotografů z Unsplash a Pexels. Vybrali jsme ty, kde je dobře vidět žlab, sklo nebo přechod dlažby."
+ ],
+ "fotky": [
+  {
+   "id": "DH4NN9HkSmM",
+   "n": "Stejná dlažba až pod sprchu",
+   "alt": "Šedá koupelna s jedním sklem a sprchou bez vaničky",
+   "t": "Sklo drží dole v úzkém profilu a podlaha pokračuje bez schodu. Přesně takhle funguje naše varianta A, jen sklo tu stojí dál od stěny."
+  },
+  {
+   "id": "rDSwQ_6XFUs",
+   "n": "Mozaika kvůli spádu",
+   "alt": "Sprcha s mozaikovou podlahou a dlouhým nerezovým žlabem",
+   "t": "Malé kousky mozaiky se spádu přizpůsobí snáz než velká dlaždice a pod nohama méně kloužou. Všimněte si dlouhého žlabu, voda k němu teče jedním směrem."
+  },
+  {
+   "id": "6284231",
+   "n": "Sprcha schovaná za skříní",
+   "alt": "Dřevěná vysoká skříň oddělující umyvadlo od sprchy",
+   "t": "Místo druhého skla stojí mezi umyvadlem a sprchou skříň na výšku. Do její boční stěny ze strany sprchy patří obklad a izolace, ne jen lakovaná deska."
+  },
+  {
+   "id": "34000143",
+   "n": "Jiný obklad jen ve sprše",
+   "alt": "Koupelna s dřevěným dekorem ve sprše a šedým obkladem jinde",
+   "t": "Dekor dřeva označí, kde je sprcha, a sklo může zůstat čiré. Je to dlažba, ne dřevo, a spáry se udržují jako všude jinde."
+  },
+  {
+   "id": "JAW8aK3ImD8",
+   "n": "Bodová vpusť uprostřed",
+   "alt": "Bílá sprcha s drobnou dlažbou a čtvercovou vpustí",
+   "t": "Vpusť uprostřed znamená spád ze čtyř stran. S drobnou dlažbou to jde hezky, s velkým formátem by se dlaždice musely řezat do trojúhelníků."
+  },
+  {
+   "id": "sAjlPnz0QL4",
+   "n": "Zasklený kout až ke stropu",
+   "alt": "Velká koupelna s celoskleněným sprchovým koutem",
+   "t": "Když nechcete, aby pára šla do místnosti, zasklete kout nahoru až ke stropu. Potom ale potřebuje vlastní odtah přímo nad sprchou."
+  },
+  {
+   "id": "1603825491103-bd638b1873b0",
+   "n": "Tmavé sklo jako příčka",
+   "alt": "Koupelna s kouřovým sklem a světlem v podhledu",
+   "t": "Kouřové sklo schová baterii i lahvičky a kapky na něm nejsou tolik vidět. Do malé koupelny bez okna ho raději nedávejte, vezme světlo."
+  },
+  {
+   "id": "11076068",
+   "n": "Úzká sprcha s jedním sklem",
+   "alt": "Sprcha se vzorovaným obkladem a světelnou linkou u stropu",
+   "t": "Světlo v drážce u stropu svítí po obkladu dolů a ukáže každou nerovnost. Pokud ho chcete, řekněte to obkladači předem."
+  }
+ ],
+ "hroz": "Co stojí koupelna s takovou sprchou",
+ "uroz": [
+  "Počítáme celou rekonstrukci místnosti 2,00 × 2,60 m s obkladem až ke stropu ve výšce 2,60 m. Jednotkové ceny jsou z našeho <a href=\"/cenik/\">orientačního ceníku</a>, sanita je odhad střední třídy.",
+  "Pračka a skříň nad ní v ceně nejsou. Rozdíl mezi variantami je malý, protože nejvíc stojí obklady a rozvody, a ty jsou skoro stejné."
+ ],
+ "sekce": [
+  [
+   "Kolik centimetrů musí být v podlaze",
+   [
+    "Od hotové dlažby dolů počítejte zhruba takto: dlažba s lepidlem 1,5 až 2 cm, hydroizolace pár milimetrů, potěr ve spádu a pod ním sifon žlabu. Nízké sifony mají stavební výšku přibližně 6 až 10 cm. Dohromady tedy vychází asi 9 až 13 cm od nosné desky.",
+    "V novostavbě s tím není potíž, jen to musí být v projektu. V domě s dřevěným stropem se to řeší mezi trámy a v paneláku se podlaha často musí zvednout. O panelu píšeme zvlášť na stránce <a href=\"/galerie/koupelny/mala-koupelna-v-panelaku/\">malá koupelna v paneláku</a>."
+   ]
+  ],
+  [
+   "Kam dát žlab a jaký spád",
+   [
+    "Spád bývá kolem 2 %, tedy 2 cm na metr. Žlab u stěny je nejjednodušší: celá podlaha sprchy se kloní jedním směrem a jde použít i velká dlaždice. Žlab u vstupu vodu zachytí dřív, než uteče do místnosti, ale podlaha se pak kloní směrem k vám.",
+    "Kde se sejde spád se zbytkem podlahy, vznikne hrana. Hezky vyřešená je tehdy, když leží přesně pod sklem."
+   ]
+  ],
+  [
+   "Kdy sprchu bez vaničky raději nedělat",
+   [
+    "Když pod podlahou není místo a zvednutí celé koupelny by udělalo schod do chodby. Když sprchu používá někdo, komu vadí průvan, protože otevřený kout je chladnější. A když je na sklo a vstup dohromady méně než zhruba 160 cm délky. V těch případech je poctivější nízká vanička a posuvné dveře."
+   ]
+  ]
+ ],
+ "faq": [
+  [
+   "Jaký je nejmenší rozměr sprchy bez vaničky?",
+   "Pohodlná šířka je 90 cm. Na délku počítejte 120 cm s jedním sklem, když je vstup zboku, a kolem 160 až 200 cm, když se vchází vedle skla."
+  ],
+  [
+   "Nestříká voda ven?",
+   "Část kapek ven vždycky vyletí. Pomůže sklo dlouhé aspoň 100 až 120 cm, hlavice namířená ke stěně a žlab na správném místě. Za vstupem proto patří hydroizolace i mimo sprchu."
+  ],
+  [
+   "Jde udělat sprcha bez vaničky v patře?",
+   "Ano, když se do podlahy vejde sifon a potrubí ve spádu. U dřevěného stropu se nejdřív ověří, jestli se pod dlažbou neprohýbá."
+  ]
+ ],
+ "autor": "Připravil ateliér TOJAKO, Líně u Plzně · ceny pro Plzeňský kraj, prosinec 2026"
+}

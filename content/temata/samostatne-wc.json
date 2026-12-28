@@ -1,0 +1,406 @@
+{
+ "odkaz_z": [
+  "/rekonstrukce-bytoveho-jadra-plzen/",
+  "/rekonstrukce-bytu-plzen/"
+ ],
+ "mistnost": "koupelny",
+ "slug": "samostatne-wc",
+ "kratce": "Samostatné WC",
+ "title": "Samostatné WC: minimální rozměry, umývátko i pračka | TOJAKO stavba",
+ "desc": "Jak zařídit malé samostatné WC. Půdorys 0,90 × 1,50 m s umývátkem a 1,60 × 1,30 m s pračkou, {N} fotek, rozměry a orientační cena.",
+ "h1": "Samostatné WC: nejmenší místnost, kde rozhodují centimetry",
+ "lead": "Osa mísy 40 cm od stěny, před ní aspoň 60 cm. Když tohle sedí, vejde se k WC i umývátko nebo pračka. Ukazujeme obojí na půdorysu a přidáváme {N} fotek.",
+ "hvar": "Dvě místnosti kolem dvou metrů",
+ "uvar": [
+  "První má 1,35 m² a je v paneláku i ve starším domě nejběžnější. Druhá má 2,1 m² a kromě WC zvládne i praní."
+ ],
+ "varianty": [
+  {
+   "n": "Varianta A: WC s umývátkem",
+   "pro": "Pro návštěvy i pro domácnost, kde je umyvadlo jen v koupelně.",
+   "alt": "Půdorys samostatného WC 0,90 × 1,50 m s umývátkem",
+   "a": 0.9,
+   "b": 1.5,
+   "plochy": [
+    [
+     0,
+     0,
+     0.9,
+     0.16,
+     "předstěna"
+    ]
+   ],
+   "vybaveni": [
+    {
+     "k": "wc",
+     "x": 0.27,
+     "y": 0.16,
+     "w": 0.36,
+     "h": 0.53,
+     "r": "h",
+     "t": "WC"
+    },
+    {
+     "k": "umyvadlo",
+     "x": 0,
+     "y": 0.98,
+     "w": 0.22,
+     "h": 0.38
+    }
+   ],
+   "texty": [
+    [
+     0.42,
+     1.2,
+     "umýv."
+    ]
+   ],
+   "dvere": [
+    {
+     "x": 0.1,
+     "w": 0.7,
+     "pant": "p"
+    }
+   ],
+   "koty": [
+    [
+     0,
+     0.9,
+     -0.26
+    ]
+   ],
+   "kotyv": [
+    [
+     0.69,
+     1.5,
+     0.62
+    ]
+   ],
+   "text": [
+    "V předstěně hluboké 16 cm je schovaná nádržka i trubky a nahoře vznikne police. Před mísou zbývá 81 cm.",
+    "Umývátko je hluboké 22 cm. Klasické umyvadlo by tu překáželo kolenům i dveřím."
+   ],
+   "polozky": [
+    [
+     "Vybourání, odvoz suti",
+     null,
+     "komplet",
+     9000,
+     18000
+    ],
+    [
+     "Voda a odpad",
+     null,
+     "komplet",
+     12000,
+     20000
+    ],
+    [
+     "Elektro, světlo, ventilátor",
+     null,
+     "komplet",
+     6000,
+     12000
+    ],
+    [
+     "Předstěna a podhled",
+     2.4,
+     "m²",
+     1200,
+     1700
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     6.3,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umývátko s baterií",
+     null,
+     "1 ks",
+     4000,
+     11000
+    ],
+    [
+     "Dveře se zárubní",
+     null,
+     "1 ks",
+     9000,
+     16000
+    ],
+    [
+     "Montáž, malba, úklid",
+     null,
+     "komplet",
+     9000,
+     15000
+    ]
+   ]
+  },
+  {
+   "n": "Varianta B: WC s pračkou",
+   "pro": "Když pračka překáží v koupelně nebo v kuchyni.",
+   "alt": "Půdorys samostatného WC 1,60 × 1,30 m s pračkou, sušičkou a umývátkem",
+   "a": 1.6,
+   "b": 1.3,
+   "plochy": [
+    [
+     0,
+     0,
+     0.95,
+     0.16,
+     "předstěna"
+    ]
+   ],
+   "vybaveni": [
+    {
+     "k": "wc",
+     "x": 0.27,
+     "y": 0.16,
+     "w": 0.36,
+     "h": 0.53,
+     "r": "h",
+     "t": "WC"
+    },
+    {
+     "k": "pracka",
+     "x": 1.0,
+     "y": 0,
+     "w": 0.6,
+     "h": 0.62,
+     "t": "pračka|60"
+    },
+    {
+     "k": "umyvadlo",
+     "x": 1.35,
+     "y": 0.78,
+     "w": 0.25,
+     "h": 0.4
+    }
+   ],
+   "texty": [
+    [
+     1.16,
+     1.02,
+     "umýv."
+    ]
+   ],
+   "dvere": [
+    {
+     "x": 0.25,
+     "w": 0.7
+    }
+   ],
+   "koty": [
+    [
+     0,
+     1.6,
+     -0.26
+    ]
+   ],
+   "text": [
+    "Vedle WC se vejde sloupec s pračkou a nad ní sušička. Obě jsou za jedněmi dvířky, takže místnost nepůsobí jako prádelna.",
+    "Je tu voda i odpad, připojení pračky je proto levné. Důležitá je zásuvka na vlastním jističi a odvětrání."
+   ],
+   "polozky": [
+    [
+     "Vybourání, odvoz suti",
+     null,
+     "komplet",
+     9000,
+     18000
+    ],
+    [
+     "Voda a odpad",
+     null,
+     "komplet",
+     12000,
+     20000
+    ],
+    [
+     "Elektro, světlo, ventilátor",
+     null,
+     "komplet",
+     6000,
+     12000
+    ],
+    [
+     "Předstěna a podhled",
+     3.2,
+     "m²",
+     1200,
+     1700
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     8.2,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umývátko s baterií",
+     null,
+     "1 ks",
+     4000,
+     11000
+    ],
+    [
+     "Skříň na pračku a sušičku",
+     null,
+     "na míru",
+     18000,
+     38000
+    ],
+    [
+     "Dveře se zárubní",
+     null,
+     "1 ks",
+     9000,
+     16000
+    ],
+    [
+     "Montáž, malba, úklid",
+     null,
+     "komplet",
+     9000,
+     15000
+    ]
+   ]
+  }
+ ],
+ "porovnani": [
+  [
+   "",
+   "Varianta A",
+   "Varianta B"
+  ],
+  [
+   "Plocha",
+   "1,35 m²",
+   "2,1 m²"
+  ],
+  [
+   "Umytí rukou",
+   "ano, umývátko 22 cm",
+   "ano, umývátko 25 cm"
+  ],
+  [
+   "Pračka a sušička",
+   "ne",
+   "ano, nad sebou"
+  ],
+  [
+   "Dveře",
+   "ven, 70 cm",
+   "ven, 70 cm"
+  ]
+ ],
+ "hfot": "Dalších {N1} malých WC",
+ "ufot": [
+  "Nejsou to naše realizace, ale inspirace od fotografů z Unsplash a Pexels. U malé místnosti se vyplatí jeden výrazný nápad. Tady jich máte několik na výběr."
+ ],
+ "fotky": [
+  {
+   "id": "18869571",
+   "n": "Dlažba jako hlavní motiv",
+   "alt": "Malé WC s geometrickou dlažbou, kulatým zrcadlem a poličkou",
+   "t": "Prostorový vzor na podlaze a jinak klidné stěny. Dlažby je tu metr a půl, takže si můžete dovolit i dražší. Obklad chybí úplně, stačí omyvatelná malba."
+  },
+  {
+   "id": "-tdAnCABB6I",
+   "n": "Celé WC v zelené",
+   "alt": "Úzké WC s tmavě zelenými lesklými obkladačkami a závěsnou mísou",
+   "t": "Lesklé cihličky v tmavé zelené od podlahy ke stropu. V obýváku by to bylo moc, na dvou metrech je to přesně akorát."
+  },
+  {
+   "id": "WFaLFAyKp5g",
+   "n": "Obklad do výšky nádržky",
+   "alt": "Světlé WC s bílým obkladem do poloviny a prkny nad ním",
+   "t": "Obklad končí tam, kde předstěna, a výš je malované dřevo. Vznikne jedna čistá linka kolem celé místnosti."
+  },
+  {
+   "id": "19866476",
+   "n": "Umyvadlo šikmo proti míse",
+   "alt": "WC s umyvadlem na protější stěně a kulatým zrcadlem",
+   "t": "Umyvadlo posunuté proti míse uvolní místo pro kolena. Mísa stojící na podlaze je levnější než závěsná, hůř se kolem ní ale vytírá."
+  },
+  {
+   "id": "29252363",
+   "n": "Kámen a dřevo na malé ploše",
+   "alt": "WC s obkladem v dekoru mramoru, dřevěným pruhem a úzkou skříňkou",
+   "t": "Dřevěný pruh vyznačí, kde je mísa, a schová dvířka k uzávěrům. Úzká skříňka pod umývátkem pojme zásobu papíru."
+  },
+  {
+   "id": "10919431",
+   "n": "Světlo za hranou stropu",
+   "alt": "WC s dřevěným dekorem na stěně a skrytým světlem",
+   "t": "Světelný pásek v drážce svítí na stěnu a v noci neoslní. Vyplatí se pohybové čidlo, na WC jsou často plné ruce."
+  },
+  {
+   "id": "1782805134503-384d4308f49e",
+   "n": "Topný žebřík i na WC",
+   "alt": "WC s mramorovým obkladem, topným žebříkem a skříňkou",
+   "t": "Když je WC u venkovní stěny nebo nad sklepem, malý žebřík je lepší než ledové prkénko. Místo pro něj hledejte vedle dveří."
+  },
+  {
+   "id": "hVcQTSK7ZWI",
+   "n": "Zrcadlo přes celou stěnu",
+   "alt": "Závěsné WC v šedém obkladu se zrcadly nad předstěnou",
+   "t": "Zrcadla nad předstěnou až ke stropu místnost opticky zdvojí. Za jedním z nich mohou být dvířka k vodoměru."
+  }
+ ],
+ "hroz": "Orientační cena",
+ "uroz": [
+  "Obklad počítáme do výšky 1,20 m, zbytek je omyvatelná malba. V ceně nejsou pračka se sušičkou a nová stoupačka.",
+  "Samostatné zakázky děláme od 100 000 Kč. WC proto většinou spojujeme s koupelnou nebo s novou podlahou v předsíni, vyjde to výhodněji než dvě stavby po sobě. Sazby najdete v <a href=\"/cenik/\">ceníku</a>."
+ ],
+ "sekce": [
+  [
+   "Rozměry, které se vyplatí dodržet",
+   [
+    "Od osy mísy ke stěně 40 cm, na obě strany. Místnost tedy bude široká aspoň 80 cm po obkladech, příjemných je 90 cm. Před mísou 60 cm je minimum, od 75 cm se dá v klidu převléknout i dítě.",
+    "Horní hrana prkénka bývá 42 až 45 cm nad podlahou. U závěsné mísy si výšku zvolíte, vyšší lidé ocení 46 až 48 cm. Nastavuje se na rámu v předstěně a po obložení už ji nezměníte."
+   ]
+  ],
+  [
+   "Dveře, větrání, uzávěry",
+   [
+    "Dveře se mají otevírat ven. Není to jen kvůli místu: kdyby se uvnitř někomu udělalo zle, dveře otevírané dovnitř by zablokoval.",
+    "WC bez okna potřebuje ventilátor s doběhem a mezeru pod dveřmi, kterou se nasaje vzduch. A pokud je v místnosti šachta, musí zůstat přístup k uzávěrům a vodoměrům, třeba dvířky pod obkladem."
+   ]
+  ]
+ ],
+ "faq": [
+  [
+   "Jaké jsou minimální rozměry samostatného WC?",
+   "Počítejte s šířkou aspoň 80 až 90 cm a délkou kolem 1,20 m, když se dveře otevírají ven. S umývátkem je lepší délka 1,50 m."
+  ],
+  [
+   "Kolik místa vezme předstěna?",
+   "Obvykle 15 až 20 cm. Závěsná mísa je ale kratší než klasická s nádržkou, takže se ve výsledku ztratí jen pár centimetrů."
+  ],
+  [
+   "Může být na WC pračka?",
+   "Může, když je tam přívod vody, odpad a zásuvka na samostatném okruhu. Pračka se sušičkou nad sebou potřebují výšku kolem 1,75 m a pevné spojení."
+  ]
+ ],
+ "vyzva": "Pošlete nám fotku dnešního WC a přibližné rozměry.",
+ "autor": "Připravil ateliér TOJAKO, Líně u Plzně · ceny pro Plzeňský kraj, prosinec 2026"
+}

@@ -1,0 +1,546 @@
+{
+ "odkaz_z": [
+  "/kuchyne-plzen/",
+  "/rekonstrukce-bytu-plzen/"
+ ],
+ "mistnost": "kuchyne",
+ "slug": "kuchyne-spojena-s-obyvakem",
+ "kratce": "Kuchyně spojená s obývákem",
+ "title": "Kuchyně spojená s obývákem: půdorysy 6 × 3,6 m a cena | TOJAKO stavba",
+ "desc": "Spojení kuchyně s obývákem na 21 m²: linka v řadě se stolem, nebo kuchyň do L s barem. Půdorysy, {N} fotek, rozpočet a co ověřit před bouráním příčky.",
+ "h1": "Kuchyně spojená s obývákem: kam se stolem a co s příčkou",
+ "lead": "Spojením dvou malých místností vznikne jedna, ve které se dá žít. Jen je potřeba předem vědět, kde bude stůl, kudy se bude chodit a jestli ta zeď může pryč.",
+ "hvar": "21 metrů čtverečních, dvě rozdělení",
+ "uvar": [
+  "Místnost 6,00 × 3,60 m vznikla ze samostatné kuchyně a pokoje. Dveře jsou vlevo dole, velké okno vpravo."
+ ],
+ "varianty": [
+  {
+   "n": "Varianta A: linka v jedné řadě, stůl uprostřed",
+   "pro": "Rodina, která jí doma každý den.",
+   "alt": "Půdorys kuchyně spojené s obývákem 6,00 × 3,60 m s linkou podél stěny a jídelním stolem",
+   "a": 6.0,
+   "b": 3.6,
+   "okna": [
+    {
+     "s": "p",
+     "x": 0.7,
+     "w": 2.0
+    }
+   ],
+   "vybaveni": [
+    {
+     "k": "skrin",
+     "x": 0,
+     "y": 0,
+     "w": 0.6,
+     "h": 0.6,
+     "t": "lednice"
+    },
+    {
+     "k": "skrin",
+     "x": 0.6,
+     "y": 0,
+     "w": 0.6,
+     "h": 0.6,
+     "t": "trouba"
+    },
+    {
+     "k": "linka",
+     "x": 1.2,
+     "y": 0,
+     "w": 2.4,
+     "h": 0.6
+    },
+    {
+     "k": "drez",
+     "x": 1.5,
+     "y": 0.1,
+     "w": 0.6,
+     "h": 0.4
+    },
+    {
+     "k": "varna",
+     "x": 2.6,
+     "y": 0.02,
+     "w": 0.6,
+     "h": 0.54
+    },
+    {
+     "k": "stul",
+     "x": 1.3,
+     "y": 1.75,
+     "w": 1.6,
+     "h": 0.9,
+     "t": "stůl 160 × 90"
+    },
+    {
+     "k": "zidle",
+     "x": 1.45,
+     "y": 1.3,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "k": "zidle",
+     "x": 2.35,
+     "y": 1.3,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "k": "zidle",
+     "x": 1.45,
+     "y": 2.7,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "k": "zidle",
+     "x": 2.35,
+     "y": 2.7,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "k": "pohovka",
+     "x": 3.7,
+     "y": 2.65,
+     "w": 2.1,
+     "h": 0.95,
+     "t": "pohovka"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 0.2,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     3.6,
+     -0.26
+    ],
+    [
+     3.6,
+     6.0,
+     -0.26
+    ]
+   ],
+   "kotyv": [
+    [
+     0.6,
+     1.3,
+     3.1
+    ]
+   ],
+   "text": [
+    "Linka je dlouhá 3,60 m a drží se jedné stěny. Z pohovky vidíte rovnou plochu, ne dřez.",
+    "Stůl stojí mezi vařením a odpočinkem. Od linky k židlím je 70 cm, když se sedí, a přes metr, když je stůl volný."
+   ],
+   "polozky": [
+    [
+     "Demontáž staré linky, odvoz",
+     null,
+     "komplet",
+     12000,
+     24000
+    ],
+    [
+     "Voda, odpad, okruhy pro spotřebiče",
+     null,
+     "komplet",
+     32000,
+     55000
+    ],
+    [
+     "Odstranění nenosné příčky, zapravení",
+     null,
+     "komplet",
+     18000,
+     40000
+    ],
+    [
+     "Podhled se světly nad linkou",
+     4.3,
+     "m²",
+     900,
+     1400
+    ],
+    [
+     "Vyrovnání stěn, malba",
+     46,
+     "m²",
+     260,
+     450
+    ],
+    [
+     "Podlaha s pokládkou",
+     21.6,
+     "m²",
+     1600,
+     2400
+    ],
+    [
+     "Linka na míru",
+     3.0,
+     "bm",
+     38000,
+     48000
+    ],
+    [
+     "Pracovní deska",
+     3.0,
+     "bm",
+     9000,
+     14000
+    ],
+    [
+     "Zástěna za linkou",
+     1.5,
+     "m²",
+     3600,
+     6500
+    ],
+    [
+     "Spotřebiče",
+     null,
+     "sada",
+     110000,
+     190000
+    ],
+    [
+     "Montáž, připojení, úklid",
+     null,
+     "komplet",
+     12000,
+     22000
+    ]
+   ]
+  },
+  {
+   "n": "Varianta B: kuchyň do L s barem",
+   "pro": "Dva dospělí, kteří jedí spíš u baru, a chtějí větší obývací část.",
+   "alt": "Půdorys kuchyně do L s barem spojené s obývákem 6,00 × 3,60 m",
+   "a": 6.0,
+   "b": 3.6,
+   "okna": [
+    {
+     "s": "p",
+     "x": 0.7,
+     "w": 2.0
+    }
+   ],
+   "vybaveni": [
+    {
+     "k": "linka",
+     "x": 0.6,
+     "y": 0,
+     "w": 2.0,
+     "h": 0.6
+    },
+    {
+     "k": "linka",
+     "x": 0,
+     "y": 0,
+     "w": 0.6,
+     "h": 2.0
+    },
+    {
+     "k": "drez",
+     "x": 1.4,
+     "y": 0.1,
+     "w": 0.6,
+     "h": 0.4
+    },
+    {
+     "k": "varna",
+     "x": 0.02,
+     "y": 0.9,
+     "w": 0.54,
+     "h": 0.6
+    },
+    {
+     "k": "skrin",
+     "x": 0,
+     "y": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "t": "lednice"
+    },
+    {
+     "k": "linka",
+     "x": 2.6,
+     "y": 0,
+     "w": 0.6,
+     "h": 2.1,
+     "t": "bar 210",
+     "rot": 1
+    },
+    {
+     "k": "zidle",
+     "x": 3.28,
+     "y": 0.35,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "k": "zidle",
+     "x": 3.28,
+     "y": 0.9,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "k": "zidle",
+     "x": 3.28,
+     "y": 1.45,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "k": "pohovka",
+     "x": 4.95,
+     "y": 1.2,
+     "w": 0.95,
+     "h": 2.1,
+     "t": "pohovka",
+     "rot": 1
+    }
+   ],
+   "dvere": [
+    {
+     "x": 0.8,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     3.2,
+     -0.26
+    ],
+    [
+     3.2,
+     6.0,
+     -0.26
+    ],
+    [
+     0.6,
+     2.6,
+     1.75
+    ]
+   ],
+   "text": [
+    "Kuchyň zabere jen roh 3,20 × 2,60 m. Bar schová pracovní plochu a zároveň nahradí jídelní stůl.",
+    "Obývací část získá skoro tři metry na šířku. Cena za to je, že pro víc lidí se stůl musí rozložit jinde."
+   ],
+   "polozky": [
+    [
+     "Demontáž staré linky, odvoz",
+     null,
+     "komplet",
+     12000,
+     24000
+    ],
+    [
+     "Voda, odpad, okruhy pro spotřebiče",
+     null,
+     "komplet",
+     32000,
+     55000
+    ],
+    [
+     "Odstranění nenosné příčky, zapravení",
+     null,
+     "komplet",
+     18000,
+     40000
+    ],
+    [
+     "Podhled se světly nad kuchyní",
+     8.3,
+     "m²",
+     900,
+     1400
+    ],
+    [
+     "Vyrovnání stěn, malba",
+     46,
+     "m²",
+     260,
+     450
+    ],
+    [
+     "Podlaha s pokládkou",
+     21.6,
+     "m²",
+     1600,
+     2400
+    ],
+    [
+     "Linka na míru",
+     6.1,
+     "bm",
+     38000,
+     48000
+    ],
+    [
+     "Pracovní deska",
+     6.1,
+     "bm",
+     9000,
+     14000
+    ],
+    [
+     "Zástěna za linkou",
+     2.4,
+     "m²",
+     3600,
+     6500
+    ],
+    [
+     "Spotřebiče",
+     null,
+     "sada",
+     110000,
+     190000
+    ],
+    [
+     "Montáž, připojení, úklid",
+     null,
+     "komplet",
+     12000,
+     22000
+    ]
+   ]
+  }
+ ],
+ "porovnani": [
+  [
+   "",
+   "Varianta A",
+   "Varianta B"
+  ],
+  [
+   "Délka linky bez lednice",
+   "3,0 m",
+   "6,1 m i s barem"
+  ],
+  [
+   "Jídlo",
+   "stůl pro čtyři až šest",
+   "bar pro tři"
+  ],
+  [
+   "Obývací část",
+   "2,4 m na šířku",
+   "2,8 m na šířku"
+  ],
+  [
+   "Co je vidět z pohovky",
+   "linka",
+   "zadní strana baru"
+  ]
+ ],
+ "hfot": "Dalších {N1} propojených kuchyní",
+ "ufot": [
+  "Nejsou to naše realizace, ale inspirace od fotografů z Unsplash a Pexels. U propojeného prostoru je důležité, co uvidíte z pohovky. Podle toho jsme vybírali."
+ ],
+ "fotky": [
+  {
+   "id": "19878539",
+   "n": "Linka, která se nehlásí o pozornost",
+   "alt": "Béžová kuchyně v jedné řadě vedle světlé pohovky",
+   "t": "Pohovka stojí hned vedle linky, a přesto to nevadí. Jedna barva, skryté úchytky a lednice ve skříni udělají z kuchyně kus nábytku."
+  },
+  {
+   "id": "7511693",
+   "n": "Vysoká skříň jako konec kuchyně",
+   "alt": "Kuchyně s černými skříňkami, barovým pultem a obývákem v pozadí",
+   "t": "Trouba v tmavém sloupku ukončí linku a za ní začíná obývák. Změna podlahy to jen podtrhne, přechod musí být v jedné rovině."
+  },
+  {
+   "id": "10758468",
+   "n": "Kulatý stůl před linkou",
+   "alt": "Bílá kuchyně v jedné řadě s kulatým stolem a modrými židlemi",
+   "t": "Kulatý stůl nemá rohy, takže se kolem něj snáz projde. Pro čtyři stačí průměr 100 až 110 cm."
+  },
+  {
+   "id": "7546566",
+   "n": "Poloostrov mezi kuchyní a jídelnou",
+   "alt": "Kuchyně s poloostrovem s nikami na víno a jídelním stolem",
+   "t": "Ze strany stolu jsou v poloostrově niky. Zvýšená hrana schová dřez, aby ho nebylo vidět od jídla."
+  },
+  {
+   "id": "6284230",
+   "n": "Lamely místo zdi",
+   "alt": "Kuchyně s dřevěnými lamelami oddělujícími vchod a stolem",
+   "t": "Svislé lamely oddělí kuchyň od vchodu, ale světlo pustí. Dají se postavit přesně tam, kde stála příčka, a schovat za ně kabely."
+  },
+  {
+   "id": "6933857",
+   "n": "Stůl napojený na ostrůvek",
+   "alt": "Kuchyně s ostrůvkem, na který navazuje dřevěný jídelní stůl",
+   "t": "Stůl pokračuje z ostrůvku, takže odpadne jedna ulička. Ušetří se skoro metr na délku místnosti."
+  },
+  {
+   "id": "CBstGVEgTlw",
+   "n": "Regál jako průhledná stěna",
+   "alt": "Obývák oddělený od kuchyně vysokým otevřeným regálem",
+   "t": "Regál od podlahy ke stropu oddělí pohovku od vaření. Musí být přikotvený nahoře i dole, zvlášť když jsou doma děti."
+  },
+  {
+   "id": "7214336",
+   "n": "Kuchyň do L v rohu",
+   "alt": "Kuchyně do L v dekoru betonu se stolem u okna",
+   "t": "Kuchyň v rohu nechá zbytek místnosti volný a stůl je u okna. Podobně to funguje v naší variantě B, jen místo stolu je bar."
+  }
+ ],
+ "hroz": "Rozpočet včetně zbourání příčky",
+ "uroz": [
+  "Počítáme s jednou nenosnou příčkou, novou podlahou v celé místnosti a podhledem nad kuchyní. Pokud je zeď nosná, přibude statik, ocelový překlad a podepření stropu. To jsou desítky tisíc navíc a u panelu to někdy nejde vůbec.",
+  "Ceny prací jsou podle <a href=\"/cenik/\">ceníku</a>, linka a spotřebiče jsou odhad pro výrobu na míru."
+ ],
+ "sekce": [
+  [
+   "Než se začne bourat",
+   [
+    "Zeď se nepozná poklepáním. Podíváme se do projektu domu, na tloušťku a na to, co je nad ní o patro výš. V panelovém domě musí s otvorem v nosné stěně souhlasit statik i vlastník domu.",
+    "V příčce bývají zásuvky, vypínače a někdy i trubky topení. Jejich přeložení je levné, když se s ním počítá, a nepříjemné, když se na ně přijde s kladivem v ruce."
+   ]
+  ],
+  [
+   "Digestoř, lednice a ticho",
+   [
+    "V jedné místnosti uslyšíte všechno. Při výběru digestoře a myčky se proto dívejte na hlučnost. Do 45 decibelů u myčky je rozumná hranice, když chcete večer u televize rozumět.",
+    "Odtah ven je lepší než recirkulace, protože látkový gauč pachy drží. Když ven nejde, je potřeba silnější filtr a poctivě ho měnit."
+   ]
+  ],
+  [
+   "Jedna podlaha, tři druhy světla",
+   [
+    "Podlaha bez přechodové lišty prostor sjednotí nejvíc ze všeho. Vinyl nebo dlažba v celé ploše zvládnou i kuchyň.",
+    "Světla ale rozdělte na tři okruhy: pracovní nad deskou, závěsné nad stolem a tlumené u pohovky. Každé na svém vypínači, jinak budete koukat na film při světle z operačního sálu."
+   ]
+  ]
+ ],
+ "faq": [
+  [
+   "Můžu zbourat příčku mezi kuchyní a obývákem v paneláku?",
+   "Nenosnou příčku ano, po ohlášení domu. Nosný panel jen se statickým posudkem a souhlasem vlastníka domu, a ne v každém typu domu to jde."
+  ],
+  [
+   "Kolik metrů stačí na kuchyň s obývákem?",
+   "Od zhruba 20 m² se vejde linka, stůl pro čtyři i pohovka. Na menší ploše se obvykle volí bar místo stolu."
+  ],
+  [
+   "Musí mít obě části stejnou podlahu?",
+   "Nemusí, ale vypadá to klidněji a odpadne přechod, o který se zakopává."
+  ]
+ ],
+ "vyzva": "Pošlete nám půdorys bytu nebo pár fotek obou místností.",
+ "autor": "Připravil ateliér TOJAKO, Líně u Plzně · ceny pro Plzeňský kraj, prosinec 2026"
+}

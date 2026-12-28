@@ -1,0 +1,475 @@
+{
+ "odkaz_z": [
+  "/koupelny-plzen/",
+  "/stavba-domu-plzen/"
+ ],
+ "mistnost": "koupelny",
+ "slug": "koupelna-s-vanou-i-sprchou",
+ "kratce": "Koupelna s vanou i sprchou",
+ "title": "Koupelna s vanou i sprchou: od kolika metrů to jde | TOJAKO stavba",
+ "desc": "Od jaké velikosti se do koupelny vejde vana i samostatná sprcha. Půdorys 3,00 × 2,40 m a úsporná varianta 2,20 × 2,40 m, {N} fotek a rozpočet.",
+ "h1": "Koupelna s vanou i sprchou: od kolika metrů to dává smysl",
+ "lead": "Zhruba od sedmi metrů čtverečních. Pod nimi většinou vyhraje jedna vana se zástěnou. Porovnali jsme obě řešení na půdorysech, v rozpočtu i na {N} fotkách.",
+ "hvar": "Dva půdorysy podle velikosti místnosti",
+ "uvar": [
+  "První koupelna má 7,2 m² a vejde se do ní obojí. Druhá má 5,3 m² a ukazuje, co udělat, když místo chybí."
+ ],
+ "varianty": [
+  {
+   "n": "Varianta A: vana a sprcha vedle sebe",
+   "pro": "Rodina, která má na koupelnu aspoň 7 metrů čtverečních.",
+   "alt": "Půdorys koupelny 3,00 × 2,40 m s vanou 180 × 80 a sprchou 110 × 100 cm",
+   "a": 3.0,
+   "b": 2.4,
+   "pricky": [
+    [
+     1.1,
+     0,
+     0.1,
+     1.0
+    ]
+   ],
+   "okna": [
+    {
+     "s": "h",
+     "x": 1.55,
+     "w": 1.1
+    }
+   ],
+   "vybaveni": [
+    {
+     "k": "sprcha",
+     "x": 0,
+     "y": 0,
+     "w": 1.1,
+     "h": 1.0,
+     "t": "sprcha|110 × 100",
+     "zlab": "l",
+     "sklo": []
+    },
+    {
+     "k": "vana",
+     "x": 1.2,
+     "y": 0,
+     "w": 1.8,
+     "h": 0.8,
+     "t": "vana 180 × 80"
+    },
+    {
+     "k": "umyvadlo",
+     "x": 2.5,
+     "y": 1.1,
+     "w": 0.5,
+     "h": 1.2,
+     "t": "umyv.|120"
+    },
+    {
+     "k": "wc",
+     "x": 0,
+     "y": 1.5,
+     "w": 0.53,
+     "h": 0.36,
+     "r": "l",
+     "t": "WC"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 1.0,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     3.0,
+     -0.26
+    ],
+    [
+     0.53,
+     2.5,
+     2.2
+    ]
+   ],
+   "text": [
+    "Vana i sprcha jsou u jedné stěny, takže se voda přivádí jen na jedno místo. Odděluje je příčka široká 10 cm. Ze strany sprchy je v ní nika na šampony, ze strany vany se dá opřít.",
+    "Pod oknem je vana, ne sprcha. Rám okna se tak nenamáčí každý den. Uprostřed zůstávají skoro dva metry volné podlahy."
+   ],
+   "polozky": [
+    [
+     "Vybourání staré koupelny",
+     null,
+     "komplet",
+     25000,
+     42000
+    ],
+    [
+     "Odvoz suti",
+     null,
+     "kontejner",
+     6000,
+     9000
+    ],
+    [
+     "Rozvody vody a odpadů",
+     null,
+     "komplet",
+     35000,
+     45000
+    ],
+    [
+     "Elektro, světla, ventilátor",
+     null,
+     "komplet",
+     14000,
+     24000
+    ],
+    [
+     "Hydroizolace",
+     15.5,
+     "m²",
+     650,
+     950
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     37.0,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Podlahové topení",
+     4.6,
+     "m²",
+     1400,
+     1900
+    ],
+    [
+     "Podhled",
+     7.2,
+     "m²",
+     900,
+     1400
+    ],
+    [
+     "Sprcha: žlab, baterie, zástěna",
+     null,
+     "komplet",
+     24000,
+     44000
+    ],
+    [
+     "Vana 180 × 80 s baterií",
+     null,
+     "1 ks",
+     18000,
+     38000
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umyvadlo 120, skříňka, zrcadlo",
+     null,
+     "sada",
+     24000,
+     48000
+    ],
+    [
+     "Montáž sanity",
+     null,
+     "komplet",
+     12000,
+     18000
+    ],
+    [
+     "Malba, silikony, úklid",
+     null,
+     "komplet",
+     5000,
+     9000
+    ]
+   ]
+  },
+  {
+   "n": "Varianta B: jedna vana na obojí",
+   "pro": "Když máte kolem 5 metrů a nechcete se vzdát ani jednoho.",
+   "alt": "Půdorys koupelny 2,20 × 2,40 m s vanou se skleněnou zástěnou na sprchování",
+   "a": 2.2,
+   "b": 2.4,
+   "plochy": [
+    [
+     1.7,
+     0,
+     0.5,
+     0.75,
+     "police"
+    ]
+   ],
+   "vybaveni": [
+    {
+     "k": "vana",
+     "x": 0,
+     "y": 0,
+     "w": 1.7,
+     "h": 0.75,
+     "t": "vana 170 × 75"
+    },
+    {
+     "k": "umyvadlo",
+     "x": 0,
+     "y": 1.2,
+     "w": 0.46,
+     "h": 0.9,
+     "t": "umyv.|90"
+    },
+    {
+     "k": "wc",
+     "x": 1.67,
+     "y": 1.35,
+     "w": 0.53,
+     "h": 0.36,
+     "r": "p",
+     "t": "WC"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 0.7,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     2.2,
+     -0.26
+    ],
+    [
+     0.46,
+     1.67,
+     1.95
+    ]
+   ],
+   "text": [
+    "Do 2,20 × 2,40 m se samostatná sprcha vedle vany nevejde tak, aby se u umyvadla dalo stát. Vana má proto skleněnou zástěnu a hlavovou sprchu na liště.",
+    "V půlmetru vedle vany vznikne police od podlahy ke stropu. Odloží se tam ručníky a schová se v ní revizní otvor."
+   ],
+   "polozky": [
+    [
+     "Vybourání staré koupelny",
+     null,
+     "komplet",
+     22000,
+     38000
+    ],
+    [
+     "Odvoz suti",
+     null,
+     "kontejner",
+     6000,
+     9000
+    ],
+    [
+     "Rozvody vody a odpadů",
+     null,
+     "komplet",
+     35000,
+     45000
+    ],
+    [
+     "Elektro, světla, ventilátor",
+     null,
+     "komplet",
+     14000,
+     24000
+    ],
+    [
+     "Hydroizolace",
+     12.0,
+     "m²",
+     650,
+     950
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     27.6,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Podlahové topení",
+     3.6,
+     "m²",
+     1400,
+     1900
+    ],
+    [
+     "Podhled",
+     5.3,
+     "m²",
+     900,
+     1400
+    ],
+    [
+     "Vana, zástěna, sprchová lišta",
+     null,
+     "komplet",
+     24000,
+     46000
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umyvadlo 90, skříňka, zrcadlo",
+     null,
+     "sada",
+     16000,
+     34000
+    ],
+    [
+     "Montáž sanity",
+     null,
+     "komplet",
+     12000,
+     18000
+    ],
+    [
+     "Malba, silikony, úklid",
+     null,
+     "komplet",
+     5000,
+     9000
+    ]
+   ]
+  }
+ ],
+ "porovnani": [
+  [
+   "",
+   "Varianta A",
+   "Varianta B"
+  ],
+  [
+   "Velikost místnosti",
+   "7,2 m²",
+   "5,3 m²"
+  ],
+  [
+   "Dva lidé najednou",
+   "ano, jeden se koupe, druhý sprchuje",
+   "ne"
+  ],
+  [
+   "Vstup do sprchy",
+   "bez prahu",
+   "přes okraj vany"
+  ],
+  [
+   "Přívody vody",
+   "4 místa",
+   "3 místa"
+  ]
+ ],
+ "hfot": "Dalších {N1} koupelen, kde je obojí",
+ "ufot": [
+  "Nejsou to naše realizace, ale inspirace od fotografů z Unsplash a Pexels. Hledali jsme hlavně to, jak spolu vana a sprcha sousedí. Na tom většina takových koupelen stojí, nebo padá."
+ ],
+ "fotky": [
+  {
+   "id": "1781344334901-cfd593c38145",
+   "n": "Sklo mezi vanou a sprchou",
+   "alt": "Koupelna s volně stojící vanou, prosklenou sprchou a dlouhou skříňkou",
+   "t": "Místo zděné příčky je tu sklo, takže světlo z okna projde až k umyvadlu. Za volně stojící vanou potřebujete aspoň 10 cm, jinak se tam nedá uklidit."
+  },
+  {
+   "id": "7173665",
+   "n": "Všechno po obvodu",
+   "alt": "Koupelna s rohovou vanou, závěsným WC a sprchovým koutem",
+   "t": "Vana vlevo, sprcha vpravo, WC mezi nimi a střed volný. Rohová vana ale zabere víc podlahy než rovná a málokdo v ní leží pohodlně."
+  },
+  {
+   "id": "7031840",
+   "n": "Průhledná stěna v dlouhé místnosti",
+   "alt": "Úzká koupelna s vanou, dekorativní zástěnou a prosklenou sprchou",
+   "t": "V dlouhé místnosti je sprcha až na konci přes celou šířku. Vana před ní nechá průchod podél umyvadla."
+  },
+  {
+   "id": "R-9_iJsL864",
+   "n": "Zídka místo skla",
+   "alt": "Sprcha a vana oddělené nízkou zídkou s deskou",
+   "t": "Nízká zídka schová baterie obou stran a dá se na ni odložit. Její horní deska musí mít mírný spád do sprchy, jinak na ní stojí voda."
+  },
+  {
+   "id": "1638799869566-b17fa794c4de",
+   "n": "Sprcha v rohu, vana v prostoru",
+   "alt": "Mramorová koupelna s prosklenou sprchou a vanou",
+   "t": "Na tohle je potřeba opravdu velká místnost. Kolem vany se musí dát projít ze dvou stran, počítejte s 60 cm."
+  },
+  {
+   "id": "GY5DTZ51sXs",
+   "n": "Malá koupelna, přesto obojí",
+   "alt": "Bílá koupelna s vanou, umyvadlem uprostřed a prosklenou sprchou",
+   "t": "Umyvadlo stojí mezi vanou a sprchou a všechno je u stěn. Vyšlo to díky úzké skříňce, na odkládání ale moc nezbylo."
+  },
+  {
+   "id": "7031836",
+   "n": "Vana pod šikmým stropem",
+   "alt": "Světlá koupelna s vanou, oknem a prosklenou zástěnou",
+   "t": "Vana je po straně, kde je strop nižší, a umyvadlo tam, kde se stojí. Motiv stromů je příklad detailu, který se po letech těžko mění, protože je v obkladu."
+  },
+  {
+   "id": "1733426107854-ee00a25d72a7",
+   "n": "Vana u okna",
+   "alt": "Velká koupelna s volně stojící vanou u okna a sprchou v dřevěném obkladu",
+   "t": "Vana u okna vypadá skvěle, ale rozmyslete si soukromí a radiátor. Studené sklo hned vedle mokrého člověka není příjemné ani v novostavbě."
+  }
+ ],
+ "hroz": "Kolik stojí vana navíc",
+ "uroz": [
+  "Obě koupelny počítáme kompletní, s obkladem ke stropu a podlahovým topením ve volné ploše. Sazby jsou z <a href=\"/cenik/\">ceníku</a>, vany, baterie a nábytek jsou odhad střední třídy.",
+  "Větší koupelna je dražší hlavně kvůli obkladům, samotná vana s baterií dělá jen menší část rozdílu."
+ ],
+ "sekce": [
+  [
+   "Vejde se to k vám? Tři míry, které stačí",
+   [
+    "Změřte nejdelší stěnu. Vana 170 až 180 cm a sprcha 90 až 110 cm vedle sebe potřebují zhruba 2,80 až 3,00 m. Když tolik nemáte, zkuste je dát do rohu proti sobě.",
+    "Potom změřte, co zbude před nimi. Před vanou a umyvadlem je dobré mít aspoň 70 cm, pohodlné je 90 cm. A nakonec dveře: když se otevírají dovnitř, vezmou přibližně půl metru čtverečního, který by jinak patřil sprše."
+   ]
+  ],
+  [
+   "Teplá voda a váha vany",
+   [
+    "Běžná vana spotřebuje kolem 150 až 200 litrů vody. Bojler na 80 litrů ji s namícháním studené naplní tak akorát jednou a na sprchu hned potom nezbude. Velikost zásobníku se proto řeší spolu s koupelnou.",
+    "Plná vana s člověkem váží 300 kg i víc. Na betonovém stropě to nevadí. U trámového stropu ve starším domě se nejdřív podíváme, kudy trámy vedou a jestli je není potřeba zesílit."
+   ]
+  ]
+ ],
+ "faq": [
+  [
+   "Od kolika metrů čtverečních se vejde vana i sprcha?",
+   "Pohodlně zhruba od 7 m², když má místnost jednu stěnu dlouhou kolem 3 metrů. Na 6 m² to jde s kratší vanou nebo menší sprchou."
+  ],
+  [
+   "Je lepší vana, nebo sprcha, když se vejde jen jedno?",
+   "S malými dětmi vana se zástěnou. Pro dva dospělé nebo pro staršího člověka sprcha bez prahu, do které se nemusí překračovat okraj."
+  ],
+  [
+   "Dá se sprchovat ve volně stojící vaně?",
+   "Dá, ale voda bude všude. Kdo se sprchuje denně, potřebuje vanu u stěny se skleněnou zástěnou, nebo samostatnou sprchu."
+  ]
+ ],
+ "autor": "Připravil ateliér TOJAKO, Líně u Plzně · ceny pro Plzeňský kraj, prosinec 2026"
+}

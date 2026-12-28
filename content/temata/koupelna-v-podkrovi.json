@@ -1,0 +1,499 @@
+{
+ "odkaz_z": [
+  "/podkrovi-plzen/",
+  "/koupelny-plzen/"
+ ],
+ "mistnost": "koupelny",
+ "slug": "koupelna-v-podkrovi",
+ "kratce": "Koupelna v podkroví",
+ "title": "Koupelna v podkroví: vana nebo sprcha pod šikminou | TOJAKO stavba",
+ "desc": "Kam v podkroví s vanou, sprchou a WC. Dva půdorysy 2,80 × 2,90 m s čárou výšky 2 metry, {N} fotek, rozpočet a co prověřit v podlaze.",
+ "h1": "Koupelna v podkroví: co patří pod šikminu a co ne",
+ "lead": "Pod šikminu patří vana, WC a skříňky. Sprcha a umyvadlo potřebují plnou výšku. Na dvou půdorysech je vidět, kde přesně ta hranice vede.",
+ "hvar": "Čára dvou metrů",
+ "uvar": [
+  "Střecha začíná u nízké stěny ve výšce 1 metr a stoupá pod úhlem 40 stupňů. Dvou metrů dosáhne 1,19 m od stěny, tam jsme nakreslili přerušovanou čáru. Pod čárou se dá stát, nad ní už ne."
+ ],
+ "varianty": [
+  {
+   "n": "Varianta A: vana pod šikminou",
+   "pro": "Když se v koupelně chcete hlavně vykoupat a střecha klesá nízko.",
+   "alt": "Půdorys podkrovní koupelny 2,80 × 2,90 m s vanou pod šikminou",
+   "a": 2.8,
+   "b": 2.9,
+   "plochy": [
+    [
+     0,
+     0,
+     2.8,
+     0.35,
+     "předstěna s policí"
+    ]
+   ],
+   "vysky": [
+    [
+     1.19,
+     "výška 2,0 m",
+     2.35
+    ]
+   ],
+   "okna": [],
+   "vybaveni": [
+    {
+     "k": "vana",
+     "x": 0,
+     "y": 0.35,
+     "w": 1.7,
+     "h": 0.75,
+     "t": "vana 170 × 75"
+    },
+    {
+     "k": "wc",
+     "x": 2.1,
+     "y": 0.35,
+     "w": 0.36,
+     "h": 0.53,
+     "r": "h",
+     "t": "WC"
+    },
+    {
+     "k": "umyvadlo",
+     "x": 2.32,
+     "y": 1.6,
+     "w": 0.48,
+     "h": 1.1,
+     "t": "umyv.|110"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 0.6,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     2.8,
+     -0.26
+    ]
+   ],
+   "kotyv": [
+    [
+     1.1,
+     2.9,
+     0.9
+    ]
+   ],
+   "text": [
+    "Vana je odsunutá 35 cm od nízké stěny. Vznikne police a hlavně se u vany dá narovnat, strop je nad jejím předním okrajem ve výšce 1,92 m.",
+    "WC je pod šikminou taky, protože se na něm sedí. Umyvadlo zůstalo tam, kde je strop v plné výšce."
+   ],
+   "polozky": [
+    [
+     "Úprava podlahy a prostupy",
+     null,
+     "komplet",
+     12000,
+     28000
+    ],
+    [
+     "Příprava krovu, drobné opravy",
+     null,
+     "komplet",
+     8000,
+     20000
+    ],
+    [
+     "Rozvody vody a odpadů",
+     null,
+     "komplet",
+     35000,
+     45000
+    ],
+    [
+     "Elektro, světla, ventilátor",
+     null,
+     "komplet",
+     14000,
+     24000
+    ],
+    [
+     "Hydroizolace",
+     14.5,
+     "m²",
+     650,
+     950
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     20.5,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Podlahové topení",
+     4.2,
+     "m²",
+     1400,
+     1900
+    ],
+    [
+     "Vana, baterie, obezdění",
+     null,
+     "komplet",
+     20000,
+     40000
+    ],
+    [
+     "Sádrokarton do vlhka na šikminách",
+     9.5,
+     "m²",
+     2400,
+     3400
+    ],
+    [
+     "Střešní okno s osazením",
+     null,
+     "1 ks",
+     32000,
+     55000
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umyvadlo 110, skříňka, zrcadlo",
+     null,
+     "sada",
+     20000,
+     42000
+    ],
+    [
+     "Montáž sanity",
+     null,
+     "komplet",
+     12000,
+     18000
+    ],
+    [
+     "Malba, silikony, úklid",
+     null,
+     "komplet",
+     5000,
+     9000
+    ]
+   ]
+  },
+  {
+   "n": "Varianta B: sprcha v plné výšce",
+   "pro": "Pro každodenní sprchování. Pod šikminou zůstane úložný prostor.",
+   "alt": "Půdorys podkrovní koupelny 2,80 × 2,90 m se sprchou v plné výšce a nízkými skříňkami pod šikminou",
+   "a": 2.8,
+   "b": 2.9,
+   "plochy": [
+    [
+     0,
+     0,
+     2.8,
+     0.35,
+     "předstěna s policí"
+    ]
+   ],
+   "vysky": [
+    [
+     1.19,
+     "výška 2,0 m",
+     2.35
+    ]
+   ],
+   "vybaveni": [
+    {
+     "k": "skrin",
+     "x": 0,
+     "y": 0.35,
+     "w": 1.5,
+     "h": 0.45,
+     "t": "nízké skříňky"
+    },
+    {
+     "k": "wc",
+     "x": 1.9,
+     "y": 0.35,
+     "w": 0.36,
+     "h": 0.53,
+     "r": "h",
+     "t": "WC"
+    },
+    {
+     "k": "sprcha",
+     "x": 0,
+     "y": 1.95,
+     "w": 1.2,
+     "h": 0.95,
+     "t": "sprcha|120 × 95",
+     "zlab": "l",
+     "sklo": [
+      "h"
+     ]
+    },
+    {
+     "k": "umyvadlo",
+     "x": 2.32,
+     "y": 1.4,
+     "w": 0.48,
+     "h": 1.1,
+     "t": "umyv.|110"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 1.4,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     2.8,
+     -0.26
+    ]
+   ],
+   "kotyv": [
+    [
+     0.8,
+     1.95,
+     0.6
+    ]
+   ],
+   "text": [
+    "Sprcha potřebuje strop aspoň kolem 2,10 m, a to ještě s hlavicí na stěně. Patří proto na opačnou stranu, než je šikmina.",
+    "Pod nejnižší částí stropu jsou skříňky vysoké 80 cm. Bez nich by tam zůstal kout, kam se nikdo neohne."
+   ],
+   "polozky": [
+    [
+     "Úprava podlahy a prostupy",
+     null,
+     "komplet",
+     12000,
+     28000
+    ],
+    [
+     "Příprava krovu, drobné opravy",
+     null,
+     "komplet",
+     8000,
+     20000
+    ],
+    [
+     "Rozvody vody a odpadů",
+     null,
+     "komplet",
+     35000,
+     45000
+    ],
+    [
+     "Elektro, světla, ventilátor",
+     null,
+     "komplet",
+     14000,
+     24000
+    ],
+    [
+     "Hydroizolace",
+     14.2,
+     "m²",
+     650,
+     950
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     22.5,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Podlahové topení",
+     4.4,
+     "m²",
+     1400,
+     1900
+    ],
+    [
+     "Sprchové sklo, žlab, baterie",
+     null,
+     "komplet",
+     24000,
+     44000
+    ],
+    [
+     "Sádrokarton do vlhka na šikminách",
+     9.5,
+     "m²",
+     2400,
+     3400
+    ],
+    [
+     "Střešní okno s osazením",
+     null,
+     "1 ks",
+     32000,
+     55000
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umyvadlo 110, skříňka, zrcadlo",
+     null,
+     "sada",
+     20000,
+     42000
+    ],
+    [
+     "Montáž sanity",
+     null,
+     "komplet",
+     12000,
+     18000
+    ],
+    [
+     "Malba, silikony, úklid",
+     null,
+     "komplet",
+     5000,
+     9000
+    ]
+   ]
+  }
+ ],
+ "porovnani": [
+  [
+   "",
+   "Varianta A",
+   "Varianta B"
+  ],
+  [
+   "Pod šikminou",
+   "vana a WC",
+   "skříňky a WC"
+  ],
+  [
+   "Strop nad mokrým místem",
+   "1,3 až 1,9 m, u vany stačí",
+   "plná výška"
+  ],
+  [
+   "Úložný prostor",
+   "police za vanou",
+   "1,5 metru skříněk"
+  ],
+  [
+   "Sprchování ve stoje",
+   "ne",
+   "ano"
+  ]
+ ],
+ "hfot": "Další fotky ({N1}): šikminy, trámy a světlo shora",
+ "ufot": [
+  "Nejsou to naše realizace, ale inspirace od fotografů z Unsplash a Pexels. Ne všechny jsou přímo z podkroví. Vybrali jsme i koupelny se šikmým stropem nebo světlíkem, protože řeší stejnou věc."
+ ],
+ "fotky": [
+  {
+   "id": "ZJghebNZhDk",
+   "n": "Skříňka přesně pod zlomem",
+   "alt": "Koupelna se šikmým stropem, tmavou skříňkou a zrcadlem",
+   "t": "Zrcadlo je tak vysoké, jak šikmina dovolí, a skříňka stojí na nohách. Takové zrcadlo se měří až po sádrokartonu, ne podle výkresu."
+  },
+  {
+   "id": "1763485956235-0f9a1217f58c",
+   "n": "Světlo ze střechy",
+   "alt": "Koupelna se světlíkem, dlouhou deskou a sprchou vzadu",
+   "t": "Světlo shora dopadá na stěnu a celá místnost je jasná i bez okna ve stěně. V podkroví to zastane střešní okno."
+  },
+  {
+   "id": "FK8os9swIGc",
+   "n": "Přiznané trámy",
+   "alt": "Podkrovní koupelna s bílými prkny, trámy a volně stojící vanou",
+   "t": "Vana v ose pod nejvyšším místem střechy je krásná, ale potřebuje velkou půdu. Dřevo v koupelně musí být ošetřené a místnost dobře větraná."
+  },
+  {
+   "id": "37108919",
+   "n": "Malý prostor pod zkosením",
+   "alt": "Malá koupelna se zkoseným stropem, umyvadlem a WC",
+   "t": "WC a umyvadlo stačí na malou koupelnu u podkrovního pokoje. Police využily místo, kam by se skříňka nevešla."
+  },
+  {
+   "id": "15699337",
+   "n": "Dřevěný strop a rohová vana",
+   "alt": "Koupelna s dřevěným stropem s trámy a rohovou vanou",
+   "t": "Vana stojí v rohu pod nižší částí stropu. Hrubé trámy a kámen jsou věc vkusu, umístění je správné."
+  },
+  {
+   "id": "I72dFJRFT3k",
+   "n": "Jedno okno od podlahy",
+   "alt": "Tmavá koupelna s oknem od podlahy ke stropu a umyvadlem na desce",
+   "t": "Vysoké úzké okno ve štítu dá víc světla než malé uprostřed. V podkroví bývá štít jediná stěna, kam jde normální okno."
+  },
+  {
+   "id": "29IpcQdFwI4",
+   "n": "Světlík nad umyvadlem",
+   "alt": "Úzká bílá koupelna se světlíkem nad umyvadlem",
+   "t": "I úzký prostor funguje, když světlo padá shora. Pod střešní okno raději nedávejte zrcadlo do protisvětla."
+  }
+ ],
+ "hroz": "Rozpočet pro novou koupelnu na půdě",
+ "uroz": [
+  "Počítáme koupelnu, která se v podkroví staví nově, včetně zateplení šikmin nad ní a jednoho střešního okna. V ceně není zesílení stropu ani nová stoupačka z přízemí, protože ty bez prohlídky odhadnout nejde.",
+  "Sazby prací jsou z <a href=\"/cenik/\">ceníku</a>, okno a sanita jsou odhad."
+ ],
+ "sekce": [
+  [
+   "Nejdřív podlaha, potom obklady",
+   [
+    "Koupelna je na dřevěném stropě nejtěžší místnost. Dlažba s potěrem, plná vana a příčky přidají stovky kilogramů. Když se strop pod nimi prohne, popraskají spáry a začne zatékat. Statik proto řekne, jestli stačí zdvojit trámy, nebo je potřeba jiné řešení.",
+    "Místo mokrého potěru se často použijí suché desky, které váží méně a nemusí týdny schnout."
+   ]
+  ],
+  [
+   "Kudy povede odpad",
+   [
+    "Odpad od WC má průměr 110 mm a musí klesat. Nejlepší je koupelna přímo nad koupelnou v přízemí. Když to nejde, schová se svislá trubka do rohu nebo do skříně a obalí se izolací proti hluku. Bez ní uslyšíte v obýváku každé spláchnutí.",
+    "Odpad musí mít nahoře větrání nad střechu. Je to další prostup krytinou a plánuje se spolu se střešním oknem."
+   ]
+  ],
+  [
+   "Vlhkost v podkroví nic neodpustí",
+   [
+    "Teplý vlhký vzduch, který projde sádrokartonem do izolace, tam zkapalní. Za obkladem i nad stropem proto musí být parozábrana bez děr, přelepená kolem každé trubky a každého světla. Bodová svítidla v šikmině jsou nejčastější místo, kde se poruší.",
+    "K tomu patří ventilátor, který fouká ven, ne do půdy."
+   ]
+  ]
+ ],
+ "faq": [
+  [
+   "Jaká výška stropu je potřeba pro sprchu v podkroví?",
+   "Aspoň zhruba 2,10 m v místě, kde stojíte, pohodlně 2,20 m. Pod šikminou se to měří u hlavy, ne u stěny."
+  ],
+  [
+   "Vejde se vana pod šikminu?",
+   "Ano, je to pro ni nejlepší místo. Jen ji odsuňte tak, aby byl strop nad předním okrajem aspoň kolem 1,90 m a dalo se z ní vystoupit."
+  ],
+  [
+   "Potřebuji na koupelnu v podkroví povolení?",
+   "Záleží na tom, co se mění. Když se zasahuje do nosných konstrukcí, přidává vikýř nebo se půda mění na byt, bývá potřeba projekt a úřad. Připraví to ateliér TOJAKO."
+  ]
+ ],
+ "vyzva": "Pošlete nám pár fotek půdy, krovu a místnosti pod ní.",
+ "autor": "Připravil ateliér TOJAKO, Líně u Plzně · ceny pro Plzeňský kraj, prosinec 2026"
+}

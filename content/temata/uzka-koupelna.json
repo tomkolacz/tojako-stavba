@@ -1,0 +1,469 @@
+{
+ "odkaz_z": [
+  "/koupelny-plzen/",
+  "/rekonstrukce-bytu-plzen/"
+ ],
+ "mistnost": "koupelny",
+ "slug": "uzka-koupelna",
+ "kratce": "Úzká koupelna",
+ "title": "Úzká koupelna 1,5 m: jak ji zařídit, 2 půdorysy a cena | TOJAKO stavba",
+ "desc": "Dlouhá a úzká koupelna 3,20 × 1,50 m ve dvou variantách: sprcha na konci, nebo vana na šířku. Půdorysy s rozměry, {N} fotek a rozpočet.",
+ "h1": "Úzká koupelna: jak z nudle udělat normální místnost",
+ "lead": "Metr a půl na šířku stačí, když se všechno postaví k jedné stěně a konec místnosti dostane jasný účel. Podívejte se na dva půdorysy a {N} fotek.",
+ "hvar": "Rozhodují dveře",
+ "uvar": [
+  "Obě koupelny mají stejných 3,20 × 1,50 m. Liší se jen tím, odkud se vchází, a kvůli tomu vypadají úplně jinak."
+ ],
+ "varianty": [
+  {
+   "n": "Varianta A: dveře z kratší strany",
+   "pro": "Typická „nudle“ ve starším domě nebo v cihlovém bytě.",
+   "alt": "Půdorys úzké koupelny 3,20 × 1,50 m se sprchou na konci a dveřmi v kratší stěně",
+   "a": 3.2,
+   "b": 1.5,
+   "vybaveni": [
+    {
+     "k": "sprcha",
+     "x": 0,
+     "y": 0,
+     "w": 0.95,
+     "h": 1.5,
+     "t": "sprcha|95 × 150",
+     "zlab": "l",
+     "sklo": [
+      [
+       0.95,
+       0,
+       0.75,
+       "s"
+      ]
+     ]
+    },
+    {
+     "k": "wc",
+     "x": 1.3,
+     "y": 0,
+     "w": 0.36,
+     "h": 0.53,
+     "r": "h",
+     "t": "WC"
+    },
+    {
+     "k": "umyvadlo",
+     "x": 1.95,
+     "y": 0,
+     "w": 0.9,
+     "h": 0.4,
+     "t": "umyv. 90 × 40"
+    }
+   ],
+   "dvere": [
+    {
+     "s": "p",
+     "x": 0.7,
+     "w": 0.7,
+     "pant": "p"
+    }
+   ],
+   "koty": [
+    [
+     0,
+     0.95,
+     -0.26
+    ],
+    [
+     0.95,
+     3.2,
+     -0.26
+    ]
+   ],
+   "kotyv": [
+    [
+     0.53,
+     1.5,
+     1.55
+    ]
+   ],
+   "text": [
+    "Vše je u jedné dlouhé stěny a vedle vede volná cesta široká skoro metr. Sprcha zabere celý konec, takže nevznikne žádný mrtvý kout.",
+    "Umyvadlo je mělké, jen 40 cm. V úzké koupelně je těch 6 až 8 cm rozdílu znát pokaždé, když kolem projdete."
+   ],
+   "polozky": [
+    [
+     "Vybourání staré koupelny",
+     null,
+     "komplet",
+     20000,
+     36000
+    ],
+    [
+     "Odvoz suti",
+     null,
+     "kontejner",
+     6000,
+     9000
+    ],
+    [
+     "Rozvody vody a odpadů",
+     null,
+     "komplet",
+     35000,
+     45000
+    ],
+    [
+     "Elektro, světla, ventilátor",
+     null,
+     "komplet",
+     14000,
+     24000
+    ],
+    [
+     "Hydroizolace",
+     11.9,
+     "m²",
+     650,
+     950
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     27.7,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Podlahové topení",
+     3.0,
+     "m²",
+     1400,
+     1900
+    ],
+    [
+     "Podhled",
+     4.8,
+     "m²",
+     900,
+     1400
+    ],
+    [
+     "Sprchové sklo, žlab, baterie",
+     null,
+     "komplet",
+     22000,
+     42000
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umyvadlo 90, skříňka, zrcadlo",
+     null,
+     "sada",
+     15000,
+     34000
+    ],
+    [
+     "Montáž sanity",
+     null,
+     "komplet",
+     12000,
+     18000
+    ],
+    [
+     "Malba, silikony, úklid",
+     null,
+     "komplet",
+     5000,
+     9000
+    ]
+   ]
+  },
+  {
+   "n": "Varianta B: dveře uprostřed dlouhé stěny",
+   "pro": "Když chcete vanu a pračku a vchází se z chodby zboku.",
+   "alt": "Půdorys úzké koupelny 3,20 × 1,50 m s vanou na šířku a dveřmi uprostřed dlouhé stěny",
+   "a": 3.2,
+   "b": 1.5,
+   "vybaveni": [
+    {
+     "k": "vana",
+     "x": 0,
+     "y": 0,
+     "w": 0.7,
+     "h": 1.5,
+     "t": "vana|150 × 70"
+    },
+    {
+     "k": "wc",
+     "x": 0.95,
+     "y": 0,
+     "w": 0.36,
+     "h": 0.53,
+     "r": "h",
+     "t": "WC"
+    },
+    {
+     "k": "umyvadlo",
+     "x": 1.55,
+     "y": 0,
+     "w": 0.8,
+     "h": 0.4,
+     "t": "umyv. 80"
+    },
+    {
+     "k": "pracka",
+     "x": 2.6,
+     "y": 0,
+     "w": 0.6,
+     "h": 0.6,
+     "t": "pračka|60"
+    },
+    {
+     "k": "skrin",
+     "x": 2.6,
+     "y": 0.6,
+     "w": 0.6,
+     "h": 0.9,
+     "t": "skříň"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 1.35,
+     "w": 0.7
+    }
+   ],
+   "koty": [
+    [
+     0,
+     3.2,
+     -0.26
+    ]
+   ],
+   "kotyv": [
+    [
+     0.4,
+     1.5,
+     1.72
+    ]
+   ],
+   "text": [
+    "Vana dlouhá 150 cm přesně vyplní šířku místnosti. Není na ležení pro vysokého člověka, na koupání dětí stačí bohatě.",
+    "Druhý konec patří pračce a skříni. Dveře uprostřed rozdělí koupelnu na mokrou a úklidovou část a nikde se neprochází kolem vany."
+   ],
+   "polozky": [
+    [
+     "Vybourání staré koupelny",
+     null,
+     "komplet",
+     20000,
+     36000
+    ],
+    [
+     "Odvoz suti",
+     null,
+     "kontejner",
+     6000,
+     9000
+    ],
+    [
+     "Rozvody vody a odpadů",
+     null,
+     "komplet",
+     35000,
+     45000
+    ],
+    [
+     "Elektro, světla, ventilátor",
+     null,
+     "komplet",
+     14000,
+     24000
+    ],
+    [
+     "Hydroizolace",
+     10.9,
+     "m²",
+     650,
+     950
+    ],
+    [
+     "Obklady a dlažba s materiálem",
+     26.2,
+     "m²",
+     3600,
+     5200
+    ],
+    [
+     "Podlahové topení",
+     2.4,
+     "m²",
+     1400,
+     1900
+    ],
+    [
+     "Podhled",
+     4.8,
+     "m²",
+     900,
+     1400
+    ],
+    [
+     "Vana 150 × 70, zástěna, baterie",
+     null,
+     "komplet",
+     17000,
+     34000
+    ],
+    [
+     "Závěsné WC s předstěnou",
+     null,
+     "1 ks",
+     14000,
+     25000
+    ],
+    [
+     "Umyvadlo 80, skříňka, zrcadlo",
+     null,
+     "sada",
+     13000,
+     30000
+    ],
+    [
+     "Montáž sanity",
+     null,
+     "komplet",
+     12000,
+     18000
+    ],
+    [
+     "Malba, silikony, úklid",
+     null,
+     "komplet",
+     5000,
+     9000
+    ]
+   ]
+  }
+ ],
+ "porovnani": [
+  [
+   "",
+   "Varianta A",
+   "Varianta B"
+  ],
+  [
+   "Dveře",
+   "v kratší stěně",
+   "uprostřed dlouhé stěny"
+  ],
+  [
+   "Volný průchod",
+   "97 cm",
+   "110 cm"
+  ],
+  [
+   "Na konci místnosti",
+   "sprcha přes celou šířku",
+   "vana 150 cm"
+  ],
+  [
+   "Pračka",
+   "nevejde se",
+   "ano, vedle skříně"
+  ]
+ ],
+ "hfot": "Dalších {N1} dlouhých koupelen",
+ "ufot": [
+  "Nejsou to naše realizace, ale inspirace od fotografů z Unsplash a Pexels. Na každé je vidět jiný způsob, jak dlouhou místnost opticky zkrátit nebo rozšířit."
+ ],
+ "fotky": [
+  {
+   "id": "1737233536991-8ee3f92b7781",
+   "n": "Luxfery mezi umyvadlem a sprchou",
+   "alt": "Úzká koupelna se vzorovanou dlažbou, červeným umyvadlem a luxferami",
+   "t": "Sprchu odděluje stěna z luxfer. Propustí světlo a voda se za ni nedostane. Vzorovaná dlažba od stěny ke stěně odvádí oko od toho, jak je místnost úzká."
+  },
+  {
+   "id": "8143708",
+   "n": "Sprcha na konci chodbičky",
+   "alt": "Úzká koupelna se šedým obkladem do poloviny stěny a sprchou vzadu",
+   "t": "Skoro naše varianta A. Tmavý obklad jen do výšky pasu a nahoře bílá stěna místnost rozšíří levněji než cokoli jiného."
+  },
+  {
+   "id": "6492399",
+   "n": "Deska po celé délce",
+   "alt": "Dlouhá koupelna s průběžnou deskou umyvadla a zrcadlem",
+   "t": "Jedna deska a jedno zrcadlo po celé stěně. Zrcadlo tu dělá víc než světlý obklad, místnost se v něm opticky zdvojí."
+  },
+  {
+   "id": "FJZKTQspZmQ",
+   "n": "Barevný konec",
+   "alt": "Koupelna s cihlově červeným obkladem ve sprše",
+   "t": "Výrazná barva na protější stěně místnost zkrátí. Funguje to jen tehdy, když zbytek zůstane klidný."
+  },
+  {
+   "id": "a5t48en12Ek",
+   "n": "Zrcadlo přes celou stěnu",
+   "alt": "Tmavá koupelna s velkým zrcadlem, WC a prosklenou sprchou",
+   "t": "V tmavé úzké koupelně bez okna je zrcadlo přes celou stěnu skoro nutnost. Světlo musí být i nad sprchou, ne jen u zrcadla."
+  },
+  {
+   "id": "1661107259637-4e1c55462428",
+   "n": "Zalomená stěna",
+   "alt": "Koupelna s kamenným obkladem, dřevěnou skříňkou a sprchou za rohem",
+   "t": "Sprcha je schovaná za rohem a nepotřebuje sklo skoro žádné. Hluboká skříňka ale chce šířku aspoň 1,60 m."
+  },
+  {
+   "id": "1721394745970-aba71c96836d",
+   "n": "Zaoblený kout v rohu",
+   "alt": "Béžová koupelna se čtvrtkruhovým sprchovým koutem a závěsným WC",
+   "t": "Oblouk ušetří místo tam, kde se prochází k WC. V místnosti široké 1,50 m bychom přesto dali přednost sprše přes celou šířku."
+  },
+  {
+   "id": "7Lk57tddn34",
+   "n": "Posuvné dveře sprchy",
+   "alt": "Bílá koupelna s posuvnými skleněnými dveřmi sprchy",
+   "t": "Křídlové dveře sprchy by tu narazily do skříňky. Posuvné místo nepotřebují, zato mají spodní kolejnici, kterou je třeba čistit."
+  }
+ ],
+ "hroz": "Rozpočet na 4,8 metru čtverečního",
+ "uroz": [
+  "Úzká koupelna má proti čtvercové stejné velikosti delší stěny, a tedy víc obkladu. V obou variantách ho počítáme až do výšky 2,60 m, za vanou pod jejím okrajem ne.",
+  "Ceny prací vycházejí z <a href=\"/cenik/\">ceníku</a>. Sanita je odhad střední třídy, pračka ani skříň v ceně nejsou."
+ ],
+ "sekce": [
+  [
+   "Pět centimetrů, které rozhodnou",
+   [
+    "V úzké místnosti se nejdřív počítá tloušťka vrstev. Obklad s lepidlem ubere z každé strany kolem 1,5 cm, vyrovnání křivé stěny další 1 až 3 cm. Z naměřených 1,55 m tak může zbýt 1,48 m a vana dlouhá 150 cm se nevejde.",
+    "Proto se vana ani sklo neobjednává podle holé zdi. U varianty B bychom měřili znovu po omítkách a v krajním případě vanu zapustili do drážky v omítce."
+   ]
+  ],
+  [
+   "Na co u nudle nezapomenout",
+   [
+    "Dveře ven, nebo posuvné. Topný žebřík na stěnu u dveří, ne naproti WC, kde ubírá průchod. Dlaždice pokládat delší stranou napříč místností, opticky ji to rozšíří. A dvě oddělená světla, protože jedno uprostřed stropu nechá konce tmavé."
+   ]
+  ]
+ ],
+ "faq": [
+  [
+   "Jak úzká může koupelna být?",
+   "Pod 1,40 m už je průchod kolem WC a umyvadla nepohodlný. Při šířce 1,50 m zbude při mělkém umyvadle volný pruh kolem 1 metru."
+  ],
+  [
+   "Kam dát v úzké koupelně sprchu?",
+   "Na konec místnosti přes celou šířku. Nevznikne kout, který se špatně čistí, a stačí jedno krátké sklo."
+  ],
+  [
+   "Pomůžou velké obklady?",
+   "Pomůžou, protože je méně spár. U křivých stěn ale počítejte s vyrovnáním a s tím, že velká deska potřebuje v úzké místnosti i místo na manipulaci."
+  ]
+ ],
+ "autor": "Připravil ateliér TOJAKO, Líně u Plzně · ceny pro Plzeňský kraj, prosinec 2026"
+}

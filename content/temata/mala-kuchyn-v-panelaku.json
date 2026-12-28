@@ -1,0 +1,431 @@
+{
+ "odkaz_z": [
+  "/kuchyne-plzen/",
+  "/rekonstrukce-bytu-plzen/"
+ ],
+ "mistnost": "kuchyne",
+ "slug": "mala-kuchyn-v-panelaku",
+ "kratce": "Malá kuchyně v paneláku",
+ "title": "Malá kuchyně v paneláku: půdorysy 2,4 × 3 m a rozpočet | TOJAKO stavba",
+ "desc": "Kuchyně 2,40 × 3,00 m v paneláku ve dvou variantách: linka se stolkem, nebo dvě řady proti sobě. Rozměry, {N} fotek a rozpočet po položkách.",
+ "h1": "Malá kuchyně v paneláku: linka se stolkem, nebo dvě řady",
+ "lead": "Sedm metrů čtverečních, okno na konci a šachta v rohu. Tak vypadá spousta kuchyní v panelácích. Nakreslili jsme pro ni dvě řešení a přidali {N} fotek opravdu malých kuchyní.",
+ "hvar": "Stejná kuchyně, dvakrát jinak",
+ "uvar": [
+  "Místnost má 2,40 × 3,00 m. Počítáme se šachtou u levé stěny, proto dřez i myčka zůstávají na té straně. Rozměr je modelový, tu vaši nejdřív změříme."
+ ],
+ "varianty": [
+  {
+   "n": "Varianta A: jedna linka a stolek",
+   "pro": "Když se v kuchyni i jí.",
+   "alt": "Půdorys malé kuchyně v paneláku 2,40 × 3,00 m s linkou podél jedné stěny a stolkem",
+   "a": 2.4,
+   "b": 3.0,
+   "okna": [
+    {
+     "s": "h",
+     "x": 0.75,
+     "w": 1.2
+    }
+   ],
+   "vybaveni": [
+    {
+     "k": "linka",
+     "x": 0,
+     "y": 0,
+     "w": 0.6,
+     "h": 2.4
+    },
+    {
+     "k": "varna",
+     "x": 0.05,
+     "y": 0.75,
+     "w": 0.5,
+     "h": 0.56
+    },
+    {
+     "k": "drez",
+     "x": 0.1,
+     "y": 1.6,
+     "w": 0.4,
+     "h": 0.5
+    },
+    {
+     "k": "skrin",
+     "x": 0,
+     "y": 2.4,
+     "w": 0.6,
+     "h": 0.6,
+     "t": "lednice"
+    },
+    {
+     "k": "stul",
+     "x": 1.7,
+     "y": 0.95,
+     "w": 0.7,
+     "h": 0.8,
+     "t": "stolek|80 × 70"
+    },
+    {
+     "k": "zidle",
+     "x": 1.85,
+     "y": 0.5,
+     "w": 0.4,
+     "h": 0.4
+    },
+    {
+     "k": "zidle",
+     "x": 1.85,
+     "y": 1.8,
+     "w": 0.4,
+     "h": 0.4
+    }
+   ],
+   "dvere": [
+    {
+     "x": 1.2,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     2.4,
+     -0.26
+    ],
+    [
+     0.6,
+     1.7,
+     1.35
+    ]
+   ],
+   "text": [
+    "Linka má 2,40 m a na konci u dveří stojí lednice. Pořadí je lednice, dřez, varná deska, takže se jídlo posouvá jedním směrem a nemusíte se vracet.",
+    "Stolek 80 × 70 cm stačí pro dva. Když přijde návštěva, odsune se od stěny."
+   ],
+   "polozky": [
+    [
+     "Demontáž staré linky, odvoz",
+     null,
+     "komplet",
+     12000,
+     24000
+    ],
+    [
+     "Voda, odpad, okruhy pro spotřebiče",
+     null,
+     "komplet",
+     32000,
+     55000
+    ],
+    [
+     "Vyrovnání stěn, malba",
+     24,
+     "m²",
+     260,
+     450
+    ],
+    [
+     "Podlaha s pokládkou",
+     7.2,
+     "m²",
+     1600,
+     2400
+    ],
+    [
+     "Linka na míru",
+     2.4,
+     "bm",
+     38000,
+     48000
+    ],
+    [
+     "Pracovní deska",
+     2.4,
+     "bm",
+     7000,
+     12000
+    ],
+    [
+     "Zástěna za linkou",
+     1.5,
+     "m²",
+     3600,
+     6500
+    ],
+    [
+     "Spotřebiče",
+     null,
+     "sada",
+     75000,
+     140000
+    ],
+    [
+     "Montáž, připojení, úklid",
+     null,
+     "komplet",
+     12000,
+     22000
+    ]
+   ]
+  },
+  {
+   "n": "Varianta B: dvě řady proti sobě",
+   "pro": "Když se jí v obýváku a v kuchyni chcete hlavně vařit.",
+   "alt": "Půdorys malé kuchyně v paneláku 2,40 × 3,00 m se dvěma řadami linky proti sobě",
+   "a": 2.4,
+   "b": 3.0,
+   "okna": [
+    {
+     "s": "h",
+     "x": 0.6,
+     "w": 1.2
+    }
+   ],
+   "vybaveni": [
+    {
+     "k": "linka",
+     "x": 0,
+     "y": 0,
+     "w": 0.6,
+     "h": 2.4
+    },
+    {
+     "k": "varna",
+     "x": 0.05,
+     "y": 0.75,
+     "w": 0.5,
+     "h": 0.56
+    },
+    {
+     "k": "drez",
+     "x": 0.1,
+     "y": 1.6,
+     "w": 0.4,
+     "h": 0.5
+    },
+    {
+     "k": "skrin",
+     "x": 0,
+     "y": 2.4,
+     "w": 0.6,
+     "h": 0.6,
+     "t": "lednice"
+    },
+    {
+     "k": "linka",
+     "x": 1.8,
+     "y": 0,
+     "w": 0.6,
+     "h": 2.1,
+     "t": "pracovní|deska"
+    }
+   ],
+   "dvere": [
+    {
+     "x": 0.8,
+     "w": 0.8
+    }
+   ],
+   "koty": [
+    [
+     0,
+     2.4,
+     -0.26
+    ],
+    [
+     0.6,
+     1.8,
+     1.3
+    ]
+   ],
+   "text": [
+    "Proti lince je druhá řada dlouhá 2,10 m. Dřez a varná deska zůstaly na straně u šachty, druhá strana je jen deska a šuplíky, takže se k ní nemusí táhnout voda.",
+    "Mezi řadami je 1,20 m. Je to míra, při které se dá otevřít myčka a někdo ještě projde."
+   ],
+   "polozky": [
+    [
+     "Demontáž staré linky, odvoz",
+     null,
+     "komplet",
+     12000,
+     24000
+    ],
+    [
+     "Voda, odpad, okruhy pro spotřebiče",
+     null,
+     "komplet",
+     32000,
+     55000
+    ],
+    [
+     "Vyrovnání stěn, malba",
+     24,
+     "m²",
+     260,
+     450
+    ],
+    [
+     "Podlaha s pokládkou",
+     7.2,
+     "m²",
+     1600,
+     2400
+    ],
+    [
+     "Linka na míru",
+     4.5,
+     "bm",
+     38000,
+     48000
+    ],
+    [
+     "Pracovní deska",
+     4.5,
+     "bm",
+     7000,
+     12000
+    ],
+    [
+     "Zástěna za linkou",
+     2.8,
+     "m²",
+     3600,
+     6500
+    ],
+    [
+     "Spotřebiče",
+     null,
+     "sada",
+     75000,
+     140000
+    ],
+    [
+     "Montáž, připojení, úklid",
+     null,
+     "komplet",
+     12000,
+     22000
+    ]
+   ]
+  }
+ ],
+ "porovnani": [
+  [
+   "",
+   "Varianta A",
+   "Varianta B"
+  ],
+  [
+   "Délka linky bez lednice",
+   "2,4 m",
+   "4,5 m"
+  ],
+  [
+   "Místo na jídlo",
+   "stolek pro dva",
+   "žádné"
+  ],
+  [
+   "Volná šířka",
+   "1,10 m u stolku, jinde 1,80 m",
+   "1,20 m"
+  ],
+  [
+   "Úložný prostor",
+   "základní",
+   "skoro dvojnásobný"
+  ]
+ ],
+ "hfot": "Dalších {N1} malých kuchyní",
+ "ufot": [
+  "Nejsou to naše realizace, ale inspirace od fotografů z Unsplash a Pexels. Žádné obří ostrůvky, jen kuchyně, kde někdo musel přemýšlet nad každou skříňkou."
+ ],
+ "fotky": [
+  {
+   "id": "1iTJJr5-Nek",
+   "n": "Dvě řady a okno",
+   "alt": "Malá kuchyně se dvěma řadami, dřevěnou deskou a růžovým obkladem",
+   "t": "Přesně naše varianta B, i s radiátorem pod oknem. Nad oknem je police od stěny ke stěně, místo, které v paneláku obvykle zůstane prázdné."
+  },
+  {
+   "id": "qYuVLd1OtWw",
+   "n": "Rohová linka až ke stropu",
+   "alt": "Malá rohová kuchyně se světlým dřevěným dekorem až ke stropu",
+   "t": "Skříňky až nahoru a bez viditelných úchytek nahoře. Do horní řady dejte věci na Vánoce, na běžný den je vysoko."
+  },
+  {
+   "id": "lzQRMtT0ALc",
+   "n": "Lednice schovaná v rohu",
+   "alt": "Bílá malá kuchyně do L s vestavnou lednicí",
+   "t": "Vestavná lednice splyne se skříňkami. Je v ní ale méně místa než ve volně stojící stejné šířky, v bytě pro čtyři to bude znát."
+  },
+  {
+   "id": "rJe9rkOvBWY",
+   "n": "Pračka mezi skříňkami",
+   "alt": "Malá kuchyně s pračkou pod pracovní deskou",
+   "t": "Když se pračka nevejde do koupelny, může být tady. Potřebuje vlastní okruh a desku ve výšce aspoň 87 cm."
+  },
+  {
+   "id": "SJKW56vPqhU",
+   "n": "Police místo horních skříněk",
+   "alt": "Kuchyně s otevřenými policemi, mozaikou a dřevěnou deskou",
+   "t": "Jedna strana u okna bez skříněk pustí dovnitř světlo. Police ale vyžadují pořádek a poblíž sporáku se mastí."
+  },
+  {
+   "id": "i3NR1cnwqUo",
+   "n": "Vysoko a na háčky",
+   "alt": "Malá kuchyně s policemi a nářadím zavěšeným na liště",
+   "t": "Lišta s háčky uvolní celý šuplík. Drží jen v pevné zdi, do lehké příčky se musí předem vložit výztuha."
+  },
+  {
+   "id": "niVJaN5AMjs",
+   "n": "Jídelní místo u okna",
+   "alt": "Krémová kuchyně do L s dřevěným oknem a bílou židlí",
+   "t": "Dřez pod oknem je příjemný, jen musí jít okno otevřít. U nízkého parapetu proto pomůže sklopná baterie."
+  },
+  {
+   "id": "2Cc0KnE3lCs",
+   "n": "Úzká kuchyně ve starším bytě",
+   "alt": "Úzká kuchyně se závěsnou lištou na pánve, myčkou a pračkou",
+   "t": "Myčka, pračka i sporák v jedné řadě a pořád zbylo místo na přípravu. Deska je společná, proto musí mít všechny spotřebiče stejnou výšku."
+  }
+ ],
+ "hroz": "Rozpočet pro obě varianty",
+ "uroz": [
+  "Linku na míru počítáme podle délky spodních skříněk, včetně horních a kování. Lednice je ve spotřebičích. Menší kuchyň nemusí být levná: varnou desku, troubu a rozvody potřebuje stejné jako velká.",
+  "Podlaha a malba jsou podle sazeb z <a href=\"/cenik/\">ceníku</a>, linka a spotřebiče jsou odhad pro zakázkovou výrobu, ne pro sestavu z obchodu."
+ ],
+ "sekce": [
+  [
+   "Co v paneláku nepůjde jen tak",
+   [
+    "Digestoř se nesmí připojit na společné větrání, pokud to dům výslovně nedovolí. Většinou se volí recirkulace s uhlíkovým filtrem, který se musí měnit. Do nosného panelu se nedělají drážky, zásuvky se proto často vedou v zástěně za linkou nebo v předstěně.",
+    "Plynový sporák nahrazený indukcí potřebuje silnější přívod. V domech, kde jsou v bytech ještě hliníkové rozvody a jedna fáze, to znamená nový kabel od rozvaděče a domluvu se správcem."
+   ]
+  ],
+  [
+   "Kolik desky je opravdu potřeba",
+   [
+    "Mezi dřezem a varnou deskou je dobré mít aspoň 60 cm, lépe 80 cm. Tam se odehraje skoro všechna práce. Na druhé straně dřezu stačí 30 až 40 cm na odložení nádobí.",
+    "Když to nevychází, zmenšete dřez, ne desku. Jeden hlubší dřez šířky 45 cm s myčkou stačí většině domácností."
+   ]
+  ]
+ ],
+ "faq": [
+  [
+   "Jak velká musí být ulička mezi dvěma řadami?",
+   "Pohodlná je kolem 1,20 m. Při 1,00 m se dá vařit, ale u otevřené myčky už nikdo neprojde."
+  ],
+  [
+   "Vejde se do malé kuchyně myčka?",
+   "Ano, úzká myčka má 45 cm. Dejte ji hned vedle dřezu, kvůli odpadu i tomu, že se z nádobí odkapává."
+  ],
+  [
+   "Vyplatí se spojit malou kuchyň s obývákem?",
+   "Často ano, pokud stěna mezi nimi není nosná. V panelovém domě to musí ověřit statik."
+  ]
+ ],
+ "vyzva": "Pošlete nám pár fotek kuchyně a její rozměry.",
+ "autor": "Připravil ateliér TOJAKO, Líně u Plzně · ceny pro Plzeňský kraj, prosinec 2026"
+}
