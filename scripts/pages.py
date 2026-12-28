@@ -674,6 +674,48 @@ if QA:
     out['/poradna/'] = page('/poradna/', 'Poradna: kolik stojí rekonstrukce a stavba v Plzni | TOJAKO stavba',
                             'Odpovědi na %d nejčastějších otázek: ceny rekonstrukce koupelny, kuchyně a bytu, dřevostavby, půdní vestavby a jak to probíhá. Plzeň a Plzeňský kraj.' % len(QA), body, None, ld)
 
+# ------------------------------------------------------------------ tematické stránky /galerie/koupelny/<téma>/ (content/temata/*.json)
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import temata
+_TD = os.path.join('content', 'temata')
+TEMATA = []
+_bys = {x['cover']: x for x in items}
+
+
+def _foto(i):
+    x, r = _bys.get(i), P[i].get('ar') or 1.33
+    return img(i, 800), 800, int(round(800 / r)), '/inspirace/%s/' % x['slug'] if x else '/galerie/koupelny/', credit(i)
+
+
+for fn in sorted(os.listdir(_TD)) if os.path.isdir(_TD) else []:
+    if not fn.endswith('.json'):
+        continue
+    t = json.load(open(os.path.join(_TD, fn), encoding='utf-8'))
+    t['fotky'] = [f for f in t['fotky'] if f['id'] in P]  # fotku mohl robot vyřadit
+    if not t['fotky']:
+        continue
+    for k in ('title', 'desc', 'lead', 'hfot'):
+        t[k] = t[k].replace('{N1}', str(len(t['fotky']) - 1)).replace('{N}', str(len(t['fotky'])))
+    path = '/galerie/koupelny/%s/' % t['slug']
+    TEMATA.append((path, t))
+    cta = """<div class="cta"><h2 style="margin-top:0">Chcete to pro svůj byt?</h2><p>Pošlete nám pár fotek dnešního jádra. Do 48 hodin zavoláme, přesnou cenu dáme po zaměření. Pracujeme v Plzni a celém Plzeňském kraji.</p>
+<a class="btn" href="/#poptavka">Poslat fotky →</a><a class="btn o" href="%s">☎ Zavolat %s</a></div>""" % (TELH, TEL)
+    og = t['fotky'][0]['id']
+    out[path] = page(path, t['title'], t['desc'], SV_CSS + temata.stranka(t, _foto, cta, bool(os.environ.get('NAHLED'))), img(og, 1200) + '&h=630&fit=crop&fm=jpg',
+                     [{'@context': 'https://schema.org', '@type': 'Article', 'headline': t['h1'], 'description': t['desc'], 'inLanguage': 'cs', 'mainEntityOfPage': SITE + path, 'image': img(og, 1200),
+                       'author': {'@type': 'Organization', 'name': 'TOJAKO', 'url': 'https://tojako.cz/'}, 'publisher': {'@type': 'Organization', 'name': 'TOJAKO stavba', 'url': SITE + '/'}}], 'article', alt=t['h1'])
+
+
+def tema_karty(hub):
+    xs = [(p, t) for p, t in TEMATA if p.startswith(hub)]
+    if not xs:
+        return ''
+    return '<h2>S půdorysem a rozpočtem</h2><div class="grid">%s</div><h2>Všechny inspirace</h2>' % ''.join(
+        '<a class="card" href="%s"><img src="%s" alt="%s" loading="lazy" width="400" height="300"><b>%s</b></a>' % (
+            p, esc(img(t['fotky'][0]['id'], 500) + '&h=375&fit=crop'), esc(t['fotky'][0]['alt']), esc(t['h1'])) for p, t in xs)
+
+
 HUB = {
  'koupelna': ('Koupelny: inspirace a fotky moderních koupelen', 'Moderní koupelny od malých koupelen v paneláku po velké koupelny v rodinných domech. Sprchy se žlabem, velkoformátové obklady, dřevo i beton. Vyberte styl, který se vám líbí, a rekonstrukci koupelny vám uděláme v Plzni a celém Plzeňském kraji.'),
  'kuchyne': ('Kuchyně: inspirace a fotky kuchyní na míru', 'Kuchyně na míru do bytu i domu: s ostrůvkem, do L, do U i na jednu stěnu. Dřevo, matné lakované dvířka, kámen i keramika. Najděte kuchyni, která se vám líbí, a postavíme vám ji v Plzni a celém Plzeňském kraji.'),
@@ -702,9 +744,9 @@ for rk, (h1, lead) in HUB.items():
     body = SV_CSS + """<p class="crumb"><a href="/">Galerie</a> › <a href="/galerie/">Podle místností</a> › %(rn)s</p>
 <h1>%(h1)s</h1><p style="font-size:19px;max-width:820px">%(lead)s</p>
 <p class="svl"><a href="/%(svp)s/" style="font-weight:800;color:var(--or)">%(svt)s →</a> · <a href="/#%(slug)s" style="font-weight:800;color:var(--or)">Všech %(n)d s filtry podle stylu a barvy →</a></p>
-<div class="grid">%(grid)s</div>
+%(tem)s<div class="grid">%(grid)s</div>
 <p><a class="btn" href="/#%(slug)s">Zobrazit všechny (%(n)d) →</a> <a class="btn o" href="/#poptavka">Chci to taky u sebe</a></p>
-%(faqb)s""" % dict(rn=esc(R[rk][0]), h1=esc(h1), lead=esc(lead), svp=sc[3], svt=esc(sc[4]), slug=slug, n=len(xs), grid=''.join(card(x) for x in xs[:48]),
+%(faqb)s""" % dict(rn=esc(R[rk][0]), h1=esc(h1), lead=esc(lead), svp=sc[3], svt=esc(sc[4]), slug=slug, n=len(xs), grid=''.join(card(x) for x in xs[:48]), tem=tema_karty(path),
                    faqb=('<article class="art sv"><h2>Časté otázky</h2><div class="faq">%s</div><p><a href="/poradna/">Celá poradna →</a></p></article>' % faq) if faq else '')
     ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': h1, 'url': SITE + path, 'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(xs[:48]),
            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': '%s/inspirace/%s/' % (SITE, x['slug']), 'name': x['t']} for i, x in enumerate(xs[:48])]}},
@@ -718,6 +760,12 @@ for rk, (h1, lead) in HUB.items():
 out['/galerie/'] = page('/galerie/', 'Inspirace podle místností: koupelny, kuchyně, domy | TOJAKO stavba',
                         '%d inspirací pro rekonstrukci a stavbu podle místností: koupelny, kuchyně, obýváky, ložnice, podkroví, domy a dřevostavby. Plzeň a Plzeňský kraj.' % len(items),
                         '<p class="crumb"><a href="/">Galerie</a> › Podle místností</p><h1>Inspirace podle místností</h1><p style="font-size:19px">%d fotek a galerií pro rekonstrukci bytu, domu i novostavbu. Vyberte místnost, najděte, co se vám líbí, a postavíme vám to v Plzni a celém Plzeňském kraji.</p><div class="grid">%s</div>' % (len(items), ''.join(hubs)))
+
+# odkazy ze stránek služeb na tematické stránky (před závěrečnou výzvu)
+for p, t in TEMATA:
+    for z in t.get('odkaz_z', []):
+        if '<div class="cta">' in out.get(z, ''):
+            out[z] = out[z].replace('<div class="cta">', '<p><a href="%s" style="font-weight:800;color:var(--or)">%s: půdorysy a rozpočet →</a></p><div class="cta">' % (p, esc(t['kratce'])), 1)
 
 # ------------------------------------------------------------------ zápis, úklid, sitemap
 MAN = '_pages.json'
