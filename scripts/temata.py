@@ -124,9 +124,10 @@ def pudorys(v):
         o.append('<path class="pk" d="M%.1f %.1fV%.1fM%.1f %.1fh8M%.1f %.1fh8"/>' % (x * M, y1 * M, y2 * M, x * M - 4, y1 * M, x * M - 4, y2 * M) + _t(x + .17, (y1 + y2) / 2 + .04, cz(y2 - y1), 'pq'))
     ven = lambda st: max([d['w'] * M for d in v['dvere'] if d.get('s', 'd') == st and d.get('ven', True) and not d.get('volny')] or [0])
     R, D = 24 + ven('p'), 24 + ven('d')
-    sir = A * M + 52 + R
-    pis = min(16, max(13, 10.5 * sir / 335))  # písmo na mobilu: široký půdorys se zmenší víc, proto větší
-    return '<svg class="pud" style="--pm:%.1fpx" viewBox="%d %d %d %d" role="img" aria-label="%s">%s</svg>' % (pis, -52, -48, sir, B * M + 48 + D, esc(v['alt']), ''.join(o))
+    lv = 62 if v.get('pismo') else 52  # místo na větší kótu vlevo
+    sir = A * M + lv + R
+    pis = v.get('pismo') or min(16, max(13, 10.5 * sir / 335))  # písmo na mobilu: široký půdorys se zmenší víc, proto větší
+    return '<svg class="pud" style="--pm:%.1fpx%s" viewBox="%d %d %d %d" role="img" aria-label="%s">%s</svg>' % (pis, ';--pd:16px' if v.get('pismo') else '', -lv, -48, sir, B * M + 48 + D, esc(v['alt']), ''.join(o))
 
 
 def rozpocet(v):
@@ -147,7 +148,7 @@ CSS = """<style>.tm{max-width:1120px}.tm h2{margin-top:52px}.tm .tx{max-width:76
 .pfs h3{margin:0 0 4px;font-size:22px}@media(min-width:821px){.pfs h3{min-height:2.4em}}.pfs p{margin:8px 0}.pud{display:block;width:100%;height:auto;max-height:440px;margin:12px 0}
 .pud .pz{fill:#3a332d}.pud .pp{fill:#fff}.pud .ps{fill:#e3dcd3;stroke:#3a332d;stroke-width:1}.pud .pf{fill:#fbf6ef;stroke:#3a332d;stroke-width:1.5}.pud .pi{fill:#fff;stroke:#8d8378;stroke-width:1}
 .pud .pw{fill:#e4eef2;stroke:#3a332d;stroke-width:1}.pud .pg{stroke:#2b7fa3;stroke-width:4;fill:none}.pud .pt2{fill:#efe4d3;stroke:#3a332d;stroke-width:1.5}.pud .pn{fill:#ead9c2;stroke:#3a332d;stroke-width:1.2}.pud .po{stroke:#2b7fa3;stroke-width:1.5;fill:none}.pud .ph{stroke:#b5470f;stroke-width:1.5;stroke-dasharray:7 5;fill:none}.pud .pd{stroke:#3a332d;stroke-width:3}.pud .pa{stroke:#8d8378;stroke-width:1;fill:none;stroke-dasharray:4 3}
-.pud .pk{stroke:#b5470f;stroke-width:1;fill:none}.pud text{font:600 11.5px Inter,Arial,sans-serif;text-anchor:middle;fill:#1d1a17;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.pfs>section{display:flex;flex-direction:column}.pud .pq{fill:#b5470f;font-weight:800;font-size:12.5px}
+.pud .pk{stroke:#b5470f;stroke-width:1;fill:none}.pud text{font:600 var(--pd,11.5px) Inter,Arial,sans-serif;text-anchor:middle;fill:#1d1a17;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.pfs>section{display:flex;flex-direction:column}.pud .pq{fill:#b5470f;font-weight:800;font-size:var(--pd,12.5px)}
 .tbl{overflow-x:auto}.tm table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}.tm td,.tm th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tm .cen td:nth-child(n+2),.tm .cen th:nth-child(n+2){text-align:right;white-space:nowrap}.tm .cen tr.sum td{font-weight:800;border-bottom:0;border-top:2px solid #1d1a17}
 .fts{columns:3 300px;column-gap:20px;margin:18px 0}.fts figure{break-inside:avoid;margin:0 0 22px;display:inline-block;width:100%}.fts img{width:100%;height:auto;display:block;border-radius:12px}
