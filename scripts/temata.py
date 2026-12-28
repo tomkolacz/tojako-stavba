@@ -124,7 +124,9 @@ def pudorys(v):
         o.append('<path class="pk" d="M%.1f %.1fV%.1fM%.1f %.1fh8M%.1f %.1fh8"/>' % (x * M, y1 * M, y2 * M, x * M - 4, y1 * M, x * M - 4, y2 * M) + _t(x + .17, (y1 + y2) / 2 + .04, cz(y2 - y1), 'pq'))
     ven = lambda st: max([d['w'] * M for d in v['dvere'] if d.get('s', 'd') == st and d.get('ven', True) and not d.get('volny')] or [0])
     R, D = 24 + ven('p'), 24 + ven('d')
-    return '<svg class="pud" viewBox="%d %d %d %d" role="img" aria-label="%s">%s</svg>' % (-52, -48, A * M + 52 + R, B * M + 48 + D, esc(v['alt']), ''.join(o))
+    sir = A * M + 52 + R
+    pis = min(16, max(13, 10.5 * sir / 335))  # písmo na mobilu: široký půdorys se zmenší víc, proto větší
+    return '<svg class="pud" style="--pm:%.1fpx" viewBox="%d %d %d %d" role="img" aria-label="%s">%s</svg>' % (pis, -52, -48, sir, B * M + 48 + D, esc(v['alt']), ''.join(o))
 
 
 def rozpocet(v):
@@ -151,7 +153,7 @@ CSS = """<style>.tm{max-width:1120px}.tm h2{margin-top:52px}.tm .tx{max-width:76
 .fts{columns:3 300px;column-gap:20px;margin:18px 0}.fts figure{break-inside:avoid;margin:0 0 22px;display:inline-block;width:100%}.fts img{width:100%;height:auto;display:block;border-radius:12px}
 .fts figcaption{font-size:16px;line-height:1.5;margin-top:8px}.fts figcaption b{display:block;font-size:17px}.fts small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
 .kom{border-radius:14px;background:var(--sand);padding:22px 24px;margin:26px 0}.kom p{margin:6px 0;font-size:19px}
-.hr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center}.hr figure{margin:0}.hr img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:14px;display:block}.hr figcaption{font-size:15px;line-height:1.5;margin-top:8px}.hr figcaption b{display:block;font-size:17px}.hr small{display:block;color:var(--mut);font-size:12px;margin-top:4px}@media(max-width:820px){.hr,.pfs{grid-template-columns:minmax(0,1fr);gap:20px}.hr img{max-height:420px}.pfs>section{padding:16px 12px}.tm .tbl td,.tm .tbl th{font-size:14px;padding:8px 3px}.tm .cen td,.tm .cen th{font-size:13px}.pud text{font-size:13px}}</style>"""
+.hr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center}.hr figure{margin:0}.hr img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:14px;display:block}.hr figcaption{font-size:15px;line-height:1.5;margin-top:8px}.hr figcaption b{display:block;font-size:17px}.hr small{display:block;color:var(--mut);font-size:12px;margin-top:4px}@media(max-width:820px){.hr,.pfs{grid-template-columns:minmax(0,1fr);gap:20px}.hr img{max-height:420px}.pfs>section{padding:16px 12px}.tm .tbl td,.tm .tbl th{font-size:14px;padding:8px 3px}.tm .cen td,.tm .cen th{font-size:13px}.pud{width:calc(100% + 16px);margin-left:-8px}.pud text,.pud .pq{font-size:var(--pm,13px)}}</style>"""
 
 
 def stranka(t, foto, cta, nahled=False):
